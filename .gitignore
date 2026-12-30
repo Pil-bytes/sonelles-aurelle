@@ -1,5 +1,5 @@
 *.exe
-partie.txt*
+partie*.txt*
 web/bin/
 web/obj/
 web/publie/
