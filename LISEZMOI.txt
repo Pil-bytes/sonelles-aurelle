@@ -1,0 +1,52 @@
+LES SONELLES D'AURELLE : Ce qui reste d'une voix
+Jeu original en 3D pour Windows. Double-clique sur SonellesAurelle.exe (garde le dossier "donnees" à côté).
+
+COMMANDES
+  Flèches ou ZQSD : marcher          Maj : courir
+  Entrée ou Espace : parler, valider Échap : menu, retour
+  R : sortir le diapason             F11 : plein écran
+  Manette de type Xbox : stick ou croix, A valider, B retour, X ou gâchette droite courir, Y diapason, Menu
+  La flèche et le losange dorés mènent à la quête suivie. Un « ! » doré signale une quête à prendre.
+
+À SAVOIR
+  - Combat : Entrée quand l'aiguille est au centre ; Entrée quand l'anneau se referme sur ta Sonelle.
+  - Une note est physique (étoile : la Sonelle va au contact, Attaque contre Défense), spéciale (ondes : elle joue de loin,
+    Attaque spéciale contre Défense spéciale) ou de soutien (chevrons).
+  - Chaque Sonelle a six statistiques et une nature parmi 25 : une stat monte de 10 %, une autre baisse de 10 % (Menu > Équipe).
+  - Trois points de rythme : la note suivante part en Grand accord.
+  - Chaque note a une force, une précision et des PP. Bien tomber sur le tempo améliore aussi la précision.
+    Sans PP, il reste « Dernier souffle ». Les fontaines et les partitions rendent les PP.
+  - S'accorder (capturer) : fatigue la Sonelle, lance un grelot, puis superpose ton onde à la sienne.
+    Cuivre, argent, or, cristal, premier chant : plus le grelot est fort, plus c'est simple (le dernier est assuré).
+  - Boutique (enseigne au grelot doré, dans chaque ville) : grelots, soins, combat, route, tenues. Les Voix gagnées ouvrent la réserve.
+  - Quatre notes par Sonelle ; Menu > Équipe permet de changer de notes, de place et de surnom.
+  - Menu > Accords : quel type domine quel autre. Menu > Réglages : tempo, vitesse des textes, jour et nuit, petite carte, qualité de l'image (« légère » si le jeu rame)...
+  - Une étoile signale un timbre rare. Les notes dorées qui flottent dans la nature se ramassent.
+  - Un duelliste battu accepte une revanche. À Aurelle-la-Haute, Blanche tient la scène ouverte (séries de duels).
+  - Les fontaines soignent, sauvegardent et relient les villes déjà visitées.
+  - Sauvegarde automatique à chaque changement de lieu, dans partie.txt (copie précédente : partie.txt.avant).
+
+CE QUI SE CACHE DANS LE MONDE
+  - Diapason : cinq mélodies de cinq flèches, gravées sur des pierres chantantes. Elles ouvrent, réveillent, appellent.
+  - Silence : reste immobile quelques secondes. Le monde se tait, et des anneaux montrent ce qui est caché.
+  - La première Sonelle de l'équipe aide sur la route : nager (Onde), planer (Vent), pousser, éclairer...
+  - Les trois premières forment un accord : Menu > Accords, puis flèche droite. Elles jouent aussi la musique des routes.
+  - Berceau, chez Nanette à Roseclair : deux Sonelles qui s'entendent donnent un œuf. Il éclot en marchant.
+  - Timbres rares : ils sonnent faux avant qu'on les voie. Croiser la même espèce à la suite augmente les chances.
+  - Certaines nuits, des Sonelles donnent un concert au bord d'un chemin.
+  - Roseclair a une tour sans fin : une règle différente à chaque étage.
+  - Mode Requiem : haut ou bas à l'écran du nom, ou dans les Réglages. Une Sonelle à bout de souffle est perdue pour toujours.
+  - Il reste des secrets que ce fichier ne dit pas.
+
+MODIFIER LE JEU (textes simples, relance le jeu ensuite)
+  donnees/creatures.txt : les 150 créatures, puis deux secrètes (rareté 2)
+  donnees/lieux.txt     : les 23 lieux, leurs sorties, niveaux et créatures
+  donnees/histoire.txt  : personnages, dialogues, quêtes ; la syntaxe est expliquée en haut du fichier
+  src/Objets.cs         : les objets de la boutique (prix, effet, Voix demandées)
+  src/*.cs              : le code ; compiler.cmd refabrique le jeu, sans rien installer
+  En cas d'erreur dans un fichier, le jeu indique la ligne au démarrage.
+
+ESSAIS AUTOMATIQUES (dans un terminal)
+  SonellesAurelle.exe --test donnees   |  --test annexes  |  --test sauvegarde  |  --test histoire 1
+  SonellesAurelle.exe --test capture  |  --test precision  |  --test nouveautes  |  --test natures
+  SonellesAurelle.exe --test collisions  |  --test idees 1 (jusqu'à 6)

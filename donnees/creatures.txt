@@ -1,0 +1,155 @@
+# Une ligne par créature, dans l'ordre du carnet. Modifie, enregistre, relance le jeu.
+# nom | type ou type/type | corps | 3 couleurs | traits | profil (eq fo ra so vi) | niveau d'évolution vers la ligne suivante (0 = aucune) | rareté 0 à 1 | description
+Flûtin|Vent|oiseau|8CCFB4 F3E3B3 E0903C|flute houppe clair|ra|15|.2|Son bec est une flûte. Il siffle faux quand il a faim.
+Fifrelin|Vent|oiseau|5FB89C F3E3B3 E0903C|flute houppe jambe:1.5 clair eventail:.7|ra|32|.5|Il répond toujours à un air par un autre air.
+Sifflarbre|Vent/Sève|oiseau|3C8F7E F0D28A C97A34|flute houppe jambe:2.4 tuyaux eventail fier|ra|0|.9|Les oisillons nichent dans les tuyaux de son dos.
+Cordilou|Corde|quad|E08A4F FBE8CC 6E3B2A|opointe luth clair|eq|15|.2|Il pince les cordes de sa queue pour se donner du courage.
+Mandorage|Corde|quad|C96A3E FBE8CC 5A2F28|opointe:1.4 luth criniere jambe:1.2|eq|32|.5|Quand l'air sent l'orage, sa crinière vibre toute seule.
+Luthorage|Corde/Braise|cerf|A8452F F7D9A0 4A2A2C|opointe lyre criniere luth fier|fo|0|.9|Ses bois en lyre attirent la foudre et l'accordent.
+Tambouli|Frappe|bipede|C9604A F7E6C4 7A3630|orond ventre gros:1.1|vi|15|.2|Il tape sur son ventre dès qu'il est content.
+Timbaloup|Frappe|bipede|B14F42 F7E6C4 63302E|orond ventre gros:1.2 maracas|vi|32|.5|Il marche au pas, même quand il est tout seul.
+Tamburoc|Frappe/Métal|golem|8F4A40 F7E6C4 D9A03C|ventre tambour cornes fier gros:1.1|so|0|.9|Son pas donne le tempo aux éboulements.
+Pépiolle|Vent|oiseau|F2C65A FFF3D0 E07B39|tete:1.2 clair|ra|12|.05|Elle chante avant même d'avoir ouvert les yeux.
+Trillette|Vent|oiseau|EBA83E FFF3D0 C95F2E|houppe clair eventail:.8|ra|26|.2|Ses trilles servent de réveil dans tous les villages.
+Aubadour|Vent|oiseau|D9822B FFE9B8 7E3A5C|houppe eventail:1.2 collier ailes fier|ra|0|.6|Il ne chante qu'une fois par jour, au premier rayon.
+Grignotte|Corde|quad|B99A7C F5E6D0 8C6A54|orond queue:.7 tete:1.15 clair|ra|14|.05|Elle ronge les vieux manches de guitare.
+Rongemesure|Corde|quad|967759 F5E6D0 5F4638|orond queue rayures defenses|fo|0|.25|Ses dents claquent à quatre temps, jamais à trois.
+Ocarouille|Onde|escargot|BFD8A0 F0C9A0 D98E73|clair|so|16|.1|Elle souffle dans sa coquille pour appeler la pluie.
+Ocarondine|Onde|escargot|9CC6A8 F6DDB0 B8604F|antennes notes|so|30|.35|Sa coquille garde le bruit de la première averse.
+Conquérine|Onde/Vent|escargot|6FA8A8 FBE8C8 8E4C66|gros:1.2 cornes tuyaux|so|0|.7|On entend la mer dans sa coquille, et parfois une voix.
+Bourdonnet|Corde|insecte|F0B93A 4A3A3C 4A3A3C|antennes ailes:.6 rayures|ra|14|.05|Il tient la même note depuis sa naissance.
+Violarde|Corde/Vent|insecte|C8803A 3C2E3A 3C2E3A|antennes ailes rayures archet|ra|0|.35|Elle frotte ses ailes comme un archet sur la corde.
+Roselin|Sève|goutte|A6C96A E8F0B8 5F8F4C|feuilles|vi|13|.05|Un roseau qui a décidé d'aller voir ailleurs.
+Joncolin|Sève|bipede|86B258 E8F0B8 4C7A40|feuilles flute jambe:1.3|eq|28|.25|Il se taille lui-même une flûte neuve au printemps.
+Sylvorgue|Sève/Vent|arbre|7A5A40 6FA04C D8B04A|tuyaux fier|vi|0|.7|La forêt entière respire par ses tuyaux.
+Clochouette|Métal|oiseau|E2B23E FFF0C4 6B4A34|cloche opointe tete:1.35 oeil:.4|eq|20|.2|Elle sonne les heures, mais jamais la bonne.
+Tocsilame|Métal/Écho|oiseau|B98A2E F6E3AE 4C3A48|cloche:1.2 opointe tete:1.2 oeil:.38 ailes:1.1 fier|fo|0|.6|Quand elle sonne pour de vrai, il est déjà trop tard.
+Pinceronce|Sève/Corde|araignee|6E9A54 D8E8A8 3E5A36|piques|fo|18|.2|Ses épines sont accordées en sol.
+Aranharpe|Corde|araignee|7A5C99 F2D9A6 4A3568|harpe|eq|34|.35|Chaque fil de sa toile donne une note différente.
+Aracorde|Corde/Écho|araignee|54407A F2D9A6 2F2448|harpe couronne lueur gros:1.2|fo|0|.8|Elle rejoue les conversations prises dans ses fils.
+Laineux|Vent|quad|8C7BA6 F3F1EC 5C4C74|laine belier|vi|18|.15|Un agneau de brume. On l'entend avant de le voir.
+Cornebrume|Vent/Écho|quad|6E5F8C E6EAF0 D8A64A|laine belier gros:1.25 trompe|vi|0|.6|Les marins le remercient sans l'avoir jamais vu.
+Têtambour|Frappe|goutte|D87458 FBE6C8 8C3E36|tambour bras|vi|15|.1|Il rebondit en rythme et ne sait pas s'arrêter.
+Caissoclair|Frappe|bipede|B95A46 F7DDB8 6B3030|tambour:1.2 ventre jambe:.8|vi|0|.35|Il ronfle en roulements de tambour.
+Gongouille|Onde/Frappe|grenouille|6FA05A F0D88A 4A7040|gong clair|vi|24|.3|Son coassement fait trembler les flaques à la ronde.
+Crapaugong|Onde/Frappe|grenouille|4F7E58 E8C870 34543E|gong gros:1.25 couronne taches fier|vi|0|.7|Il préside le concert du marais depuis trois siècles.
+Méduline|Onde|flottant|A8C8F0 F0F4FF 7A8CD0|notes|ra|17|.15|Elle flotte au rythme des vagues lentes.
+Médusonate|Onde/Écho|flottant|7C98DC E8E4FF 5A4CA8|anneaux lueur couronne gros:1.15|eq|0|.6|Ses anneaux dessinent la musique que l'eau retient.
+Bulbille|Onde|poisson|F2A65A FFF0D0 E0633C|clair|ra|13|.05|Elle fait des bulles qui éclatent en do.
+Carpédale|Onde|poisson|E07848 FFE4C0 A83E34|rayures nageoires gros:1.1|eq|29|.25|Elle accélère quand on tape du pied sur la berge.
+Dorchestre|Onde/Métal|poisson|D8A03C FFF0C0 8C4A34|nageoires corne couronne gros:1.3 fier|fo|0|.75|Un banc entier obéit au moindre battement de sa queue.
+Crabosso|Onde/Frappe|araignee|D86848 F8D8B0 A04030|cymbales gros:1.05|so|22|.2|Il applaudit tout, même les tempêtes.
+Pinçacier|Métal/Frappe|araignee|8898A8 E8EEF2 566070|cymbales piques gros:1.25 fier|so|0|.6|Ses cymbales ont fendu plus d'une coque.
+Galéchine|Frappe|goutte|B0A090 E8DCC8 786A5C|cristaux|so|16|.1|Un galet qui a appris à ricocher tout seul.
+Rocadence|Frappe|golem|96806C E0CDB0 6A5648|jambe:.8|so|30|.3|Il casse les pierres en mesure, jamais à contretemps.
+Mégalitho|Frappe/Sève|golem|7C7468 C8D0A0 5C7A4C|gros:1.2 feuilles gong fier|so|0|.75|Les anciens dansaient autour de lui sans savoir qu'il écoutait.
+Braisille|Braise|insecte|E86A3A FFD070 6A2C2C|antennes lueur|ra|14|.1|Une braise tombée d'une forge, et qui n'a pas voulu mourir.
+Crépitelle|Braise|insecte|C8482E FFC04A 4A2028|ailes flammes:.6 antennes|ra|30|.3|Elle crépite comme un vieux disque.
+Phonofeu|Braise/Écho|insecte|8C2E34 FFB040 3A1C2A|ailes:1.2 flammes pavillon cornes gros:1.15|fo|0|.75|Les chansons qu'il brûle ressortent par son pavillon.
+Fumerole|Braise|flottant|6C6470 F0A050 4A4450|flammes:.7|vi|19|.2|Elle soupire, et toute la vallée sent la fumée.
+Volcanthe|Braise/Vent|flottant|54485C F07838 3A3044|flammes:1.3 trompe gros:1.2 fier|fo|0|.6|Son chant grave annonce les coulées de lave.
+Salamandoline|Braise/Corde|quad|E05A34 FFDC90 8C2C28|lezard luth orond:0 tete:.9 clair|ra|21|.3|Elle réchauffe ses cordes avant de jouer.
+Dragoluth|Braise/Corde|bipede|B83C2C FFD080 5E2028|lezard:1.3 ailes cornes harpe fier clair|fo|0|.8|On dit que le premier luth fut taillé dans une de ses cornes.
+Accordillo|Corde/Métal|tortue|A87848 F0D8A8 C04A3C|soufflet|so|20|.25|Il s'étire, il se replie, et ça fait une valse.
+Bandonéor|Métal/Corde|tortue|8A5A3C F4DCA0 A83434|soufflet clavier gros:1.2 fier|so|0|.65|Son souffle a fait pleurer plus d'un docker.
+Grelotin|Métal|quad|D8C8E8 FFFFFF 8878B0|orond grelot collier clair|ra|15|.15|Il a peur du noir, alors il tinte.
+Tintinambule|Métal|quad|B8A4D8 FFFFFF 6C5898|olong grelot collier houppe|ra|31|.35|Il marche en dormant, et tout le troupeau le suit au son.
+Carillune|Métal/Écho|cerf|8C78C0 F4F0FF E8C860|cornes carillon collier lueur|eq|0|.8|La nuit, il sonne des heures qui n'existent pas.
+Moussicot|Sève|goutte|7CB068 E0F0B0 4C8048|champignon|vi|14|.05|Il pousse là où quelqu'un a fredonné.
+Champipeau|Sève|bipede|D8C0A0 F8ECD8 B04848|champignon flute jambe:.9|vi|29|.25|Son pipeau attire les autres champignons. Lentement.
+Fongorgue|Sève/Écho|golem|A89078 F0E4CC 7C4468|champignon tuyaux gros:1.1|vi|0|.7|Ses spores retiennent les sons et les relâchent en automne.
+Pétalette|Sève|papillon|F0A0B8 FFF0D8 6CA058|antennes|ra|16|.1|Ses ailes sont des pétales pressés dans un vieux solfège.
+Violune|Corde/Vent|papillon|B8C6EE 8A3F4D 6A3040|antennes violon gros:1.15 lueur|ra|0|.65|Ce papillon ne joue que les nuits de pleine lune.
+Échotin|Écho|flottant|C8B8E0 F4EEFF 9080C0|tete:.9|ra|16|.15|Il répète la fin de tes phrases, puis il s'excuse. S'excuse.
+Réverbère|Écho|flottant|A494D0 F0E8FF F0D070|lueur notes gros:1.05|eq|33|.35|Il éclaire les ruelles où plus personne ne parle.
+Cathédrombre|Écho/Métal|flottant|5C4C88 D8CCF4 E8C050|tuyaux anneaux lueur couronne gros:1.3|vi|0|.85|Une voix y met onze secondes à s'éteindre.
+Tournedisc|Écho/Métal|goutte|4A4456 E8E0D0 D85848|disque bras|eq|22|.25|Il saute toujours au même endroit du morceau.
+Gramophage|Écho/Métal|bipede|3C3648 E8D8B8 C84C40|disque pavillon:1 cape fier|fo|0|.65|Il avale les vieux disques et en connaît tous les refrains.
+Métronard|Frappe|quad|C87040 F8E8D0 503028|opointe queue rayures museau|ra|19|.15|Sa queue bat la mesure. Ne la contrarie pas.
+Tempolynx|Frappe/Vent|quad|A85834 F8E8D0 3C2428|opointe:1.5 queue:1.3 rayures jambe:1.3 fier|ra|0|.55|Il bondit exactement sur le temps fort.
+Castagnole|Frappe|poisson|7C5AA0 F0D8F0 E09848|nageoires tete:1.1|fo|18|.15|Ses mâchoires font clac. Clac clac.
+Flamencorne|Frappe/Braise|poisson|A83C50 FFD8A0 E08038|nageoires corne eventail fier gros:1.15|fo|0|.55|Sa danse fait bouillir l'eau du port.
+Triangleur|Métal|goutte|C0CCD8 F4F8FC 7888A0|cornes grelot|ra|17|.1|Un seul ting, mais au bon moment.
+Xylophant|Frappe/Métal|quad|9CA8B8 F0E8D8 D09848|otombe trompe clavier gros:1.2|vi|36|.4|Les enfants jouent sur son dos. Il connaît tous les airs.
+Mastodonte Blanc|Frappe/Métal|quad|E8E4DC C8D0D8 C89840|otombe trompe clavier defenses gros:1.4 gong|so|0|.85|Il porte sur son dos l'unique partition que personne n'a su jouer.
+Pianoiraude|Corde/Frappe|serpent|2E2A38 F8F4EC 2E2A38|bandes nageoires|eq|25|.3|Elle glisse des graves aux aigus sans faire un pas.
+Clavécaille|Corde/Frappe|serpent|3A2A44 F8F0E0 C8A040|bandes nageoires couronne gros:1.3 fier|fo|0|.7|Chaque écaille est une touche. Certaines sont fausses exprès.
+Zéphirin|Vent|quad|D8ECF4 FFFFFF 90B8D0|olong queue clair|ra|17|.15|Il court plus vite que son propre bruit.
+Alizéphyr|Vent|cerf|A8D0E4 FFFFFF 5C90B8|olong queue:1.3 ailes:.8|ra|0|.55|Là où il passe, les girouettes hésitent.
+Perlouvre|Onde|bipede|7C9CB8 F0F4F0 4C6C90|clair queue orond|eq|16|.1|Elle ouvre les coquillages en frappant deux galets en rythme.
+Loutharpe|Onde/Corde|bipede|5C80A8 F0F4F0 34507C|clair queue harpe orond|eq|0|.45|Elle joue sur le dos, en se laissant porter par le courant.
+Glaçoline|Onde/Métal|papillon|C8E8F8 FFFFFF 78A8D0|cristaux antennes|ra|24|.3|Ses ailes de givre tintent quand elle a froid.
+Cristallune|Onde/Métal|papillon|98C8F0 F0F8FF 5878C0|cristaux lueur couronne gros:1.25|eq|0|.7|Un harmonica de verre s'est envolé un soir d'hiver.
+Neigelot|Onde|goutte|F0F6FC C8E0F4 E08848|grelot cornes|vi|18|.1|Une boule de neige qui a avalé un grelot.
+Avalanchœur|Onde/Frappe|golem|E4F0F8 A8C8E4 7098C8|laine gros:1.25 cristaux fier|so|0|.6|Quand il chante, mieux vaut ne pas être en dessous.
+Dormouse|Écho/Sève|quad|C8A890 F8ECDC 8C6C5C|orond queue gros:1.15 clair|vi|20|.15|Elle berce les autres et s'endort la première.
+Berceloir|Écho/Sève|quad|A08070 F4E4D0 685048|orond queue:1.4 gros:1.3 notes|vi|0|.5|Personne n'a jamais entendu la fin de sa berceuse.
+Marimbambou|Sève/Frappe|bipede|C8C080 F4F0C8 5C8C44|orond feuilles maracas clair|eq|21|.2|Il taille ses lames dans les bambous qu'il ne mange pas.
+Balafonce|Sève/Frappe|bipede|98A058 F0ECC0 3C6834|orond clavier maracas feuilles gros:1.25 fier|fo|0|.6|Il charge toujours sur la dernière note.
+Sistrelle|Métal/Vent|oiseau|78A0C0 E8F4FF E0B040|eventail houppe collier|ra|23|.25|Les plumes de sa queue sont des sistres.
+Paonphare|Métal/Vent|oiseau|3C6CA8 D8ECFF E8B838|eventail:1.8 houppe jambe:1.7 couronne collier|eq|0|.7|Il fait la roue, et tout un orchestre se tait.
+Harmoniglu|Vent/Onde|poisson|60B0B0 E8FFF4 30787C|soufflet nageoires|eq|20|.2|Il respire en accords mineurs.
+Baleinote|Onde/Écho|poisson|5078A8 E8F0F8 344C78|gros:1.5 clair notes pavillon|vi|38|.5|Son chant traverse l'océan et arrive des années plus tard.
+Léviacanthe|Onde/Écho|poisson|34507C D8E8F8 E8C060|gros:1.7 clair couronne tuyaux anneaux|vi|0|.95|Les vieux marins disent que la marée, c'est sa respiration.
+Mirliton|Vent|insecte|F07890 FFF0C0 5C78C0|corne ailes:.5 taches|ra|15|.05|Il est de toutes les fêtes, invité ou pas.
+Serpentin|Vent/Braise|serpent|F0A050 FFF4D0 D04878|bandes houppe|ra|0|.35|Il se déroule d'un coup, surtout quand on ne s'y attend pas.
+Oudrague|Corde/Braise|tortue|C89058 F4DCB0 84482C|luth cornes|fo|26|.3|Il traverse le désert de cendres sur trois notes.
+Sitarasque|Corde/Braise|tortue|A06038 F4D090 5C2C24|luth piques cornes gros:1.25 flammes fier|fo|0|.75|Ses cordes sympathiques vibrent quand un volcan se réveille.
+Bruissille|Sève/Vent|papillon|98C870 F0F8D0 5C8840|antennes feuilles|ra|15|.05|On la prend pour une feuille, jusqu'à ce qu'elle applaudisse.
+Forêveuse|Sève/Écho|cerf|5C8C5C E0F0C0 A8784C|bois feuilles fleur|vi|0|.6|Sur ses bois, les saisons ne sont pas toutes d'accord.
+Bugloup|Métal/Vent|quad|C0A050 FFF4D0 6C5030|opointe trompe:1 queue|fo|22|.25|Il sonne la charge, puis se cache derrière toi.
+Clairongarou|Métal/Vent|bipede|98782C FFF0C0 48341C|opointe:1.4 pavillon queue:1.3 criniere fier|fo|0|.7|Les soirs de lune, c'est lui qui répond aux loups.
+Sourdinette|Écho|quad|706880 D8D0E8 484058|olong otombe clair oeil:.3|ra|18|.2|Elle marche sans un bruit, et cela la rend triste.
+Murmurant|Écho|quad|585070 D0C4E8 342C4C|olong:1 cape anneaux queue|ra|0|.55|Il garde les secrets qu'on lui dit à l'oreille.
+Tisonnette|Braise/Métal|oiseau|D85038 FFE0A0 503438|cloche:.7 flammes:.5 clair|fo|21|.25|Elle couve ses œufs dans les cendres de la forge.
+Forgécho|Braise/Métal|golem|5C4C50 F0B050 D86030|cloche flammes tambour:.8 fier lueur|so|0|.7|Son marteau frappe l'enclume, et son cœur le contretemps.
+Algorythme|Onde/Sève|serpent|4C9C80 D8F4D0 2C6858|feuilles nageoires bandes|eq|24|.25|Il ondule selon un calcul que lui seul comprend.
+Sargassolo|Onde/Sève|serpent|347C6C D0F0C8 1C4C48|feuilles nageoires bandes gros:1.4 cornes fier|vi|0|.65|Un solo de lui dure une marée entière.
+Pierrésonne|Frappe/Écho|goutte|8C88A0 D8D4E8 B8A0E8|cristaux lueur|so|23|.25|Tape dessus : la réponse vient d'une autre grotte.
+Stalactone|Frappe/Écho|golem|6C6888 C8C0E8 A888F0|cristaux piques gros:1.1 lueur|so|0|.65|Il lui faut mille ans pour finir une gamme.
+Criquart|Sève/Corde|insecte|A8C848 F0F8B0 4C6C24|antennes archet|ra|14|.05|Il ne joue jamais une note entière.
+Cigalant|Sève/Corde|insecte|7CA038 F0F0A0 3C5420|antennes ailes archet violon|ra|0|.35|L'été, il oublie de dormir. L'hiver, il oublie l'été.
+Tumulte|Frappe/Braise|bipede|9C4838 F8C080 482428|cornes ventre gros:1.15 flammes:.7|fo|27|.3|Il faut toujours qu'il joue plus fort que le voisin.
+Pandémonium|Frappe/Braise|golem|7C2C2C F8B060 341820|cornes:1.5 ventre flammes cymbales fier|fo|0|.8|Quarante tambours, zéro partition.
+Pluvioline|Onde/Corde|oiseau|5C90C0 E8F4FC 2C5080|violon houppe jambe:1.9 clair|ra|25|.3|Elle joue sous la pluie pour que personne ne la voie pleurer.
+Averselle|Onde/Corde|oiseau|3C70A8 E0F0FC 1C3868|violon houppe jambe:2.5 ailes:1.1 archet|eq|0|.65|Son archet est un éclair très fin.
+Quartzelin|Métal/Écho|cerf|B8D0D8 F4FCFF 70B0C8|corne cristaux tete:1.1|eq|28|.35|Sa corne sonne un la parfait. Les luthiers la cherchent.
+Diapasaure|Métal/Écho|cerf|88B0C0 F4FCFF 4888A8|lyre cristaux anneaux gros:1.1 fier|eq|0|.8|Il suffit qu'il passe pour que tout l'orchestre soit juste.
+Lampyrique|Braise/Écho|insecte|383050 F8E070 201C34|lueur antennes ailes:.6|ra|20|.15|Son ventre s'allume quand il trouve la rime.
+Lucioleil|Braise/Écho|papillon|F0C050 FFF8D8 483860|lueur antennes flammes:.6 couronne|ra|0|.55|Elle écrit des vers dans la nuit, et la nuit les efface.
+Carapaxe|Métal|tortue|788890 D8E0E4 505C68|piques|so|24|.2|Sous sa carapace, on entend une boîte à musique.
+Citadelune|Métal|tortue|5C6C7C D8E4EC 38445C|piques carillon gros:1.35 couronne fier|so|0|.65|Un village entier a vécu sur son dos, le temps d'une chanson.
+Nuagin|Vent|goutte|F4F4F8 D8E4F4 A8B8D8|laine notes|vi|19|.1|Il pleut quand il rate une note.
+Orageuse|Vent/Métal|flottant|5C6484 E8ECF8 F0D048|laine cymbales lueur gros:1.2|fo|0|.6|Le tonnerre, ce sont ses cymbales. L'éclair, c'est son humeur.
+Koralto|Onde/Vent|poisson|F08C8C FFF0E8 B84C64|nageoires trompe clair|eq|22|.2|Une voix d'alto dans un corps de poche.
+Sirénade|Onde/Vent|serpent|D0708C FFE8E8 7C3C64|nageoires harpe houppe gros:1.2|eq|0|.6|Son chant ne perd personne : il ramène les bateaux.
+Balalourse|Corde|bipede|8C6448 F0DCC0 583C2C|orond luth gros:1.2 clair|vi|27|.3|Sa danse fait trembler la glace, mais jamais casser.
+Ursymphonie|Corde/Vent|bipede|6C4834 F0D8B8 3C2820|orond harpe luth gros:1.4 collier fier|vi|0|.75|Elle peut diriger un hiver entier d'une seule patte.
+Kalimbette|Métal/Sève|quad|B87C54 F4E4C4 6C8C4C|orond clavier feuilles tete:1.15|eq|22|.2|Ses lamelles chantent quand on la caresse.
+Sanzambre|Métal/Sève|quad|98603C F8D898 54743C|orond:1 clavier feuilles bois criniere|eq|0|.6|L'ambre de son dos garde une chanson vieille de mille étés.
+Capriscorde|Corde/Frappe|cerf|D0C0A8 F8F4E8 785C44|cornes:1.6 tambour:.7 barbe|ra|26|.25|Elle saute de rocher en rocher sans jamais rater un temps.
+Bouquetonnerre|Corde/Frappe|cerf|A89878 F4ECD8 503C30|belier tambour criniere fier gros:1.15|fo|0|.65|Ses sabots sur la crête, et la vallée croit à l'orage.
+Poussonore|Écho/Vent|oiseau|E8D0F0 FFF8FF A878C0|tete:1.3 notes clair|ra|17|.1|Un poussin qui chante plus grave que son père.
+Corvocal|Écho/Vent|oiseau|3C3450 9C88C0 5C4878|houppe ailes pavillon fier|fo|0|.5|Il imite les absents. On ne sait pas s'il faut l'en remercier.
+Lierretournelle|Sève/Corde|serpent|5C9048 E0F0B8 305828|feuilles bandes fleur|eq|25|.2|Elle s'enroule autour du refrain et ne le lâche plus.
+Glycinelle|Sève/Corde|arbre|8C7058 B088D0 7C50A8|harpe fleur|vi|0|.6|Sous ses grappes, on a échangé beaucoup de promesses.
+Ronfleuve|Onde|grenouille|5890A0 E0F0E8 386470|gros:1.3 clair soufflet|vi|0|.45|Le fleuve a pris son nom, pas l'inverse.
+Guimbardou|Métal/Corde|bipede|A89048 F8ECC0 585028|antennes trompe jambe:1.2|ra|0|.45|Boing. C'est à peu près tout ce qu'il a à dire, et c'est assez.
+Tambourinette|Frappe/Vent|papillon|F0B060 FFF4DC B84C3C|ventre antennes grelot|ra|0|.45|Elle vole en faisant tourner toute la fête avec elle.
+Lanternoir|Écho/Braise|flottant|2C2840 F0A040 F0D080|lueur cloche flammes:.6|eq|0|.5|Il attend au bord des chemins ceux qui ne reviendront pas.
+Vielleroue|Corde/Écho|golem|9C6C44 F4E0B8 5C3C28|disque harpe gros:1.05|vi|0|.55|Une vielle oubliée dans un grenier, que le grenier a réveillée.
+Boîtamélie|Métal/Écho|goutte|D8A8B0 FFF4F0 A0607C|clavier couronne notes|so|0|.55|Remonte-la avec douceur : elle n'a qu'une seule mélodie.
+Solfégure|Corde/Écho|cerf|F0E8D8 3C3448 3C3448|rayures lyre notes jambe:1.15|ra|0|.6|Les notes de sa robe changent. Personne n'a fini de la lire.
+Thérémince|Écho/Métal|araignee|78E0D0 F0FFFC 3C7C80|antennes lueur anneaux jambe:1.2|ra|0|.6|On en joue sans la toucher. Elle préfère.
+Mistralion|Vent/Braise|quad|E0B060 FFF4D8 C87038|criniere queue:1.3 gros:1.15 fier collier|fo|0|.7|Quand il rugit, les portes claquent dans trois villages.
+Chœuralys|Sève/Onde|arbre|C8B098 F0A8B8 E87890|fleur notes nageoires|vi|0|.65|Un récif d'arbres qui chante à marée haute.
+Papelyre|Vent/Corde|papillon|F4ECD8 C84C40 4A3C48|harpe antennes notes|ra|24|.3|Né d'une partition pliée en quatre et oubliée sur un banc.
+Origamélo|Vent/Corde|oiseau|FAF4E4 D85848 3C3448|harpe eventail:1.3 jambe:1.8 ailes:1.2|ra|0|.65|Déplie-le, et tu pourras lire l'air qui l'a fait naître.
+Ocarinoé|Sève/Onde|tortue|88A868 F4ECC0 B87850|fleur tuyaux:1 clair|vi|0|.55|Une île entière dort sur son dos et ronfle en sol majeur.
+Aurélyre|Métal/Vent|oiseau|F0CC58 FFFCE8 D88C30|lyre eventail:1.7 jambe:1.8 ailes couronne lueur|eq|0|1|La première à avoir chanté. Elle n'a jamais dit pourquoi.
+Requiemme|Écho/Onde|flottant|3C4470 B8C8F0 88A0E8|anneaux cape lueur couronne notes gros:1.25|vi|0|1|Elle chante une fois pour chaque être, et ce n'est pas triste.
+Primordion|Frappe/Braise|golem|40302C F0A048 F0C860|tambour:1.3 flammes cristaux couronne lueur gros:1.25 fier|so|0|1|Le premier battement du monde. Il le tient encore.
+Grand Silence|Silence|flottant|242034 8C84B0 B9B3D6|cape cloche:1.3 anneaux lueur gros:1.45 bras|vi|0|1|Là où il passe, même les pas ne font plus de bruit.
+# Au-delà de cette ligne (rareté 2) : absentes du carnet. À découvrir en jouant plutôt qu'ici.
+Brouillon|Corde/Sève|bipede|F2ECDC 5C5650 D8604C|houppe notes oeil clair gros:.95|eq|0|2|Le tout premier dessin, au dos d'une feuille. Les autres sont venues après.
+Évanelle|Écho/Vent|flottant|E4E8F4 A8B4D8 F6F8FF|cape lueur anneaux antennes clair|vi|0|2|Elle était là avant qu'on se taise pour l'écouter.

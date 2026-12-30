@@ -1,0 +1,1551 @@
+# L'HISTOIRE. Modifie, enregistre, relance le jeu. Syntaxe :
+# objet id|nom|description        quete id|principale ou annexe|titre        etape n|objectif|cible (pnj:id ou lieu:id)
+# pnj id|nom|lieu|position (x,y en %, ou salle, fontaine)|apparence|condition de présence
+# evenement lieu|condition : se joue tout seul en arrivant. si condition : premier bloc valable = celui qui est joué.
+# Lignes : texte simple = le personnage parle ; [Nom] texte = un autre parle ; * texte = narration ; ?condition texte = ligne facultative
+# > commandes : quete, fin, drapeau, objet, eclats, soin, sonelle, combat, rencontre, choix, ecran, aller, depart, voix
+# Conditions (séparées par &) : drapeau  !drapeau  q.main=3  q.main>3  q.main<3  prises>20  obj.miel  a.Échotin
+
+objet corde|Corde de sol|La corde volée d'Ysaure. Elle vibre encore d'une voix de femme.
+objet cylindre|Cylindre n° 212|« Élise, côte des Conques. Pour mon enfant. »
+objet lettre|Lettre d'Anatole|Une enveloppe jaunie, jamais ouverte.
+objet clochette|Clochette d'Ilan|Elle ne fait aucun bruit, mais on la sent dans la paume.
+objet ruban|Ruban bleu|Il était noué à une branche, à hauteur d'adulte.
+objet sifflet|Sifflet de roseau|Swann et moi l'avons taillé à sept ans. Il ne joue que trois notes.
+objet chaussettes|Chaussettes à l’envers|Vingt-deux paires, une par hiver.
+objet cle_loge|Clé de la loge|Une petite clé de théâtre. L'étiquette dit : « Aurelle-la-Haute, porte de service ».
+objet berceuse|Berceuse de Lilas|Quatre mesures, écrites par une enfant.
+
+quete main|principale|Ce qui reste d'une voix
+etape 1|Parler à Odile, près de la fontaine de Clairtimbre|pnj:odile
+etape 2|Traverser la prairie jusqu'à Roseclair, à l'ouest|lieu:rose
+etape 3|Rencontrer Basile, la Voix du Vent|pnj:basile
+etape 4|Retrouver l'archiviste dans la Prairie des Souffles|pnj:vesper1
+etape 5|Rendre sa plume à Basile|pnj:basile
+etape 6|Traverser le Bois des Cordes jusqu'à Luthecombe|lieu:luthe
+etape 7|Rencontrer Ysaure, la Voix des Cordes|pnj:ysaure
+etape 8|Suivre la corde volée dans la Grotte des Échos|pnj:echo1
+etape 9|Rapporter la corde à Ysaure|pnj:ysaure
+etape 10|Gagner Martelame par la carrière|lieu:marte
+etape 11|Rencontrer Gontran, la Voix de la Frappe|pnj:gontran
+etape 12|Trouver Petit-Jean dans la carrière|pnj:petitjean
+etape 13|Donner des nouvelles à Gontran|pnj:gontran
+etape 14|Rejoindre Port-Marée par la côte|lieu:port
+etape 15|Rencontrer Maïwenn, la Voix de l'Onde|pnj:maiwenn
+etape 16|Affronter l'archiviste au Phare noyé|pnj:vesper3
+etape 17|Écouter le cylindre resté sur le phonographe|pnj:phono
+etape 18|Retourner voir Maïwenn|pnj:maiwenn
+etape 19|Traverser les Landes de Braise|lieu:souffle
+etape 20|Rencontrer Cendre, la Voix de la Braise|pnj:cendre
+etape 21|Parler à la visiteuse de la forge|pnj:ysoline1
+etape 22|Relever le défi de Cendre|pnj:cendre
+etape 23|Passer le marais jusqu'à Racinelle|lieu:racine
+etape 24|Rencontrer Mamé Racine, la Voix de la Sève|pnj:mame
+etape 25|Chercher l'arbre au ruban, dans le marais|pnj:arbre
+etape 26|Revenir vers Mamé Racine|pnj:mame
+etape 27|Traverser la Plaine muette|lieu:haute
+etape 28|Voir la Conservatrice à Aurelle-la-Haute|pnj:ysoline2
+etape 29|Retrouver Swann près des Archives|pnj:swann3
+etape 30|Entrer dans les Archives|lieu:archives
+etape 31|Trouver ce que les Archives cachent|pnj:chambre
+etape 32|Parler à Armance, la Voix du Métal|pnj:armance
+etape 33|Retrouver Swann en ville|pnj:swann4
+etape 34|Franchir les Monts de Givre|lieu:echo
+etape 35|Rencontrer Nive, la Voix de l'Écho|pnj:nive
+etape 36|Rejoindre Swann dans les Monts de Givre|pnj:swann5
+etape 37|Retourner voir Nive|pnj:nive
+etape 38|Prendre le sentier du Beffroi|lieu:sentier
+etape 39|Parler à Odile devant la porte|pnj:odile2
+etape 40|Entrer dans le Beffroi|lieu:beffroi
+etape 41|Vesper garde l'escalier|pnj:vesper5
+etape 42|Arrêter Ysoline avant le Grand Accord|pnj:ysoline3
+etape 43|S'approcher de la cloche fêlée|pnj:silence
+etape 44|Rentrer à la maison|pnj:pere
+
+quete bol|annexe|Un bol de trop
+etape 1|Demander à l'apothicaire de Roseclair pourquoi on oublie|pnj:sidonie
+etape 2|Rapporter la réponse à papa|pnj:pere
+quete lettre|annexe|La lettre sans voix
+etape 1|Porter la lettre à Marthe, à Luthecombe|pnj:marthe
+etape 2|Apprivoiser un Échotin (Grotte des Échos), puis voir Marthe|pnj:marthe
+etape 3|Raconter la suite à Anatole, à Roseclair|pnj:anatole
+quete luthier|annexe|Le luthier qui n'entend plus
+etape 1|Montrer un Tambouli à Anselme (il y en a dans la carrière)|pnj:anselme
+quete mine|annexe|Trois coups dans la pierre
+etape 1|Écouter la paroi, dans la Grotte des Échos|pnj:paroi
+etape 2|Rapporter les noms à la vieille Berthe, à Martelame|pnj:berthe
+quete bal|annexe|Le bal du port
+etape 1|Convaincre Colin l'accordéoniste, à Roseclair|pnj:colin
+etape 2|Convaincre Dora la batteuse, à Martelame|pnj:dora
+etape 3|Retourner voir Jeannot au port|pnj:jeannot
+quete clochette|annexe|Une cloche pour Noor
+etape 1|Porter la clochette à Noor, à Racinelle|pnj:noor
+etape 2|Donner la réponse de Noor à Ilan, à Soufflebraise|pnj:ilan
+quete herbier|annexe|L'herbier sonore
+etape 1|Montrer à Flore un Roselin, un Moussicot et une Pétalette|pnj:flore
+quete gris|annexe|La petite fille grise
+etape 1|Montrer un Mirliton à Mina, dans la Plaine muette|pnj:mina
+quete bocaux|annexe|Trois bocaux
+etape 1|Rendre le bourdonnement à la ruche de Clairtimbre|pnj:ruche
+etape 2|Rendre le refrain au moulin de Roseclair|pnj:moulin
+etape 3|Rendre le cri à la mouette de Port-Marée|pnj:mouette
+etape 4|Dire à Célestin que c'est fait|pnj:celestin
+quete jumeaux|annexe|Les jumeaux de Hautécho
+etape 1|Porter la parole d'Osric à Aldric|pnj:aldric
+etape 2|Revenir vers Osric|pnj:osric
+quete carnet|annexe|Le grand carnet d'Hortense
+etape 1|Montrer 15 Sonelles à Hortense, à Clairtimbre|pnj:hortense
+etape 2|Montrer 40 Sonelles à Hortense|pnj:hortense
+etape 3|Montrer 80 Sonelles à Hortense|pnj:hortense
+etape 4|Montrer 120 Sonelles à Hortense|pnj:hortense
+etape 5|Compléter le carnet : 150 Sonelles|pnj:hortense
+quete duel|annexe|La Boucle d'Or
+etape 1|Battre Rosalba, à Aurelle-la-Haute|pnj:rosalba
+etape 2|Battre Fulgence, à Hautécho|pnj:fulgence
+etape 3|Battre la championne Séraphine, au Jardin du Silence|pnj:seraphine
+quete lilas|annexe|Quatre mesures pour Lilas
+etape 1|Chercher la chambre de Lilas, dans les Archives|pnj:coffret
+etape 2|Porter la berceuse à Ysoline, au Jardin|pnj:ysoline4
+quete aube|annexe|La première chanson
+etape 1|Suivre le chant jusqu'à la Prairie des Souffles|pnj:aurelyre
+quete marees|annexe|Un chant pour chacun
+etape 1|Écouter le fond du Phare noyé|pnj:requiemme
+quete battement|annexe|Le premier battement
+etape 1|Poser la main sur la roche de la Grotte des Échos|pnj:primordion
+
+quete brebis|annexe|Trois brebis et un sifflet
+etape 1|Retrouver la brebis partie dans la Prairie des Souffles|pnj:brebis1
+etape 2|Retrouver la deuxième, dans le Bois des Cordes|pnj:brebis2
+etape 3|Retrouver la troisième, sur la Côte des Conques|pnj:brebis3
+etape 4|Raconter le voyage à Firmin, dans la prairie|pnj:berger
+quete chene|annexe|L'arbre qui refuse
+etape 1|Écouter le vieux chêne, dans le Bois des Cordes|pnj:chene
+etape 2|Dire à Garance ce que le chêne raconte|pnj:bucheronne
+quete bouteilles|annexe|Des bouteilles à la mer
+etape 1|Montrer la bouteille à Solène, à Port-Marée|pnj:solene
+etape 2|Trouver qui répond, au Phare noyé|pnj:yann
+etape 3|Revenir voir Solène|pnj:solene
+quete ambroise|annexe|Une montagne qui ronfle
+etape 1|Poser l'oreille sur la fissure, dans les Landes de Braise|pnj:fissure
+etape 2|Dire à Ambroise ce que tu as entendu|pnj:ambroise
+quete assis|annexe|Le village assis
+etape 1|Réveiller la vieille au seau, dans la Plaine muette|pnj:assise1
+etape 2|Réveiller l'homme à la porte|pnj:assise2
+etape 3|Réveiller celle qui attend au bout du banc|pnj:assise3
+quete pas|annexe|Le même pas
+etape 1|Faire marcher Hector le réverbère, à Aurelle-la-Haute|pnj:allumeur
+etape 2|Demander à Dora un vrai boucan, à Martelame|pnj:dora2
+etape 3|Revenir voir Prudence, à Aurelle-la-Haute|pnj:prudence
+quete soupe|annexe|La soupe de Josèphe
+etape 1|Demander du miel à papa, à Clairtimbre|pnj:pere
+etape 2|Demander du sel à Jeannot, à Port-Marée|pnj:jeannot
+etape 3|Demander une braise à Ilan, à Soufflebraise|pnj:ilan
+etape 4|Rapporter le tout à Josèphe, à Hautécho|pnj:josephe
+quete augustin|annexe|Chaussettes à l'envers
+etape 1|Demander à Maïwenn si elle a connu Augustin|pnj:maiwenn
+etape 2|Fouiller la voilerie, à Port-Marée|pnj:malle
+etape 3|Retrouver Vesper, au Jardin du Silence|pnj:vesper6
+
+# ------------------------------------------------------------------ CLAIRTIMBRE
+evenement bourg|!intro
+> drapeau intro
+> ecran Cette nuit, la grande cloche du Beffroi s'est fêlée.
+> ecran Au matin, des sons manquaient. Le grincement du portail. Le rire du boulanger. Et quelque chose d'autre, que personne n'arrivait à nommer.
+> ecran Moi, je sais ce qui manque. Quelqu'un me chantait une berceuse. Je me rappelle l'air. Pas le visage. Pas le nom.
+> quete main 1
+* Odile m'attend près de la fontaine. Flèches ou ZQSD pour marcher, Maj pour courir, Entrée pour parler.
+
+pnj odile|Odile|bourg|61,50|peau=9A6A4C chev=ECE8E0 coif=chignon habit=6E4A86 robe acc=D8A23C canne|q.main<38
+si q.main=1
+Te voilà. Tu as mal dormi, toi aussi. Tout le monde croit que c'est l'orage.
+Écoute. Non, vraiment, écoute. Le ruisseau. Il coule, et on ne l'entend plus.
+Les sons du pays d'Aurelle s'échappent. Certains prennent corps. On les appelle des Sonelles. Mes grands-parents en parlaient comme d'une fable.
+Trois d'entre elles ont dormi contre ma porte cette nuit. Je crois qu'elles ne sont pas venues pour moi.
+> depart
+Elle t'a choisi, on dirait. Ne la commande pas : accorde-toi à elle. C'est toute la différence.
+Huit gardiens veillent sur les huit Voix d'Aurelle. Avec leurs notes, je pourrai peut-être réaccorder la cloche. Mes jambes ne me portent plus si loin. Les tiennes, si.
+> objet miel 5
+Et dix grelots de cuivre. Lance-en un vers une Sonelle fatiguée : il ouvre l'accord. Un bon grelot pardonne beaucoup. La boutique en vend, sous le grelot doré.
+> objet grelot 10
+> quete main 2
+Commence par Basile, à Roseclair, à l'ouest. Et si tu croises des gens en gris avec des bocaux... ne leur donne pas ton nom.
+si q.main<6
+Vent, Corde, Frappe, Onde... Chaque son en domine deux autres et en craint deux. Regarde les couleurs pendant les combats : elles te diront ce qui résonne.
+Pour apprivoiser une Sonelle, fatigue-la un peu, choisis « S'accorder », lance un grelot, puis pose ton onde sur la sienne. Plus le grelot est beau, plus c'est simple.
+si q.main<18
+On m'a dit que tu as entendu une voix, dans la grotte. Une voix de femme.
+Je... Il faut que j'écrive ça. Excuse-moi. À mon âge, on note tout, chaque matin. Sinon on perd.
+si q.main<30
+Tu grandis, {nom}. Tu as sa façon de pencher la tête pour écouter.
+* La façon de qui ? Odile regarde ailleurs.
+si
+Le Beffroi se voit d'ici, par temps clair. Je ne le regarde plus beaucoup.
+
+pnj pere|Papa|bourg|30,42|peau=F0C49C chev=6A4630 coif=court habit=E8DCC4 bas=6A5444 acc=F6F0E4 tablier barbe|
+si q.soupe=1
+Du miel pour une soupe ? De la soupe au miel ? ...Tu sais que quelqu'un faisait ça, ici. J'ai le goût sur le bout de la langue. Prends le grand pot.
+> quete soupe 2
+si fini&q.main=44
+Tu es là. Assieds-toi, le pain est chaud.
+* Il y a deux bols sur la table. Et un troisième.
+Élise. Elle s'appelait Élise. Elle mettait trop de miel dans tout. Elle chantait faux le matin et juste le soir.
+Un an que je pose un bol de trop sans savoir pour qui. Un an, {nom}. Ce matin, je le savais.
+?choix_libre Je ne l'entends plus. Mais je sais qui je n'entends plus. Tu ne peux pas imaginer comme c'est mieux.
+?choix_garder Et ce phonographe... Tu veux bien le poser là ? Pas trop près. Je ne suis pas sûr d'oser tous les jours.
+> fin main
+> ecran FIN DE L'HISTOIRE PRINCIPALE
+> ecran Aurelle est grande, et des chansons y traînent encore. Le Jardin du Silence est ouvert, derrière le Beffroi.
+> quete aube 1
+> quete marees 1
+> quete battement 1
+> quete lilas 1
+si q.bol=0&depart
+Tu pars vraiment ? Prends du miel. Et prends une écharpe.
+Dis, toi qui vas croiser du monde... Tous les matins, je pose un bol de trop sur la table. Je ne sais pas pourquoi. Ça me rend triste, et je ne sais pas pourquoi non plus.
+Si tu trouves quelqu'un de savant là-dessus, demande-lui. Discrètement.
+> quete bol 1
+> objet miel 3
+> objet partition 2
+si q.bol=2
+Alors ? Tu as demandé ?
+* Je lui répète les mots de Sidonie : on n'oublie pas les gens, on oublie leur son. Et le reste n'a plus rien à quoi s'accrocher.
+Donc il y a quelqu'un. Il y a eu quelqu'un.
+Je vais continuer à poser le bol, alors. Au cas où.
+> fin bol
+> eclats 300
+> objet grandmiel 3
+si fini
+Trois bols. Tous les matins. Et trop de miel dans tout.
+si
+Rentre quand tu veux. La porte grince toujours... enfin, elle grinçait.
+
+pnj hortense|Hortense|bourg|66,34|peau=E8B48C chev=B04C30 coif=boucle habit=4C8C7C robe lunettes acc=E0A03C|
+si q.carnet=0&depart
+Une Sonelle ! Ne bouge pas, je dessine. Trop tard, elle a bougé.
+J'en ai compté cent cinquante dans les vieux chants. Cent cinquante ! Remplis ce carnet pour moi et je te récompenserai. Scientifiquement.
+> quete carnet 1
+si q.carnet=1&prises>14
+Quinze ! Mon crayon fume. Tiens, un diapason mieux trempé : l'accord vient plus vite avec lui.
+> objet diapason 1
+> eclats 500
+> quete carnet 2
+si q.carnet=2&prises>39
+Quarante ! J'ai dû racheter des cahiers. Celui-ci te servira davantage qu'à moi.
+> objet diapason 1
+> objet baume 5
+> eclats 1200
+> quete carnet 3
+si q.carnet=3&prises>79
+Quatre-vingts. Tu sais que tu as vu plus de vivant que toute l'Académie réunie ?
+> objet diapason 1
+> objet grandmiel 10
+> eclats 2100
+> quete carnet 4
+si q.carnet=4&prises>119
+Cent vingt... Je dois m'asseoir. Je suis déjà assise. Je dois m'asseoir davantage.
+> eclats 4400
+> objet baume 15
+> objet grelot5 1
+> quete carnet 5
+si q.carnet=5&prises>149
+Cent cinquante. Même le Silence.
+J'ai passé ma vie à vouloir finir ce carnet. Maintenant qu'il est plein, je n'ai qu'une envie : sortir les écouter.
+> fin carnet
+> eclats 19600
+> ecran CARNET COMPLET. Les 150 sons d'Aurelle ont un nom, et c'est toi qui les as rencontrés.
+si q.carnet>0
+Tu en es à {prises} ! Cherche partout : les grottes, les phares, les endroits qui font peur. Surtout ceux qui font peur.
+si
+Tu n'aurais pas vu passer un lapin qui tinte ? Non ? Dommage.
+
+pnj ruche|La ruche|bourg|78,70|objet=ruche|q.bocaux>0
+si q.bocaux=1
+* Une ruche muette. Les Bourdonnets tournent autour sans oser entrer. J'ouvre le premier bocal.
+* Le bourdonnement s'échappe, hésite, puis retrouve la porte tout seul. Cinq cents petites ailes lui répondent.
+> quete bocaux 2
+si
+* Ça bourdonne. Ça bourdonne même très bien.
+
+pnj gamin|Titouan|bourg|60,74|peau=F0C49C chev=E0B050 coif=pics habit=C8583C enfant|
+si fini
+Maman dit que t'as fait taire un monstre. Moi je dis que t'as fait taire le bruit de rien. C'est plus dur.
+si voix4
+T'es passé au journal ! Enfin, y'a pas de journal. Mais je l'ai crié partout.
+si
+Quand on tombe dans le trou du silence, il paraît qu'on oublie son propre prénom. J'ai écrit le mien sur ma main. Regarde : Titouan. Avec un T.
+
+# ------------------------------------------------------------------ PRAIRIE
+evenement souffles|q.main=2&!swann1
+> drapeau swann1
+[Swann] {nom} ! Attends-moi ! Tu marches comme si on te poursuivait.
+[Swann] Alors c'est vrai, Odile t'envoie courir le pays. Et moi, elle me dit « occupe-toi du ruisseau ». Du ruisseau !
+[Swann] J'ai trouvé une Sonelle aussi. Enfin, elle m'a mordu et elle est restée. On compare ?
+> combat swann1|Swann|chev=2E2A38 coif=pics habit=8C3A4C bas=3A3F4C acc=E8E0D0 echarpe|Grignotte 4,Nuagin 5|120
+[Swann] Bon. Elle a mordu, mais pas assez fort.
+[Swann] Tu te souviens de notre sifflet ? Trois notes, un seul air. On était persuadés que c'était de la musique.
+[Swann] Je vais aller voir le Conservatoire, à la capitale. Ils cherchent des gens. Des gens qui veulent réparer ça pour de bon. On se croisera !
+
+pnj vesper1|Vesper|souffles|50,28|peau=D8A888 chev=C8C4CC coif=long habit=6A6C78 bas=44465A acc=4C4E5C cape grand|q.main=4
+si
+Encore un enfant avec un diapason. Recule. Je travaille.
+Cette plume est classée : « Vent, soliste, dernier exemplaire connu ». Elle sera en sécurité dans un bocal. Pas sur un vieux joueur de pipeau.
+[Vesper] Vous croyez qu'on vole. On range.
+> combat vesper1|Vesper|peau=D8A888 chev=C8C4CC coif=long habit=6A6C78 bas=44465A acc=4C4E5C cape grand|Triangleur 6,Pépiolle 7|200
+Garde ta plume. Elle finira muette, comme le reste, et tu viendras nous supplier d'en avoir conservé une copie.
+> quete main 5
+
+pnj berger|Firmin|souffles|66,62|peau=C89068 chev=8C8478 coif=court habit=8C7450 acc=C8A060 chapeau barbe canne|
+si q.brebis=4
+Les trois ? Même la vieille Honorine, celle qui boude ?
+Elle t'a fait ralentir l'air. Elle me fait le coup depuis dix ans. Je croyais que je leur apprenais à m'obéir. En fait, elles m'apprenaient à siffler.
+> fin brebis
+> eclats 1100
+> objet voile 4
+> objet grelot2 5
+> objet diapason 1
+si q.brebis=0&voix1
+Tu sais siffler ? J'ai perdu la voix, et trois brebis avec. Une par ici, une vers le bois, et la troisième, va savoir. Elle a toujours voulu voir la mer.
+Siffle-leur ceci : deux notes qui montent, une qui descend. Je ne peux plus te le montrer, alors regarde ma main.
+> quete brebis 1
+si q.main>30
+Mes bêtes sont rentrées toutes seules, hier. Elles suivaient un air. Je l'ai sifflé toute la journée sans savoir d'où il venait.
+si
+J'appelle mes bêtes depuis quarante ans. Ce matin, j'ai ouvert la bouche et rien n'est sorti. Elles m'ont regardé comme un étranger.
+
+pnj aurelyre|Un chant ancien|souffles|28,30|espece=Aurélyre|q.aube=1&!a.Aurélyre
+si
+* Là où l'herbe est la plus haute, quelque chose chante. Ce n'est pas une mélodie connue. C'est ce dont toutes les mélodies se souviennent.
+> rencontre Aurélyre 60
+?a.Aurélyre * Elle a posé la tête contre mon épaule. La première chanson du monde tient dans un souffle.
+?a.Aurélyre > fin aube
+?!a.Aurélyre * Le chant s'éloigne sans se presser. Il reviendra. Il est toujours revenu.
+
+# ------------------------------------------------------------------ ROSECLAIR
+evenement rose|q.main=2
+> quete main 3
+* Roseclair. Des roseaux partout, taillés en flûtes, plantés dans l'eau pour que le courant les fasse chanter. Aucun ne chante.
+
+pnj basile|Basile|rose|salle|peau=E0AC84 chev=D8D4CC coif=long habit=3C8C7C acc=F0D28A pointu barbe|
+si q.main=3
+Tu entends ? Voilà. C'est exactement le problème.
+Mon Aubadour m'a laissé sa plume avant de s'envoler. Avec elle, je tiens la note du vent. Un homme en gris me l'a prise hier. Il m'a fait signer un reçu. Un reçu !
+Il est reparti par la prairie, au nord du grand chemin. Ramène-la-moi et nous parlerons musique.
+> quete main 4
+si q.main=4
+L'homme en gris, dans la prairie. Un grand maigre, avec une cape et des manières de notaire.
+si q.main=5
+Ma plume ! Il l'avait étiquetée. « Vent, soliste ». J'ai joué quarante ans en duo, moi, monsieur.
+Le vent ne se donne pas à qui le demande. Il faut lui tenir tête sans l'arrêter. Prêt ?
+> combat voix1|Basile, Voix du Vent|peau=E0AC84 chev=D8D4CC coif=long habit=3C8C7C acc=F0D28A pointu barbe|Nuagin 7,Mirliton 7,Flûtin 9|600
+Ha ! Tu respires au bon endroit. C'est rare. La plupart des gens respirent quand ils ont peur.
+> voix 1
+Tu cherches qui te chantait cette berceuse, hein ? Tu la fredonnes sans t'en rendre compte. Je la connais. Je ne sais plus d'où, et ça me serre là.
+Va voir Ysaure, à Luthecombe, au nord, par le Bois des Cordes. Ne quitte pas le chemin quand les arbres se taisent.
+> quete main 6
+> soin
+si fini
+Mes roseaux chantent. Pas juste, remarque. Je préfère.
+si
+Le vent est un bavard : il répète tout. Sauf les secrets. Ceux-là, il les garde dans les girouettes.
+
+pnj sidonie|Sidonie|rose|70,38|peau=8C5C40 chev=2E2430 coif=tresse habit=B8C0A0 robe lunettes acc=E8E0D0 tablier|
+si q.bol=1
+Un bol de trop, tous les matins ? Tu es le quatrième cette semaine.
+Une femme range des chaussures d'enfant et n'a pas d'enfant. Un vieux dort d'un seul côté du lit.
+On n'oublie pas les gens, petit. On oublie leur son. Leur pas dans l'escalier, leur façon de dire « j'arrive ». Et quand le son s'en va, le reste n'a plus rien à quoi s'accrocher.
+On appelle ça l'Étouffe. Je n'ai pas de tisane contre ça. Dis à ton père de continuer à poser le bol.
+> quete bol 2
+> objet baume 2
+si
+Tisane de réglisse pour la voix, miel pour le courage. Pour le reste, il faut dormir.
+
+pnj anatole|Anatole|rose|34,66|peau=F0C49C chev=A0968C coif=court habit=3C5C8C bas=2C3448 acc=B04C3C casque sac|
+si q.lettre=0&voix1
+Tu vas vers Luthecombe ? Rends-moi un service. Cette lettre traîne dans ma sacoche depuis un an. Pour Marthe, sur la place.
+Chaque fois que j'arrive devant sa porte, j'oublie pourquoi je suis venu. Le cachet est du mari. Et elle dit qu'elle n'a jamais été mariée.
+> objet lettre 1
+> quete lettre 1
+si q.lettre=3
+Elle a ri ? Marthe ? À cause d'une histoire de canard ?
+Je distribue des lettres depuis trente ans. C'est la première qui arrive vraiment. Tiens. Le pourboire, avec les intérêts.
+> fin lettre
+> eclats 900
+> objet voile 5
+> objet grelot2 8
+si
+Ni la pluie, ni la neige, ni les araignées géantes ! Surtout pas les araignées géantes, en fait.
+
+pnj colin|Colin|rose|78,72|peau=F0C49C chev=8C4C2C coif=boucle habit=C8A03C bas=5C3C30 acc=8C3C34 chapeau|
+si q.bal=1
+Jouer au bal du port ? Moi ? Je n'ai plus touché mon accordéon depuis que mes doigts ont oublié la moitié de la valse.
+Je te la joue. Si tu devines où est le trou, je viens.
+> choix Il manque la fin.=bal_faux|Il ne manque rien : tu t'arrêtes pour respirer.=bal_juste
+?bal_juste Pour respirer... C'est ça. C'est exactement ça. Mon père s'arrêtait là, pour regarder ma mère danser.
+?!bal_juste La fin ? Non, la fin est là. C'est au milieu. Un creux. Mon père s'arrêtait là, pour regarder ma mère danser. Tiens, ça me revient en le disant.
+J'y serai. Va chercher Dora, à Martelame. Sans batterie, une valse, c'est juste de la marche lente.
+> quete bal 2
+si q.bal=99
+Une-deux-trois, une-deux-trois, un silence, une-deux-trois. Le silence, c'est la meilleure mesure.
+si
+La-la-la, la, et... zut. Ça m'échappe.
+
+pnj moulin|Le moulin|rose|22,30|objet=moulin|q.bocaux>1
+si q.bocaux=2
+* Le moulin tourne sans un craquement. J'ouvre le deuxième bocal.
+* Un refrain de meunière s'envole : trois notes, un juron, trois notes. La roue grince de bonheur.
+> quete bocaux 3
+si
+* Trois notes, un juron, trois notes.
+
+# ------------------------------------------------------------------ CORDES & GROTTE
+evenement cordes|q.main=6&!bois1
+> drapeau bois1
+* Au milieu du bois, tout s'arrête. Les feuilles bougent. Aucune ne bruisse.
+* Puis, très loin, quelqu'un fredonne. Quatre mesures. Je connais la cinquième.
+* Je la chante tout bas. Le bois me rend ses bruits d'un seul coup, comme un seau d'eau.
+
+evenement cordes|q.main=8&!bois2
+> drapeau bois2
+* La Grotte des Échos s'ouvre à l'ouest du bois. L'air y sent la pluie ancienne.
+
+pnj bucheronne|Garance|cordes|62,44|peau=C89068 chev=C85C34 coif=couettes habit=7C4C3C acc=5C7850 bonnet|
+si q.chene=2
+La balançoire. Mon père. C'est la voix de mon père.
+J'ai affûté ma hache tous les matins depuis un mois en me disant : demain. Et chaque matin, j'avais mal au bras. Je croyais que c'était le bras.
+Je vais lui remettre une corde. J'ai trente-quatre ans et je vais faire de la balançoire. Si tu le répètes, je t'abats.
+> fin chene
+> eclats 700
+> objet miel 8
+si q.chene=0&voix1
+Il y a un chêne que je n'arrive pas à couper. Trois commandes en retard, une belle bête, et chaque fois que je lève la hache, mon bras refuse.
+Tu as l'oreille, toi. Va l'écouter. Dis-moi ce qu'il a contre moi.
+> quete chene 1
+si q.main>8
+On a retrouvé les bruits du bois, à ce qu'il paraît. Moi j'ai retrouvé ma hache. Chacun ses priorités.
+si
+Je frappe, l'arbre tombe, et je n'entends rien. Tu sais le plus dangereux ? C'est qu'on s'y habitue.
+
+pnj echo1|Une bulle de lumière|grotte|24,30|objet=bulle|q.main=8
+si
+* Au fond de la grotte, une corde de violon flotte dans une bulle de lumière. Elle vibre toute seule.
+[Une voix] ...essai. Essai. Grotte des Échos, neuf heures du matin. Il pleut dehors et il fait bon dedans.
+[Une voix] {nom}, si tu écoutes ça un jour, sache que j'ai pensé à toi à chaque note. Même aux fausses. Surtout aux fausses.
+* C'est elle. C'est la voix de la berceuse.
+* Quelque chose remue dans le noir : les échos ne veulent pas la laisser partir.
+> combat echo1|Les échos||Échotin 11,Échotin 11,Pierrésonne 13|250
+> objet corde 1
+> quete main 9
+
+pnj paroi|La paroi|grotte|78,72|objet=roche|q.mine>0
+si q.mine=1
+* Toc. Toc. Toc. Trois coups, puis un silence, puis trois coups. Cela vient de l'intérieur de la pierre.
+* Je réponds. Trois coups. La roche soupire, et des noms montent, un par un, comme des bulles : Aimé. Lazare. Joseph. Le petit Baptiste.
+* Puis plus rien. Un bon silence. Celui des gens qui ont fini d'attendre.
+> quete mine 2
+si
+* La pierre est froide et tranquille.
+
+pnj primordion|Un battement|grotte|50,22|espece=Primordion|q.battement=1&!a.Primordion
+si
+* La roche bat. Lentement. Je m'aperçois que mon cœur s'est mis à la suivre.
+> rencontre Primordion 60
+?a.Primordion * Boum. Boum. Il a accepté de marcher à mon pas. Ou l'inverse.
+?a.Primordion > fin battement
+?!a.Primordion * Le battement s'enfonce dans la terre. Il n'est pas parti. Il ne part jamais.
+
+# ------------------------------------------------------------------ LUTHECOMBE
+evenement luthe|q.main=6
+> quete main 7
+* Luthecombe sent la colle et le sapin. Aux fenêtres, des violons sèchent comme du linge.
+
+pnj ysaure|Ysaure|luthe|salle|peau=8C5C40 chev=3A2430 coif=chignon habit=A83C50 robe acc=E0B04C|
+si q.main=7
+Ferme la porte, tu fais entrer l'humidité.
+On m'a volé une corde. La corde de sol. Ce ne sont pas les gris, cette fois : ce sont les échos de la grotte. Elle s'est mise à parler, et ils l'ont voulue pour eux.
+Une corde qui parle. Avec une voix de femme. J'ai failli l'enlever de l'instrument, et puis je l'ai laissée. On est luthière ou on ne l'est pas.
+La grotte est à l'ouest du bois. Prends garde : là-dedans, tout ce que tu dis te revient, y compris ce que tu ne voulais pas dire.
+> quete main 8
+si q.main=8
+La grotte. À l'ouest du bois. Et ne crie pas.
+si q.main=9
+Tu l'as. Et tu as pleuré. Assieds-toi.
+C'est ta mère, n'est-ce pas ? Elle est venue ici. Il y a un micro accroché à ma poutre, regarde, et je n'ai jamais su qui l'avait mis là. Je ne me rappelle pas d'elle. Pardon. J'ai beau tendre la corde, il n'y a rien au bout.
+Mais une corde trop tendue casse. On va te détendre un peu. En garde.
+> combat voix2|Ysaure, Voix des Cordes|peau=8C5C40 chev=3A2430 coif=chignon habit=A83C50 robe acc=E0B04C|Violarde 13,Pinceronce 13,Cordilou 15|1000
+Voilà. Là, tu sonnes juste.
+> voix 2
+Garde ceci : ta mère collectait les sons, avec un appareil sur le dos. Elle allait vers la mer. Commence par la carrière, à l'est. Et surveille tes poches : les gris recrutent.
+> quete main 10
+> soin
+si fini
+J'ai fini l'instrument. Il a une corde de trop. Ne me demande pas de l'enlever.
+si
+Un bon violon, c'est deux cents ans de patience et un après-midi de colère.
+
+pnj marthe|Marthe|luthe|64,36|peau=F0C49C chev=E0DCD8 coif=chignon habit=7C6C94 robe acc=C8B8A0 tablier|
+si q.lettre=1
+Une lettre de mon mari ? Je n'ai pas de mari, mon petit.
+* Elle ouvre quand même. Ses mains tremblent avant ses yeux.
+« Marthe, je t'écris du port. J'ai enfin compris la blague du canard. J'en ris tout seul depuis ce matin. » ...Je ne connais pas cette écriture. Pourquoi est-ce que je la connais ?
+S'il riait... Si je pouvais seulement entendre comment il riait. Il y a des Sonelles qui répètent, dans la grotte. Des Échotins. Elles ont peut-être gardé quelque chose.
+> quete lettre 2
+si q.lettre=2&a.Échotin
+* L'Échotin s'approche d'elle, tout près. Il hésite. Puis il rit : un rire énorme, qui se prend les pieds dans le tapis et repart de plus belle.
+Bertrand.
+Bertrand ! Il riait comme une porte qui claque ! Trente-deux ans de mariage, et j'avais... j'avais perdu Bertrand...
+Il est mort au port, l'hiver dernier. Voilà. Maintenant je peux être triste pour de vrai. Merci. Tu ne sais pas ce que c'est, d'être triste pour rien.
+> quete lettre 3
+> objet grandmiel 4
+si q.lettre=2
+Les Échotins vivent dans la Grotte des Échos, à l'ouest du bois. Moi, je relis. Je ne comprends pas la blague du canard.
+si q.lettre>2
+« C'est un canard qui entre dans une boulangerie... » Non, je ne peux pas la raconter. Il faut l'entendre par lui.
+si
+Je mets toujours deux chaises devant la cheminée. Pour équilibrer la pièce, sans doute.
+
+pnj anselme|Anselme|luthe|32,64|peau=E0AC84 chev=6C6460 coif=court habit=5C7850 acc=8C6448 tablier barbe lunettes|
+si q.luthier=0&voix2
+PARLE PLUS FORT. Non. Inutile. Je n'entends plus rien depuis la nuit de la cloche.
+Le bois me parlait. Je toquais, il répondait. Maintenant je toque et je ne suis plus qu'un vieux monsieur qui tape sur des planches.
+Il me faudrait quelque chose qui fasse trembler la table. Un tambour vivant, tiens. Il paraît que la carrière en est pleine.
+> quete luthier 1
+si q.luthier=1&a.Tambouli
+* Le Tambouli grimpe sur l'établi et tape sur son ventre. Les copeaux sautent. Anselme pose les deux mains à plat sur le bois.
+Oh.
+C'est un épicéa. Il a poussé côté nord. Il a eu soif, vers ses vingt ans. JE L'ENTENDS. Je l'entends par les mains !
+Soixante ans que j'écoute avec les mauvais organes. Prends ce diapason, gamin, je n'en ai plus besoin.
+> fin luthier
+> objet diapason 1
+> objet grelot3 3
+> eclats 800
+si q.luthier=99
+* Il a posé la joue contre un violoncelle. Il sourit. Je ne le dérange pas.
+si q.luthier=1
+UN TAMBOULI. DANS LA CARRIÈRE. À L'EST. Pardon, je crie.
+si
+Toc toc. Celui-là fera une table. Toc toc. Celui-là fera un musicien.
+
+pnj swannlettre|Panneau d'affichage|luthe|50,74|objet=affiche|voix2
+si
+* « Le Conservatoire recrute. Aidez-nous à ne plus rien perdre. » En dessous, au crayon : « {nom}, si tu lis ça, j'y suis allé. C'est immense. — Swann »
+
+# ------------------------------------------------------------------ CARRIERE & MARTELAME
+evenement carriere|q.main=10&!bocal
+> drapeau bocal
+* Au bord du chemin, un bocal abandonné. Dedans, une toute petite Sonelle, immobile, la bouche ouverte. Elle ne dort pas. Elle est en plein milieu d'une note.
+* Je dévisse le couvercle. La note sort, finit sa phrase, et la Sonelle s'enfuit en me bousculant.
+* C'est donc ça, « conserver ».
+
+pnj petitjean|Petit-Jean|carriere|44,74|peau=C89068 chev=4A3428 coif=court habit=B07840 bas=5C4C44 acc=E0B040 casque grand|q.main=12
+si
+Chut. Non, attends. Dis quelque chose. N'importe quoi.
+Ah... Merci. J'ai cru que j'étais mort. Quand le chant de travail s'est arrêté, on a perdu la cadence. Un coup trop tôt, un coup trop tard, et la galerie est tombée. Je suis resté trois jours sans entendre même mon cœur.
+Il y a une bête, là derrière. Elle a avalé le dernier bruit de la mine et elle est grosse comme un wagon.
+> combat petitjean|La bête de la galerie||Galéchine 15,Tumulte 17,Galéchine 15|400
+* Les cailloux se remettent à rouler, à craquer, à râler. Un vrai vacarme. Petit-Jean pleure de rire.
+Va dire à Gontran que j'arrive. Et que c'est lui qui paie.
+> quete main 13
+
+evenement marte|q.main=10
+> quete main 11
+* À Martelame, même les horloges avaient un accent. Aujourd'hui les marteaux se lèvent, retombent, et font le bruit de la neige.
+
+pnj gontran|Gontran|marte|salle|peau=E0AC84 chev=5C3C2C coif=chauve habit=8C5C3C bas=4C3C38 acc=D8A23C barbe grand tablier|
+si q.main=11
+Pas aujourd'hui, petit. Aujourd'hui, je compte.
+Cinquante-deux ouvriers. J'en ai cinquante et un. Petit-Jean manque. Sans le chant, on ne sait plus quand frapper, et la montagne en profite.
+J'ai le poignet cassé. Toi, tu as de bonnes jambes. Trouve-le dans la carrière. Après, je te la donnerai, ta note. Je t'en donnerai dix.
+> quete main 12
+si q.main=12
+Petit-Jean. Un grand. Casque jaune. Dans la carrière, du côté sud. Dépêche-toi.
+si q.main=13
+Cinquante-deux.
+* Il s'assoit. Il lui faut un moment.
+Excuse-moi. Bon ! Une note, ça se mérite. Ici on discute avec les poings et les tambours. En mesure !
+> combat voix3|Gontran, Voix de la Frappe|peau=E0AC84 chev=5C3C2C coif=chauve habit=8C5C3C bas=4C3C38 acc=D8A23C barbe grand tablier|Têtambour 18,Métronard 18,Galéchine 19,Timbaloup 20|1200
+HA ! Ça, c'est frappé !
+> voix 3
+Une femme est passée ici, il y a un an, avec un gros appareil. Elle enregistrait les marteaux. Elle disait que c'était la plus belle chorale du pays. Je ne sais plus son nom. Je sais qu'elle avait raison.
+La route de la côte est ouverte. Va, et frappe fort.
+> quete main 14
+> soin
+si fini
+Cinquante-deux. Je compte tous les soirs. C'est devenu une chanson.
+si
+On me demande souvent si la montagne est méchante. Non. Elle est lourde. Ce n'est pas pareil.
+
+pnj berthe|Berthe|marte|28,36|peau=F0C49C chev=ECE8E0 coif=chignon habit=4C4450 robe acc=8C8490 canne|
+si q.mine=0&voix3
+Tu as bonne oreille, on dit. Alors écoute une vieille.
+Il y a quarante ans, une galerie est tombée. Quatre hommes. On n'a jamais pu rouvrir. Pendant trois nuits, ils ont frappé. Trois coups. Trois coups. Et puis on a cessé de les entendre, et on a décidé que c'était fini.
+Mais ça passe sous la montagne, tout ça. Ça ressort peut-être dans la Grotte des Échos. Je voudrais savoir si quelqu'un leur a répondu, à la fin.
+> quete mine 1
+si q.mine=2
+Aimé. Lazare. Joseph. Baptiste.
+Tu as répondu, alors. Trois coups.
+Baptiste avait treize ans. C'était mon frère. Je n'ai plus dit son nom depuis que ma mère est morte. Baptiste. Baptiste. Baptiste.
+Voilà. Trois coups.
+> fin mine
+> eclats 1300
+> objet baume 4
+si q.mine=99
+On a mis quatre noms sur la porte de la mine. Les jeunes les disent en entrant. C'est bien. Ça fait un rythme.
+si
+Assieds-toi. Ou reste debout. À mon âge, on ne juge plus.
+
+pnj dora|Dora|marte|72,68|peau=6C4430 chev=2A2028 coif=boucle habit=E07C3C bas=3A3040 acc=F0D28A|
+si q.bal=2
+Le bal du port ? Avec Colin ? Colin qui ralentit au milieu de la valse ?
+S'il ralentit exprès maintenant, ça change tout. Mais je ne joue pas pour n'importe qui. Montre-moi que tu as du tempo.
+> combat dora|Dora|peau=6C4430 chev=2A2028 coif=boucle habit=E07C3C bas=3A3040 acc=F0D28A|Têtambour 20,Métronard 21,Caissoclair 22|700
+Pas mal. Un peu en avance sur le deux. J'aime bien les gens en avance.
+Dis à Jeannot que j'arrive avec trois tambours et zéro patience.
+> quete bal 3
+si q.bal=99
+Tu as vu le vieux couple, au bal ? Ils ne se parlaient plus depuis six mois. Sur le silence de Colin, ils se sont souri.
+si
+Tacatac-boum. Tacatac-boum. Tu gênes le boum.
+
+# ------------------------------------------------------------------ COTE & PORT
+evenement conques|q.main=14&!swann2
+> drapeau swann2
+[Swann] {nom} ! Regarde-moi ça : le manteau gris. Il gratte, mais il en jette.
+[Swann] Ne fais pas cette tête. J'ai vu leurs salles, tu sais. Des milliers de sons, rangés, étiquetés. Rien ne se perd. Tu te rends compte ? Rien. Plus jamais.
+[Swann] La Conservatrice m'a parlé. À moi. Elle connaît le prénom de tous les gens qui balaient. Alors les bocaux... c'est provisoire. Elle me l'a dit.
+[Swann] Allez. Montre-moi où tu en es.
+> combat swann2|Swann|chev=2E2A38 coif=pics habit=6A6C78 bas=3A3F4C acc=E8E0D0 echarpe|Rongemesure 19,Trillette 19,Joncolin 20,Clochouette 20|900
+[Swann] Tu gagnes toujours quand tu ne souris pas.
+[Swann] J'ai cherché ta berceuse dans leur catalogue. Il y a une fiche. Elle a été retirée. Quelqu'un a découpé le nom au rasoir. Je te dirai si je trouve.
+
+evenement port|q.main=14
+> quete main 15
+* Port-Marée. Les vagues arrivent, se cassent et repartent sans un mot. Les pêcheurs parlent très fort, comme pour les remplacer.
+
+pnj maiwenn|Maïwenn|port|salle|peau=E8B48C chev=3C7CA0 coif=tresse habit=2C5C84 bas=2C3448 acc=F0F0E8 echarpe|
+si q.augustin=1
+Augustin ? Le voilier. Un géant qui tricotait sur le quai. Il est mort il y a deux hivers, d'un mauvais rhume et de trop de tempêtes.
+Il parlait tout le temps de quelqu'un qui travaillait « chez les bocaux ». Il disait : il range le monde entier et il ne sait pas ranger ses chaussettes.
+...C'était lui ? L'homme en gris ? La malle d'Augustin est encore devant la voilerie. Personne n'est venu la chercher. Il faudrait que quelqu'un vienne.
+> quete augustin 2
+si q.main=15
+Baisse d'un ton, la mer dort. Enfin, je préfère dire qu'elle dort.
+Tu veux ma note. Tout le monde veut quelque chose de la mer. Mais le phare s'est éteint, et mon frère Yann n'en est pas revenu. Il y a des gris là-bas. Ils ont coulé l'escalier exprès, pour travailler tranquilles.
+Je ne peux pas quitter le port, j'ai douze bateaux dehors qui rentrent au son de ma voix. Vas-y. Prends le bac.
+> drapeau bac
+> quete main 16
+si q.main=16
+Le bac part du quai est. Ramène la lumière. Et Yann, s'il te plaît.
+si q.main=17
+Tu as vu le phare se rallumer ? Tu devrais y retourner : il restait quelque chose, là-haut, à écouter.
+si q.main=18
+Yann est rentré trempé et furieux. Tout va bien, donc.
+* Je lui fais écouter le cylindre. À la fin, elle éteint sa pipe, longtemps.
+Élise. Elle louait la chambre au-dessus de la voilerie. J'ai retrouvé la clé sur mon trousseau sans savoir ce qu'elle ouvrait. J'y suis montée. Il y a un dessin de toi au mur.
+Tu ne l'as pas inventée, {nom}. Allez. Bats-toi comme on nage : sans te débattre.
+> combat voix4|Maïwenn, Voix de l'Onde|peau=E8B48C chev=3C7CA0 coif=tresse habit=2C5C84 bas=2C3448 acc=F0F0E8 echarpe|Méduline 23,Crabosso 23,Harmoniglu 24,Carpédale 26|1500
+> voix 4
+Elle est partie vers les landes, au nord. Elle disait que là-haut, la terre avait une basse. Mes hommes ont dégagé la route.
+> quete main 19
+> soin
+si fini
+Les vagues ont repris. Douze bateaux, douze retours. Et une chambre que je ne loue plus.
+si
+Si tu te noies un jour, écoute les bulles : elles savent où est le haut.
+
+pnj jeannot|Jeannot|port|36,38|peau=F0C49C chev=E0B050 coif=court habit=F0F0E8 bas=2C5C84 acc=C8443C bonnet|
+si q.soupe=2
+Du sel qui chante ? Tiens, celui-là crépite quand on ment. Je t'assure. Je n'ai jamais mangé la part du voisin. ...Tu vois ? Il crépite.
+> quete soupe 3
+si q.bal=0&q.main>15
+Chaque été, on faisait un bal sur le quai. Cette année, personne n'a osé. On a peur que la musique s'arrête au milieu et qu'on reste là, tous, les bras en l'air.
+Il me faudrait Colin, l'accordéon de Roseclair. Et Dora, la batterie de Martelame. S'ils viennent, tout le monde viendra.
+> quete bal 1
+si q.bal=3
+Ils viennent ? Les deux ? LES DEUX ?
+> ecran Le bal eut lieu le soir même. Au milieu de la valse, Colin s'arrêta de jouer. Personne ne prit peur.
+> ecran On entendit la mer, tout bas. C'était la première fois depuis la nuit de la cloche.
+Tu as entendu ? Elle est revenue. Elle voulait juste qu'on lui laisse une place !
+> fin bal
+> eclats 1600
+> objet grandmiel 6
+> objet grelot3 5
+si q.bal=99
+Prochain bal dans onze mois ! Je répète déjà mon discours. Il est nul. Il y a de bons silences dedans.
+si
+Je balaie le quai. Le sable revient. Je balaie le quai. C'est un métier d'avenir.
+
+pnj mouette|Une mouette|port|66,70|espece=Aubadour|q.bocaux>2
+si q.bocaux=3
+* La mouette ouvre le bec. Rien. Elle a l'air vexée. J'ouvre le dernier bocal.
+* KRÉÉÉÉÉ. Tout le port se retourne. La mouette recommence, juste pour vérifier. Puis onze fois, pour le plaisir.
+> quete bocaux 4
+si
+* KRÉÉÉÉÉ.
+
+pnj vesper3|Vesper|phare|64,36|peau=D8A888 chev=C8C4CC coif=long habit=6A6C78 bas=44465A acc=4C4E5C cape grand|q.main=16
+si
+Vous. Évidemment.
+Savez-vous ce que j'ai perdu, moi ? Non. Moi non plus. C'est bien le problème. J'ai une alliance au doigt et pas la moindre idée de qui me l'a passée.
+Alors oui, je remplis des bocaux. Parce que si quelqu'un l'avait fait avant, je saurais son nom.
+> combat vesper3|Vesper|peau=D8A888 chev=C8C4CC coif=long habit=6A6C78 bas=44465A acc=4C4E5C cape grand|Triangleur 23,Tournedisc 24,Clochouette 25|1100
+* Il ramasse ses affaires, soigneusement. Il laisse un appareil derrière lui.
+Il y a un cylindre sur le phonographe. Numéro 212. On m'a ordonné de le détruire. Je... n'ai pas trouvé mon marteau.
+> quete main 17
+
+pnj phono|Le phonographe|phare|68,30|objet=phono|q.main=17
+si
+* La manivelle est encore tiède. L'aiguille gratte, puis trouve le sillon.
+[Une voix] Côte des Conques, cylindre deux cent douze. Je m'appelle Élise. Je le dis parce que ce matin, l'aubergiste m'a demandé trois fois mon nom.
+[Élise] Je crois que je comprends d'où ça vient. Ce n'est pas la cloche qui vole les sons. C'est... Non. Je dois d'abord en être sûre. Je vais au Beffroi.
+[Élise] {nom}, mon cœur. Si un jour on te dit que je n'ai pas existé, chante. Les gens peuvent se tromper. Un air, non.
+* Élise. Ma mère s'appelle Élise.
+* En bas, le phare se rallume.
+> objet cylindre 1
+> quete main 18
+
+pnj requiemme|Un chant d'eau|phare|30,72|espece=Requiemme|q.marees=1&!a.Requiemme
+si
+* L'eau monte le long des marches sans mouiller mes pieds. Quelqu'un chante. J'entends passer le nom de Bertrand, puis celui de Baptiste.
+> rencontre Requiemme 60
+?a.Requiemme * Elle m'a regardé longtemps. Puis elle a chanté un nom que je connaissais, une seule fois, et c'était bien ainsi.
+?a.Requiemme > fin marees
+?!a.Requiemme * L'eau redescend. La chanson n'est pas finie. Elle n'est pas pressée non plus.
+
+# ------------------------------------------------------------------ BRAISE
+evenement souffle|q.main=19
+> quete main 20
+* Soufflebraise a creusé ses maisons dans la lave froide. Au centre, une forge énorme. Le feu y danse sans crépiter, comme derrière une vitre.
+
+pnj cendre|Cendre|souffle|salle|peau=6C4430 chev=E0602C coif=pics habit=5C3C40 bas=3A2C34 acc=E8A03C tablier|
+si q.main=20
+Tu cherches Élise ? Tout le monde me demande Élise, ces temps-ci. D'abord la dame en bleu, maintenant toi.
+Je ne vous ai rien dit parce que je ne sais rien. Je sais juste qu'il y a une marque de main sur mon enclume, plus petite que la mienne, et que je refuse de la polir.
+La dame est encore là, près de la place. Parle-lui. Elle a l'air gentille. Ça m'inquiète.
+> quete main 21
+si q.main=21
+La dame en bleu, sur la place. Vas-y. Je surveille d'ici.
+si q.main=22
+Alors, gentille ?
+Je me méfie des gens qui ne haussent jamais la voix. Le feu, au moins, prévient. Viens, on va faire du bruit.
+> combat voix5|Cendre, Voix de la Braise|peau=6C4430 chev=E0602C coif=pics habit=5C3C40 bas=3A2C34 acc=E8A03C tablier|Crépitelle 31,Fumerole 31,Tisonnette 32,Salamandoline 34|1900
+> voix 5
+Bien. Tu n'éteins pas les choses pour avoir raison. C'est noté.
+Le marais est à l'ouest. Mamé Racine oublie la moitié des choses, mais jamais la même moitié que les autres. Demande-lui.
+> quete main 23
+> soin
+si fini
+J'ai coulé une petite main en bronze, à côté de l'enclume. Au cas où elle repasserait.
+si
+Le fer se tord au rouge et casse au noir. Les gens, pareil. Laisse-leur le temps de chauffer.
+
+pnj ysoline1|Une dame en bleu|souffle|56,64|peau=F0D0B0 chev=4C5C8C coif=chignon habit=3C5C9C robe acc=D8C080 cape|q.main=21
+si
+Tu dois être {nom}. Swann parle de toi sans arrêt. Je suis Ysoline Carme. Je dirige le Conservatoire, ce qui veut surtout dire que je signe des papiers.
+On t'a dit que nous volions les sons. Je comprends. Vu de l'extérieur, une main qui rattrape et une main qui arrache font le même geste.
+J'avais une fille. Lilas. Elle avait sept ans et elle inventait des chansons pour les escargots. Quand elle est morte, j'ai gardé sa voix. Un mois plus tard, je n'entendais plus que l'enregistrement. Et puis l'enregistrement s'est usé.
+Je ne veux plus que ça arrive à qui que ce soit. Ni à moi. Ni à toi.
+> choix Vous connaissiez ma mère ?=demande_mere|Les Sonelles en bocal, elles, qui les écoute ?=demande_bocaux
+?demande_mere Élise... Oui. La meilleure collecteuse que nous ayons eue. Viens me voir à la capitale. Il y a des choses qui se disent assis.
+?demande_bocaux ...Tu as sa façon de poser les questions. Viens me voir à la capitale. Je te répondrai. Je te le dois.
+> quete main 22
+
+pnj ilan|Ilan|souffle|30,40|peau=C89068 chev=2E2430 coif=boucle habit=A86040 acc=5C4C44 tablier enfant|
+si q.soupe=3
+Une braise pour une SOUPE ? À Hautécho ? Mais c'est à l'autre bout du... Attends, je la mets dans une boîte en fer. Avec des trous. Pour qu'elle voie le paysage.
+> quete soupe 4
+si q.clochette=0&voix5
+C'est moi qui l'ai faite ! La cloche ! C'est ma première. Elle est pour ma cousine Noor, à Racinelle.
+Le truc, c'est que Noor est sourde. De naissance. Tout le monde m'a dit que c'était idiot. Alors j'ai réfléchi. Tiens-la. Secoue.
+* Aucun son. Mais une vibration ronde monte dans ma paume, comme un chat qui ronronne.
+Tu lui portes ? Moi, j'ai pas le droit de traverser le marais avant dix ans.
+> objet clochette 1
+> quete clochette 1
+si q.clochette=2
+Elle a dit quoi ? Elle a dit QUOI ?
+* Je refais le geste de Noor : une main sur le cœur, puis les doigts qui s'ouvrent, deux fois.
+« Encore. » Ça veut dire « encore » ! Bon. Bon ! Je vais en faire cent.
+> fin clochette
+> eclats 1800
+> objet baume 6
+si q.clochette=99
+Numéro trente-quatre ! Celle-là, on la sent jusque dans les genoux !
+si
+Cendre dit que je tape trop fort. Le métal dit rien. Donc c'est Cendre qui a tort.
+
+# ------------------------------------------------------------------ SEVE
+evenement marais|q.main=23&!marais1
+> drapeau marais1
+[Vesper] Ne sortez pas votre Sonelle. Je ne suis pas là pour ça.
+[Vesper] Je voulais savoir... ce qu'il y avait sur le cylindre.
+* Je lui dis : une mère qui parle à son enfant.
+[Vesper] Ah. ...Bien. Je ferai un rapport. Je crois que je vais le perdre.
+
+evenement racine|q.main=23
+> quete main 24
+* Racinelle pousse plus qu'elle ne se construit. Les portes ont des bourgeons. On ne ferme pas les volets, on les taille.
+
+pnj mame|Mamé Racine|racine|salle|peau=6C4430 chev=C8D0A8 coif=long habit=5C7C44 robe acc=B088D0 canne|
+si q.main=24
+Approche. Plus près. Tu sens le miel, le charbon et le sel. Et la petite Élise.
+Ah ! Tu vois, moi, je l'ai gardée. À moitié. J'oublie ce que les autres retiennent, alors l'inverse arrive aussi.
+Elle a noué un ruban à un arbre du marais. « Pour me souvenir de revenir. » Va voir si l'arbre se souvient mieux que moi.
+> quete main 25
+si q.main=25
+L'arbre au ruban. Dans le marais, à l'écart, là où ça sent la menthe. S'il parle, sois poli.
+si q.main=26
+Un ruban bleu. Oui. Oui, voilà l'autre moitié.
+Elle m'a posé une question, ta mère. « Mamé, qu'est-ce qui arrive à une feuille qui ne tombe jamais ? » J'ai répondu : elle empêche la suivante.
+Tu comprends ? Un son, c'est fait pour finir. C'est comme ça qu'il laisse la place. Eux, là-haut, ils les empêchent de finir. Des milliers. Alors le monde s'étouffe, comme un arbre avec trente ans de feuilles mortes accrochées aux branches.
+L'Étouffe ne vient pas de la cloche, petit. Elle vient des bocaux. Bon. Assez parlé. Montre-moi comment tu pousses.
+> combat voix6|Mamé Racine, Voix de la Sève|peau=6C4430 chev=C8D0A8 coif=long habit=5C7C44 robe acc=B088D0 canne|Champipeau 36,Lierretournelle 36,Marimbambou 37,Kalimbette 37,Sylvorgue 39|2400
+> voix 6
+Tu as des racines, toi. C'est bien. Ça n'empêche pas de marcher, contrairement à ce qu'on raconte.
+La Plaine muette est derrière la porte. C'est ce que devient un pays où plus rien ne finit. Ne t'arrête pas trop longtemps. Et fredonne.
+> quete main 27
+> soin
+si fini
+Les feuilles tombent. Enfin ! J'ai passé la matinée à marcher dedans. Crounch.
+si
+J'ai cent deux ans. Ou vingt. J'ai perdu le papier.
+
+pnj arbre|L'arbre au ruban|marais|40,24|objet=saule|q.main=25
+si
+* Un vieux saule. Un ruban bleu, noué à hauteur d'adulte. Et juste en dessous, un second, plus court, à hauteur d'enfant.
+* J'étais là. Je suis déjà venu ici. Elle me tenait la main et l'eau faisait un bruit de grelots.
+* Dans l'écorce, au couteau : « Un son gardé est un son enterré. É. »
+* Le ruban se défait tout seul. Quelque chose de très ancien se réveille sous les racines.
+> combat arbre|Le gardien du saule||Gongouille 34,Champipeau 34,Sylvorgue 35|1200
+> objet ruban 1
+> quete main 26
+
+pnj noor|Noor|racine|34,62|peau=8C5C40 chev=2E2430 coif=tresse habit=E0A03C robe enfant|
+si q.clochette=1
+* Elle regarde la clochette, puis moi, d'un air de dire : « Tu sais que je suis sourde ? »
+* Je la pose dans sa main. Je la fais trembler.
+* Ses yeux s'agrandissent. Elle la colle contre sa joue, son front, son ventre. Elle rit, sans bruit, de tout son corps.
+* Puis elle pose une main sur son cœur, et ouvre les doigts. Deux fois.
+> quete clochette 2
+si q.clochette>1
+* Noor a accroché la clochette à son lit. Elle me montre comment elle la sent, les pieds nus sur le plancher.
+si
+* Une petite fille lit, le dos contre un tronc. Elle me fait un signe de la main, puis retourne à son livre.
+
+pnj flore|Flore|racine|70,34|peau=F0C49C chev=6C9C54 coif=couettes habit=D8C8A0 robe lunettes acc=C85C6C chapeau|
+si q.herbier=0
+Chhht ! J'écoute pousser une fougère. ...Voilà. Elle a poussé.
+Je fais un herbier sonore. Pas de fleurs séchées, pas de bocaux ! Je dessine ce que j'entends, et je les laisse partir.
+Il me manque un Roselin, un Moussicot et une Pétalette. Si tu en as, présente-les-moi. Cinq minutes. Je ne garde personne.
+> quete herbier 1
+si q.herbier=1&a.Roselin&a.Moussicot&a.Pétalette
+* Elle dessine sans regarder sa feuille. Le Roselin devient une spirale, le Moussicot une rangée de points, la Pétalette un grand blanc avec une seule virgule.
+Le blanc ? C'est le moment où elle se pose. Si je ne le dessine pas, on ne comprend rien.
+> fin herbier
+> eclats 2000
+> objet diapason 1
+si q.herbier=1
+Un Roselin, un Moussicot, une Pétalette. Les deux premiers aiment la prairie et le bois. La troisième aime le marais, et qu'on la supplie.
+si
+Page quatre-vingt-douze : un orage, vu par une limace.
+
+# ------------------------------------------------------------------ PLAINE MUETTE
+evenement muette|q.main=27&!muette1
+> drapeau muette1
+* Je parle, et rien ne sort. Je tape du pied : rien. Même les couleurs ont l'air d'avoir oublié leur texte.
+* Il y a des maisons, ici. Des gens, aussi. Ils sont assis, bien droits. Ils ne savent plus ce qu'ils attendaient.
+* Fredonne, avait dit Mamé. Je fredonne. Et pendant quatre mesures, l'herbe redevient verte sous mes pieds.
+
+pnj mina|Mina|muette|46,66|peau=B8B4B4 chev=8C8C90 coif=couettes habit=A0A0A4 robe enfant|
+si q.gris=0
+...
+* Une petite fille grise. Elle bouge les lèvres. Je crois lire : « C'est bientôt ma fête. »
+* Quelle fête ? Elle fronce les sourcils. Elle ne sait plus. Il faudrait quelque chose qui n'oublie jamais une fête. Un Mirliton, peut-être.
+> quete gris 1
+si q.gris=1&a.Mirliton
+* Le Mirliton tourne une fois autour d'elle, deux fois, puis souffle de toutes ses forces : PROUUUT.
+Haha ! ...HAHA ! Il a fait PROUT !
+* Le rire court dans l'herbe comme un feu. Derrière lui, tout reprend couleur : une robe jaune, une porte rouge, un gâteau.
+C'est mon anniversaire ! J'ai sept ans ! Maman ! MAMAN ! Tu avais oublié, mais c'est pas grave, moi aussi !
+> fin gris
+> eclats 2100
+> objet grandmiel 8
+> drapeau mina_couleur
+si q.gris=1
+* Elle attend, sans savoir quoi. Les Mirlitons vivent près de Clairtimbre, dans la Prairie des Souffles.
+si
+J'ai sept ans et trois jours ! Et trois jours, ça compte !
+
+# ------------------------------------------------------------------ AURELLE-LA-HAUTE
+evenement haute|q.main=27
+> quete main 28
+* Aurelle-la-Haute. Tout sonne : les pavés, les fontaines, les talons des dames. Après la plaine, j'en ai presque mal.
+* Puis je comprends. C'est toujours le même pas. La même fontaine. Des enregistrements, qui tournent en boucle.
+
+pnj ysoline2|Ysoline Carme|haute|48,40|peau=F0D0B0 chev=4C5C8C coif=chignon habit=3C5C9C robe acc=D8C080 cape|q.main=28
+si
+Tu as traversé la plaine à pied. Élise l'avait fait aussi. Marche avec moi.
+Ta mère travaillait ici. Nous étions amies. Elle collectait, je classais. Et puis elle s'est mis en tête que nos bocaux rendaient le monde malade. Nous nous sommes disputées. Elle est partie au Beffroi, et...
+...et je t'ai promis des réponses assis, et je te fais marcher. Pardon. Il y a dans les Archives quarante cylindres à son nom. Ils sont à toi. Laisse-moi seulement le temps de les faire copier. Une semaine.
+* Elle sourit. Ses mains, elles, plient et déplient un petit papier. Dessus, je lis : « G. Accord — six notes sur huit ».
+> quete main 29
+
+pnj swann3|Swann|haute|24,58|chev=2E2A38 coif=pics habit=6A6C78 bas=3A3F4C acc=E8E0D0 echarpe|q.main=29
+si
+Marche. Ne me regarde pas. Fais comme si on parlait du temps.
+J'ai trouvé la fiche. Celle du nom découpé. Le découpage date d'il y a un an, le jour où la cloche... non, la veille.
+Et il y a une salle, en bas, qui n'est sur aucun plan. J'ai l'oreille collée aux murs depuis trois nuits. {nom}, ça chante là-dedans. Tout bas. Des milliers. Sans jamais respirer.
+Voici ma clé. J'étais venu réparer le monde. Je me suis trompé de porte.
+> drapeau porte_archives
+> quete main 30
+
+pnj armance|Armance|haute|salle|peau=E0AC84 chev=C0C4CC coif=court habit=5C6C84 bas=3A4458 acc=D8A23C cape grand|
+si q.main=32
+C'est toi qui as fait sauter ma verrière. Joli travail. J'ai coulé ce cuivre moi-même.
+Je suis la Voix du Métal et la fondeuse du Conservatoire. J'ai fait les couvercles. Quarante mille couvercles. On m'a dit : c'est pour protéger. Je n'ai pas demandé qui.
+Ysoline est partie pour le Beffroi avec tous les bocaux. Elle va faire sonner le Grand Accord. Tous les sons du monde, à la fois, pour toujours. Plus rien ne finira. Donc plus rien ne commencera.
+Il te faut ma note. Et moi, il me faut quelqu'un qui me mette une raclée. On devrait s'entendre.
+> combat voix7|Armance, Voix du Métal|peau=E0AC84 chev=C0C4CC coif=court habit=5C6C84 bas=3A4458 acc=D8A23C cape grand|Carapaxe 43,Tocsilame 44,Bandonéor 44,Clairongarou 45,Citadelune 47|3100
+> voix 7
+Merci. Ça fait un bien fou. La porte du nord est ouverte.
+Ton ami est à l'infirmerie, enfin, sur un banc de la place. Il va bien. C'est ça, le pire. Il va très bien.
+> quete main 33
+> soin
+si q.main<32
+Nous ne recevons pas. Le métal refroidit, et moi aussi.
+si fini
+Je fonds les couvercles. J'en fais des casseroles. C'est très bruyant, une casserole. J'adore.
+si
+Quarante mille couvercles. J'en dévisse encore dans mes rêves.
+
+pnj swann4|Swann|haute|60,62|chev=2E2A38 coif=pics habit=6A6C78 bas=3A3F4C acc=E8E0D0 echarpe|q.main=33
+si
+Bonjour ! Vous cherchez quelqu'un ?
+* Il a son écharpe de travers, comme toujours. Il me regarde avec une politesse épouvantable.
+C'est drôle, j'ai ça dans la poche. Un sifflet. C'est mal taillé, hein ? On dirait que deux enfants s'y sont mis. Vous le voulez ? Moi, je ne sais pas en jouer.
+* Je le prends. Je n'arrive pas à parler.
+Vous pleurez ? Asseyez-vous. Voulez-vous que j'appelle quelqu'un ? Qui dois-je appeler ?
+> objet sifflet 1
+> quete main 34
+
+pnj celestin|Célestin|haute|74,66|peau=F0C49C chev=C89450 coif=court habit=6A6C78 bas=44465A lunettes acc=8C6242 sac|
+si q.bocaux=0&q.main>31
+Psst. Je suis archiviste. Étais. Je ne sais pas comment on dit quand on a honte.
+J'ai sorti trois bocaux sous mon manteau. Le bourdonnement d'une ruche, un refrain de moulin, le cri d'une mouette. C'est moi qui les avais pris. J'avais une prime au bocal.
+Je n'ose pas y retourner. Rends-les à ma place. La ruche est à Clairtimbre, le moulin à Roseclair, la mouette à Port-Marée.
+> quete bocaux 1
+si q.bocaux=4
+La mouette a crié onze fois ? Onze ?
+* Il enlève ses lunettes. Il les essuie. Il les remet. Il les enlève.
+Je vais ouvrir les autres. Un par un. En portant chacun chez lui. J'en ai pour vingt ans. C'est parfait. J'avais peur de ne pas savoir quoi faire de ma vie.
+> fin bocaux
+> eclats 4000
+> objet diapason 1
+> objet grelot4 2
+si q.bocaux=99
+Plus que trente-neuf mille six cent douze !
+si
+Le règlement interdit de siffler dans les couloirs. Je l'ai toujours trouvé... long.
+
+pnj rosalba|Rosalba|haute|34,74|peau=8C5C40 chev=8C2C3C coif=long habit=D8A23C robe acc=B03C4C|
+si q.duel=0
+La Boucle d'Or ! Trois duellistes, trois villes, une seule boucle d'oreille. Je suis la première marche. On s'essuie les pieds avant ?
+> quete duel 1
+> combat rosalba|Rosalba|peau=8C5C40 chev=8C2C3C coif=long habit=D8A23C robe acc=B03C4C|Flamencorne 42,Paonphare 42,Tempolynx 43|2000
+Aïe ! Mon amour-propre. Va voir Fulgence, à Hautécho. Il est insupportable. Vous allez vous adorer.
+> quete duel 2
+si q.duel=1
+Une revanche ? Je me suis recoiffée exprès.
+> combat rosalba|Rosalba|peau=8C5C40 chev=8C2C3C coif=long habit=D8A23C robe acc=B03C4C|Flamencorne 42,Paonphare 42,Tempolynx 43|2000
+Aïe ! Mon amour-propre. Va voir Fulgence, à Hautécho.
+> quete duel 2
+si q.duel=99
+La Boucle te va mieux qu'à moi. Je ne le répéterai pas.
+si
+Fulgence, à Hautécho. Salue-le de ma part. Avec le pied.
+
+# ------------------------------------------------------------------ ARCHIVES
+evenement archives|q.main=30
+> quete main 31
+* Des étagères jusqu'au plafond. Dans chaque bocal, une lueur. Dans chaque lueur, une bouche ouverte.
+[Swann] Là. Tu entends ? Personne ne respire. Reste près de moi. Le centre est tout au fond.
+
+pnj chambre|La chambre du fond|archives|30,26|objet=cylindres|q.main=31
+si
+* Une petite pièce ronde. Un lit d'enfant. Quarante cylindres, rangés dans l'ordre. Sur chacun : « Élise ». Et le dernier porte un ruban noir.
+[Élise] Beffroi, dernier cylindre. La cloche est une prison. Il y a cent ans, nos aïeux y ont enfermé le Silence. Ils avaient trop perdu de monde. Ils ne voulaient plus que les choses finissent.
+[Élise] Odile et moi, on l'a compris en même temps. Il faut que la cloche s'ouvre. Mais si elle cède d'un coup, le Silence prendra tout le pays. Quelqu'un doit la tenir. Prêter sa voix, pour que la fêlure s'ouvre doucement.
+[Élise] On m'a prévenue : qui prête sa voix est oublié. Je l'ai fait répéter. Et puis j'ai pensé à toi, et j'ai dit oui. Pas malgré toi. Pour que tu aies un monde où les choses recommencent.
+* Quelqu'un se tient dans l'encadrement de la porte.
+[Ysoline] J'avais demandé une semaine.
+[Ysoline] Il ne me manque que deux notes. Tu les as presque toutes sur toi. Avec le Grand Accord, plus personne n'aura à dire oui à ça. Ni ta mère. Ni ma fille. Donne-les-moi, {nom}. S'il te plaît.
+> combat garde|La garde du Conservatoire|peau=D8A888 chev=C8C4CC coif=long habit=6A6C78 bas=44465A acc=4C4E5C cape grand|Tournedisc 41,Pinçacier 42,Boîtamélie 42,Tocsilame 43|2100
+[Swann] {nom}, cours !
+* Il se jette contre l'étagère. Mille bocaux basculent. Mille notes finissent enfin, toutes ensemble, et la verrière explose.
+* Au milieu du fracas, il y a un trou. Rond. Parfaitement silencieux. Swann est dedans.
+[Swann] C'est rien ! C'est rien, je... je...
+[Swann] ...Excusez-moi. On se connaît ?
+> aller haute
+> quete main 32
+
+pnj coffret|Un coffret d'enfant|archives|72,70|objet=coffre|q.lilas=1
+si
+* Sous le lit de la petite pièce ronde, une boîte à chaussures. Des coquilles d'escargot. Des crayons. Et une page à carreaux.
+* Quatre mesures, avec des notes en forme de bonshommes. En haut : « POUR MAMAN QUAN ELLE TRAVAIL TRO ».
+> objet berceuse 1
+> quete lilas 2
+
+# ------------------------------------------------------------------ GIVRE & HAUTECHO
+evenement givre|q.main=34&!givre1
+> drapeau givre1
+* La neige étouffe les pas, mais ce n'est pas pareil. Ce silence-là respire. On dirait que la montagne écoute.
+
+evenement echo|q.main=34
+> quete main 35
+* Hautécho. Ici, les gens se parlent d'un toit à l'autre et attendent la réponse avec un bol de soupe.
+
+pnj nive|Nive|echo|salle|peau=F0D8C8 chev=F0F4F8 coif=long habit=8C7CC0 robe acc=E8E4F4 cape|
+si q.main=35
+Entre. Tu portes sept notes et un sifflet. Le sifflet est plus lourd.
+* Elle ne me regarde pas. Elle ne regarde rien : ses yeux sont blancs comme la vallée.
+Sais-tu ce qu'est un écho ? Les enfants croient que c'est un son qui reste. Non. C'est un son qui revient dire au revoir. Et si on l'attrape, il ne peut plus le dire.
+Ton ami est monté derrière toi. Il ne sait pas pourquoi. Il m'a demandé si je connaissais quelqu'un qui marche comme s'il était poursuivi. Va le trouver, dans la montagne. Et prends ton sifflet.
+> quete main 36
+si q.main=36
+Il t'attend dans les Monts de Givre, au sud. Il ne sait pas que c'est toi qu'il attend.
+si q.main=37
+J'ai entendu trois notes, hier soir. Fausses. Splendides.
+Tu sais ce que tu vas trouver au Beffroi, maintenant. Tu sais ce que tu vas devoir laisser finir. J'aimerais te rendre ça plus facile. Je peux seulement te rendre plus fort.
+> combat voix8|Nive, Voix de l'Écho|peau=F0D8C8 chev=F0F4F8 coif=long habit=8C7CC0 robe acc=E8E4F4 cape|Murmurant 51,Corvocal 52,Médusonate 52,Quartzelin 53,Cathédrombre 55|4000
+> voix 8
+Huit. Écoute-les ensemble, une seconde. ...Et laisse-les retomber. Tu vois ? C'est le moment d'après qui est beau.
+Odile est au Beffroi. Elle a pris le sentier de l'est, avec sa canne et son cahier. Elle a quelque chose à te lire.
+> quete main 38
+> soin
+si fini
+Quelqu'un a crié « bonsoir » ce soir, sur le toit d'en face. L'écho a répondu, puis il est allé se coucher.
+si
+Parle doucement, la montagne répète tout. Elle est très commère.
+
+pnj swann5|Swann|givre|58,40|chev=2E2A38 coif=pics habit=8C3A4C bas=3A3F4C acc=E8E0D0 echarpe|q.main=36
+si
+Ah, c'est vous. La personne du banc. J'ai enlevé le manteau gris. Il grattait.
+C'est ridicule. Je rêve toutes les nuits d'un ruisseau, et il y a quelqu'un à côté de moi. Je me retourne, et la place est vide. Une place vide avec une forme très précise.
+* Je sors le sifflet. Trois notes. Un seul air. On était persuadés que c'était de la musique.
+...
+Tu l'as jouée trop vite. Tu la joues toujours trop vite. {nom}, tu la joues TOUJOURS TROP VITE !
+* Il me serre si fort que ma Sonelle proteste.
+Ne refais jamais ça. Enfin, c'est moi qui... Peu importe. Bats-toi contre moi. J'ai besoin de vérifier que c'est bien toi qui gagnes.
+> combat swann5|Swann|chev=2E2A38 coif=pics habit=8C3A4C bas=3A3F4C acc=E8E0D0 echarpe|Rongemesure 48,Aubadour 49,Sylvorgue 49,Tocsilame 50,Bouquetonnerre 51|2900
+C'est toi. Aucun doute. Insupportable.
+Va finir ça. Moi, je redescends ouvrir des bocaux avec Célestin. Et quand tu rentres, on taille un sifflet à quatre notes. Soyons fous.
+> quete main 37
+
+pnj osric|Osric|echo|30,36|peau=F0C49C chev=E0DCD8 coif=court habit=A84C48 acc=E8E4DC bonnet barbe|
+si q.jumeaux=0
+Tu vois la maison d'en face ? C'est mon frère Aldric. On ne se parle plus. Quarante ans. J'attends ses excuses.
+Il a crié quelque chose, un soir, d'un toit à l'autre. L'écho n'a ramené que la fin : « ...plus jamais te voir ! »
+Dis-lui que je lui pardonne. Non. Dis-lui que je pourrais. Éventuellement.
+> quete jumeaux 1
+si q.jumeaux=2
+Il a crié quoi ? En entier ?
+* Je répète : « Si tu descends dans la vallée, j'ai peur de ne plus jamais te voir ! »
+...Quarante ans. Quarante ans à cause d'une montagne qui n'écoute pas les débuts de phrase.
+ALDRIC ! METS LA SOUPE À CHAUFFER !
+> fin jumeaux
+> eclats 3700
+> objet baume 10
+si q.jumeaux=99
+Il fait une soupe infecte. J'en ai repris trois fois.
+si
+Pas un mot sur la maison d'en face.
+
+pnj aldric|Aldric|echo|70,34|peau=F0C49C chev=E0DCD8 coif=court habit=5C6C94 acc=E8E4DC bonnet barbe|
+si q.jumeaux=1
+Osric t'envoie ? Il pourrait venir lui-même, il habite à douze mètres.
+Ce que j'ai crié, ce soir-là ? Je m'en souviens très bien. Il voulait partir. J'ai crié : « Si tu descends dans la vallée, j'ai peur de ne plus jamais te voir ! »
+Il est resté. Il ne m'a plus parlé. Je n'ai jamais compris pourquoi. Pourquoi tu fais cette tête ?
+> quete jumeaux 2
+si q.jumeaux=99
+Il en a repris TROIS FOIS.
+si
+La neige tombe pareil des deux côtés de la rue. C'est tout ce que j'ai à dire.
+
+pnj fulgence|Fulgence|echo|50,72|peau=E0AC84 chev=F0D070 coif=long habit=4C5CA0 acc=F0D070 cape grand|
+si q.duel=2
+Rosalba a encore perdu ? Contre... ça ? Bon. Regarde bien, tu raconteras ma victoire à tes petits-enfants.
+> combat fulgence|Fulgence|peau=E0AC84 chev=F0D070 coif=long habit=4C5CA0 acc=F0D070 cape grand|Orageuse 50,Mistralion 51,Alizéphyr 51,Averselle 52|2900
+Tu ne raconteras rien du tout. Séraphine t'attend au Jardin du Silence, derrière le Beffroi. Si tant est que ce jardin s'ouvre un jour.
+> quete duel 3
+si
+J'ai été foudroyé quatre fois. La cinquième, c'est moi qui ai commencé.
+
+# ------------------------------------------------------------------ BEFFROI
+evenement sentier|q.main=38
+> quete main 39
+* Le Beffroi. De près, il est plus petit que dans mes rêves. Odile est assise sur la dernière marche, un cahier sur les genoux.
+
+pnj odile2|Odile|sentier|82,46|peau=9A6A4C chev=ECE8E0 coif=chignon habit=6E4A86 robe acc=D8A23C canne|q.main>38&!fini
+si q.main=39
+Assieds-toi. J'ai lu ce cahier tous les matins depuis un an, pour ne pas oublier. Aujourd'hui, je le lis à voix haute.
+« Elle s'appelle Élise. Elle a une cicatrice au pouce. C'est ma meilleure élève. C'est moi qui ai fêlé la cloche, et c'est elle qui la tient. »
+« Son enfant s'appelle {nom}. Ne lui dis rien avant l'heure. Ne sois pas lâche trop longtemps. »
+J'ai été lâche un peu trop longtemps. Pardon.
+> choix Tu aurais dû me le dire.=odile_dur|Tu t'en es souvenue. Toi, tu t'en es souvenue.=odile_doux
+?odile_dur Oui. ...Oui. Je le noterai aussi.
+?odile_doux Tous les matins, mon petit. Tous les matins.
+Ysoline est là-haut. Elle n'est pas mauvaise. Elle n'a jamais appris à finir une chanson. Prends la clé.
+> drapeau cle_beffroi
+> quete main 40
+> soin
+si
+Je t'attends ici. J'ai pris un sandwich. On ne sait jamais combien de temps durent les fins du monde.
+
+evenement beffroi|q.main=40
+> quete main 41
+* L'escalier monte en tournant. À chaque palier, des bocaux. Et tout en haut, une voix tient une seule note, depuis un an, sans reprendre son souffle.
+* Maman.
+
+pnj vesper5|Vesper|beffroi|58,58|peau=D8A888 chev=C8C4CC coif=long habit=6A6C78 bas=44465A acc=4C4E5C cape grand|q.main=41
+si
+J'ai ordre de ne laisser passer personne.
+J'ai ouvert un bocal, hier. Un seul. Sans étiquette. C'était un homme qui disait : « Vesper, tu as encore mis tes chaussettes à l'envers. »
+Il s'appelait Augustin. J'ai pleuré comme un enfant. Et puis la voix s'est arrêtée... et je me souvenais encore de lui. Vous comprenez ? C'est après, que je me suis souvenu.
+Je dois quand même me battre. J'ai signé. Mais je vous en prie : gagnez.
+> combat vesper5|Vesper|peau=D8A888 chev=C8C4CC coif=long habit=6A6C78 bas=44465A acc=4C4E5C cape grand|Gramophage 53,Clairongarou 54,Lanternoir 54,Cathédrombre 55|4000
+Merci. Elle est derrière cette porte. Ne soyez pas trop dur. Elle a fait tout ça pour quatre mesures.
+> quete main 42
+> soin
+
+pnj ysoline3|Ysoline Carme|beffroi|44,34|peau=F0D0B0 chev=4C5C8C coif=chignon habit=3C5C9C robe acc=D8C080 cape|q.main=42
+si
+Écoute-la. Un an, et elle ne tremble même pas. Élise a toujours eu un souffle insensé.
+Je peux la garder comme ça, {nom}. Pour toujours. Elle, et Lilas, et tous les autres. Il suffit que rien ne s'arrête. Est-ce que c'est si monstrueux, de vouloir que rien ne s'arrête ?
+> choix Et Lilas, elle chantait quoi, après ?=y_apres|Non. C'est juste impossible.=y_impossible
+?y_apres Après... Il n'y a pas d'après. J'ai quatre mesures. Je les ai écoutées neuf mille fois. Il n'y a pas d'après !
+?y_impossible Impossible... Tu dis ça avec sa voix. Tu dis ça exactement avec sa voix.
+Je ne peux pas. Pardonne-moi. Je ne peux pas la perdre deux fois.
+> combat ysoline3|Ysoline Carme|peau=F0D0B0 chev=4C5C8C coif=chignon habit=3C5C9C robe acc=D8C080 cape|Tintinambule 55,Diapasaure 56,Stalactone 56,Paonphare 57,Carillune 57,Violune 58|6300
+* Les bocaux se fendent, un à un, sans violence, comme la glace en mars.
+* L'un d'eux chante une histoire d'escargot. Quatre mesures. Ysoline ferme les yeux. La chanson s'arrête. Elle ne la relance pas.
+Elle chantait faux. J'avais oublié ça. Elle chantait tellement faux.
+Va. Ta mère t'attend.
+> quete main 43
+> soin
+
+pnj silence|La cloche fêlée|beffroi|40,16|objet=cloche|q.main=43
+si
+* La cloche est immense. Dans la fêlure, une lumière violette, et une note très pure, tenue à bout de force.
+[Élise] ...{nom} ? C'est ton pas. Je le reconnaîtrais n'importe où. Tu as grandi. Tu traînes toujours le pied gauche.
+[Élise] N'aie pas peur de lui. On l'a enfermé cent ans, il a oublié comment on entre doucement. Montre-lui.
+* Je pose les huit notes contre le bronze, et la cloche s'ouvre. Ce qui en sort ne fait aucun bruit.
+> combat silence|Le Grand Silence||Sourdinette 55,Requiemme 56,Grand Silence 60|0
+* Il s'arrête. Il me regarde, si c'est regarder. Puis il s'assoit, comme quelqu'un qui a marché cent ans.
+* Il n'est pas venu prendre. Il est venu pour que les chansons aient une fin, et qu'on puisse en commencer d'autres.
+[Élise] Voilà. Tu vois ? Il n'est pas méchant. Il est juste après. ...{nom}, je n'ai presque plus de souffle. C'est à toi de choisir. Et aucun choix n'est une faute, tu m'entends ? Aucun.
+> choix Repose-toi, maman. Je connais la fin de la chanson.=choix_libre|Laisse-moi garder un peu de ta voix.=choix_garder
+?choix_libre * Je chante. Les quatre premières mesures, avec elle. La cinquième, sans elle.
+?choix_libre [Élise] C'est ça. C'est exactement ça.
+?choix_libre > ecran Et puis il y eut un silence. Pas le trou. L'autre. Celui qu'on laisse à la fin d'un morceau, avant d'applaudir.
+?choix_libre > ecran Dans tout le pays, au même instant, des gens posèrent leur tasse et dirent un nom.
+?choix_garder * Je tends le phonographe. L'aiguille se pose. Elle rit, elle dit que ça chatouille.
+?choix_garder [Élise] Alors écoute-moi bien, parce que je ne le dirai qu'une fois, et que tu l'entendras mille : je suis fière de toi. Mange des légumes. Et quand ce cylindre sera usé, laisse-le s'user.
+?choix_garder > ecran Et puis il y eut un silence. Un tout petit bruit d'aiguille, au milieu.
+?choix_garder > ecran À Clairtimbre, un carré d'herbe grise resta gris, près de la fontaine. Personne ne s'en plaignit. On y mit un banc.
+> drapeau fini
+> quete main 44
+> soin
+> aller bourg
+
+# ------------------------------------------------------------------ JARDIN (après la fin)
+evenement jardin|!jardin1
+> drapeau jardin1
+* Derrière le Beffroi, un jardin que personne n'avait vu depuis cent ans. Les cerisiers perdent leurs pétales. On entend chacun se poser.
+
+pnj hote|Une ombre assise|jardin|50,30|espece=Grand·Silence|fini
+si !a.Grand·Silence
+* Il est là, sous le plus vieux cerisier. Il n'a pas l'air surpris. Il n'a l'air de rien, d'ailleurs, et c'est reposant.
+* Il tend quelque chose qui ressemble à une main. Il veut bien qu'on essaie de s'accorder.
+> rencontre Grand·Silence 62
+?a.Grand·Silence * Marcher à côté de lui, c'est comme marcher à côté de quelqu'un qu'on aime bien : on n'est pas obligé de parler.
+?!a.Grand·Silence * Pas aujourd'hui. Il se rassoit. Il a tout son temps, c'est même un peu sa spécialité.
+si
+* Un pétale tombe. Je l'entends.
+
+pnj ysoline4|Ysoline|jardin|30,60|peau=F0D0B0 chev=8C94B0 coif=long habit=8CA0C8 robe acc=D8C080|fini
+si q.lilas=2
+* Je lui donne la page à carreaux. Elle lit. Elle rit à « QUAN ». Puis elle voit la date.
+C'est de la veille. Elle l'a écrite la veille. Je ne l'ai jamais... Je croyais avoir tout gardé. J'avais rangé la seule chose qu'elle voulait que j'entende.
+* Elle chante les quatre mesures. Faux, exactement comme il faut. Quand c'est fini, elle ne recommence pas.
+Merci. Tiens. Je n'ai plus grand-chose, mais ça, elle te l'aurait donné. Elle donnait tout.
+> sonelle Boîtamélie 50
+> fin lilas
+> eclats 8200
+si q.lilas=99
+J'apprends le nom des escargots. Ils n'en ont pas. J'invente.
+si
+Je désherbe. C'est difficile de savoir quoi arracher. J'arrache peu.
+
+pnj seraphine|Séraphine|jardin|72,40|peau=6C4430 chev=F0F0F4 coif=boucle habit=F0E8D8 robe acc=E8B83C cape|fini
+si q.duel=3
+Alors c'est toi. Rosalba boite et Fulgence boude. J'ai hâte.
+La Boucle d'Or est à mon oreille depuis onze ans. Elle commence à peser. Fais-moi ce plaisir.
+> combat seraphine|Séraphine, la championne|peau=6C4430 chev=F0F0F4 coif=boucle habit=F0E8D8 robe acc=E8B83C cape|Ursymphonie 60,Averselle 60,Pandémonium 61,Origamélo 61,Léviacanthe 62,Sirénade 63|12000
+Onze ans. Et je me sens légère comme un Papelyre.
+> fin duel
+> objet diapason 1
+> objet grelot5 1
+> ecran La Boucle d'Or est à toi. Elle tinte quand tu cours. On te l'avait bien dit, que tu marchais comme si on te poursuivait.
+si q.duel=99
+Sans boucle, j'entends mieux de ce côté. Si j'avais su.
+si
+Ce jardin est un très bel endroit pour perdre. Reviens quand tu auras battu Rosalba et Fulgence.
+
+pnj swann6|Swann|bourg|40,72|chev=2E2A38 coif=pics habit=8C3A4C bas=3A3F4C acc=E8E0D0 echarpe|fini
+si !swann6
+Quatre notes. Je t'avais promis quatre notes. Écoute. ...Bon, c'est pire. C'est nettement pire.
+Une dernière ? Pour le ruisseau ?
+> combat swann6|Swann|chev=2E2A38 coif=pics habit=8C3A4C bas=3A3F4C acc=E8E0D0 echarpe|Rongemesure 58,Aubadour 59,Sylvorgue 60,Tocsilame 60,Bouquetonnerre 61,Alizéphyr 61|8200
+Tu souris. Tu as gagné ET tu souris. C'est nouveau, ça.
+si
+* On écoute le ruisseau. Il a repris. Il chante faux, lui aussi.
+
+
+# ------------------------------------------------------------------ AUTRES HISTOIRES
+pnj brebis1|Une brebis|souffles|30,74|espece=Laineux|q.brebis=1
+si
+* Elle broute en rond. Je siffle l'air de Firmin. Elle lève la tête, réfléchit, puis part dans la bonne direction, l'air de n'avoir jamais été perdue.
+> quete brebis 2
+
+pnj brebis2|Une brebis|cordes|28,70|espece=Laineux|q.brebis=2
+si
+* Celle-ci s'est coincée entre deux violons sauvages. Je siffle. Elle répond : un bêlement grave, posé, presque sévère.
+* Elle attend que je recommence, plus lentement. Je recommence plus lentement. Alors seulement, elle s'en va.
+> quete brebis 3
+
+pnj brebis3|Une brebis|conques|66,40|espece=Laineux|q.brebis=3
+si
+* La troisième regarde la mer. Elle a marché jusqu'au bout du pays. Je siffle. Elle ne bouge pas.
+* Je m'assois à côté d'elle. On regarde les vagues muettes, un bon moment. Puis elle se lève, et c'est elle qui siffle. Enfin, presque.
+> quete brebis 4
+
+pnj chene|Le vieux chêne|cordes|76,26|objet=saule|q.chene=1
+si
+* Je pose l'oreille contre l'écorce. Au fond, très loin, des coups de hache. Et une voix d'homme : « Pas celui-là, Garance. Celui-là, on y a accroché ta balançoire. »
+* Un rire d'enfant. Le grincement d'une corde. Puis de nouveau la sève, lente.
+> quete chene 2
+
+pnj bouteille|Une bouteille|conques|44,56|objet=bouteille|q.bouteilles=0
+si
+* Une bouteille échouée. Dedans, une écriture d'enfant : « Chère Mamie de l'autre côté de la mer, aujourd'hui j'ai perdu une dent. Est-ce qu'il y a des dents chez toi ? Solène, Port-Marée. »
+> quete bouteilles 1
+
+pnj solene|Solène|port|26,64|peau=C89068 chev=2E2430 coif=couettes habit=4C8CB0 acc=F0C860 enfant|
+si q.bouteilles=1
+Hé ! C'est la mienne ! Elle devait partir de l'AUTRE côté !
+Mamie me répond toujours. Une bouteille toutes les semaines. Elle dit qu'elle a une maison en corail et un chat qui nage.
+Maman pleure un peu quand j'en parle. Elle dit que Mamie est loin. Tu peux demander à quelqu'un qui connaît la mer combien de temps met une bouteille ? Le frère de Maïwenn, au phare, il sait tout.
+> quete bouteilles 2
+si q.bouteilles=3
+Alors, il a dit quoi ?
+> choix Ta mamie a un ami, au phare. Va le voir.=bout_vrai|Il a dit que la prochaine arrive jeudi.=bout_doux
+?bout_vrai Monsieur Yann ? C'est lui qui a la même écriture qu'elle ? ...Je m'en doutais un peu. Mamie faisait des fautes. Lui, jamais.
+?bout_vrai C'est pas grave. Je vais lui écrire à lui. Il a l'air tout seul, dans sa tour. Et je mettrai des fautes, pour qu'il ait moins honte.
+?bout_doux Jeudi ! Je vais préparer la réponse. Je lui dirai pour la dent.
+?bout_doux * Elle s'arrête. « Tu sais, je sais bien que Mamie est morte. Mais lui, il est vivant. Et il écrit tellement bien. »
+> fin bouteilles
+> eclats 1500
+> objet grandmiel 4
+si q.bouteilles=99
+J'ai écrit deux pages ! Avec plein de fautes. Exprès. Enfin, presque toutes exprès.
+si
+Tu as déjà lancé une bouteille ? Il faut viser après la troisième vague.
+
+pnj yann|Yann|phare|40,60|peau=E8B48C chev=4C7C94 coif=court habit=E0C050 bas=2C3448 acc=F0F0E8 barbe bonnet|q.main>17
+si q.bouteilles=2
+Une bouteille ? Quelle bouteille ? Je n'ai jamais vu de... Bon. D'accord.
+La première était pour sa grand-mère. Elle s'est échouée ici le lendemain de l'enterrement. Je n'allais pas laisser une lettre sans réponse. On ne fait pas ça, une lettre sans réponse.
+Et puis elle a réécrit. Et j'attendais le jeudi. Voilà. Je suis un homme de quarante ans qui invente un chat qui nage.
+Qu'est-ce que je fais ? Dis-lui ce que tu veux. Tu verras mieux que moi. Moi, je ne vois que de loin, c'est mon métier.
+> quete bouteilles 3
+si q.bouteilles=99
+Une lettre ! Pour moi ! Avec mon nom ! ...Elle a mis « farre » avec un f. C'est merveilleux.
+si
+Un phare, ça sert à dire deux choses : « je suis là » et « n'approche pas ». J'ai mis longtemps à trouver ça triste.
+
+pnj ambroise|Ambroise|landes|36,58|peau=E0AC84 chev=D8D4CC coif=boucle habit=8C6C50 acc=E8A03C lunettes barbe sac|
+si q.ambroise=0
+Tais-toi une seconde. ...Voilà ! Tu as entendu ? Non ? Moi non plus.
+J'étudie ce volcan depuis cinquante et un ans. Il ronflait. Un beau ronflement régulier. Et depuis un mois, plus rien. Alors soit il est mort, soit il se réveille. J'ai peur des deux, et surtout du premier.
+Je n'ose pas descendre à la fissure. Tu irais, toi ? Colle l'oreille. Et raconte-moi tout. Même si c'est rien.
+> quete ambroise 1
+si q.ambroise=2
+Alors ? Il est mort ?
+* Je lui raconte : la chaleur, le noir, et ce petit bruit très doux, irrégulier.
+Irrégulier... Il ne ronfle plus parce qu'il rêve. IL RÊVE ! Cinquante et un ans, et je ne savais pas qu'ils rêvaient !
+Il me reste au moins trois chapitres à écrire. Et j'ai soixante-dix-neuf ans. Tu te rends compte de la chance que j'ai ?
+> fin ambroise
+> eclats 1700
+> objet diapason 1
+si q.ambroise=1
+La fissure est au nord des landes. Ne parle pas trop fort. S'il dort.
+si
+Chapitre quarante : « De quoi rêvent les montagnes. » Hypothèse numéro un : de la mer.
+
+pnj fissure|Une fissure tiède|landes|64,30|objet=roche|q.ambroise=1
+si
+* Je colle l'oreille contre la pierre chaude. D'abord, rien. Puis quelque chose de minuscule pour quelque chose de si grand : un soupir, un silence, deux soupirs.
+* La roche tressaille. Des Sonelles de braise sortent en bâillant, de très mauvaise humeur.
+> combat fissure|Les mal réveillées||Fumerole 27,Salamandoline 28,Oudrague 29|700
+> quete ambroise 2
+
+pnj assise1|Une vieille femme assise|muette|60,52|peau=B8B4B4 chev=D8D8D8 coif=chignon habit=8C8C90 robe|
+si q.assis=0
+* Elle tient un seau vide sur ses genoux, comme on tient un chapeau en visite. Le puits est à trois pas. Elle ne sait plus à quoi sert un seau.
+* Il y a d'autres gens assis, plus loin. Peut-être qu'il leur manque seulement le premier bruit.
+> quete assis 1
+si q.assis=1
+* Quel bruit fait un seau, quand on en a eu besoin toute sa vie ?
+> choix Le fond qui touche l'eau : plouf.=seau_ok|L'anse qui grince.=seau_anse
+?seau_ok * Je laisse tomber un caillou dans le puits. Plouf. Elle cligne des yeux.
+?seau_anse * Je balance l'anse : rien. Alors, par dépit, je jette un caillou dans le puits. Plouf. Elle cligne des yeux.
+Les tomates. Bon sang, LES TOMATES ! Personne n'a arrosé les tomates !
+> quete assis 2
+si
+Un mois sans eau, et elles ont tenu. Les tomates, c'est comme les gens : ça fait semblant d'être mort.
+
+pnj assise2|Un homme devant une porte|muette|34,36|peau=A8A4A4 chev=6C6C70 coif=court habit=909094 barbe|q.assis>0
+si q.assis=2
+* Il est assis face à une porte, chez lui, et il n'entre pas. Sa main est levée. Il allait frapper. Pourquoi frappe-t-on à sa propre porte ?
+> choix Toc, toc, toc.=porte_trois|Toc... toc-toc.=porte_code
+?porte_trois * Trois coups. Rien. Puis, de l'intérieur, quelqu'un corrige : toc... toc-toc.
+?porte_code * Toc... toc-toc. De l'intérieur, aussitôt, la réponse : toc.
+C'est notre code. Avec mon fils. Il a le droit de ne pas ouvrir quand il boude. Et là, il... il a ouvert !
+* Un garçon gris se tient sur le seuil. Il ne boude plus depuis longtemps. Il attendait juste qu'on frappe.
+> quete assis 3
+si
+Toc... toc-toc. Il m'a ouvert tous les jours, depuis. Je frappe quand même. C'est plus poli.
+
+pnj assise3|Quelqu'un au bout d'un banc|muette|70,72|peau=C0BCBC chev=9C9CA0 coif=long habit=A8A8AC robe|q.assis>1
+si q.assis=3
+* Elle occupe le bout du banc. Tout le reste est libre. Elle s'est poussée pour laisser de la place, il y a longtemps.
+* Je cherche quel bruit lui rendre. Un rire ? Une chanson ? Et puis je comprends. Je ne fais aucun bruit. Je m'assois.
+...
+...Il fait doux, hein ?
+* On reste là. Ce n'est pas le silence de la plaine. C'est l'autre. Celui où l'on est deux.
+> fin assis
+> eclats 2900
+> objet baume 8
+si
+Tu reviens t'asseoir ? Je t'ai gardé la place.
+
+pnj scene|Blanche|haute|58,30|peau=E8B48C chev=8C2C3C coif=boucle habit=3C4C74 bas=2C2C44 acc=F0C860 chapeau|
+si _scdit
+[Blanche] La scène t'attend. Ton record est de {record}. Le public, lui, a déjà oublié : c'est ce qui le rend supportable.
+> choix J'y vais=_sco|Pas ce soir=_scn
+?_sco > tournoi
+si
+Scène ouverte ! On monte, on joue, on tient tant qu'on peut. Trois Sonelles en face, et une tête d'affiche tous les cinq morceaux.
+Entre deux, je fais souffler ton équipe. Et tous les cinq rideaux, il y a un petit quelque chose en coulisses.
+> drapeau _scdit
+> choix J'y vais=_sco|Pas ce soir=_scn
+?_sco > tournoi
+
+pnj prudence|Prudence|haute|42,24|peau=8C5C40 chev=5C4C44 coif=chignon habit=B8C4D8 robe tablier acc=D88C5C|
+si q.pas=0
+Regarde bien la dame en vert, là-bas. Non, ne regarde pas : écoute. Tac, tac, tic-tac. Toutes les onze secondes. Il n'y a personne. C'est un enregistrement.
+Le Conservatoire trouvait que la ville sonnait sale. Ils ont remplacé les pas par de jolis pas. Moi, je lave le sol. Je sais très bien quand un pas est propre : c'est que personne n'est passé.
+Je veux un vrai vacarme. Commence par Hector, l'allumeur de réverbères. Il n'ose plus marcher : il a peur de couvrir la musique.
+> quete pas 1
+si q.pas=3
+* On entend Dora avant de la voir. Puis les casseroles. Puis Hector, qui traîne les pieds exprès.
+C'est épouvantable. C'est faux, c'est gras, il y en a un qui a des clous sous les semelles. Oh, que c'est beau.
+Demain, il faudra tout relaver. J'ai hâte.
+> fin pas
+> eclats 3300
+> objet grandmiel 8
+> objet grelot4 3
+si q.pas=99
+Quatre cents traces de pas ce matin. J'en ai gardé une. Une petite, avec un trou dans la semelle.
+si
+Tac, tac, tic-tac. Si ça continue, je vais lui mettre un seau sur la tête, à cette rue.
+
+pnj allumeur|Hector|haute|66,48|peau=F0C49C chev=C89450 coif=court habit=4C4C5C acc=E8C050 chapeau canne|
+si q.pas=1
+Marcher ? Ici ? Non, non. Je me déplace entre deux mesures. Regarde. Tac, tac, *hop*, tic-tac. Six ans que je fais ça. J'ai très mal aux mollets.
+* Je saute à pieds joints dans une flaque. Le bruit est énorme. Hector me regarde comme si j'avais cassé une vitre.
+...Encore une fois ?
+* Splaf. Puis il essaie. Splaf ! Il a soixante ans et il est trempé jusqu'aux genoux.
+Il nous faut du renfort. La batteuse de Martelame. Celle qui fait peur aux chèvres.
+> quete pas 2
+si q.pas>1
+Splaf ! Pardon. C'est plus fort que moi. Splaf !
+si
+Chut... Tac, tac, *hop*. Ouf. Je l'ai passée.
+
+pnj dora2|Dora|marte|62,72|peau=6C4430 chev=2A2028 coif=boucle habit=E07C3C bas=3A3040 acc=F0D28A|q.pas=2
+si
+Attends. Une ville entière où on m'a INTERDIT de jouer, il y a quatre ans, et maintenant on me SUPPLIE de venir ?
+Laisse-moi savourer. ...Voilà. J'emmène les forgerons. Et les casseroles des forgerons. Et leurs mères.
+> quete pas 3
+
+pnj josephe|Josèphe|echo|62,54|peau=C89068 chev=8C4C2C coif=chignon habit=E8E0D0 robe tablier acc=C8503C|
+si q.soupe=0
+Goûte. ...Rien, hein ? De l'eau chaude avec des ambitions.
+Une soupe, ça s'écoute. Quand elle est prête, elle le dit : blop. Pas blop-blop. Blop. Depuis la cloche, elle ne dit plus rien et je sers n'importe quoi.
+Je vais la refaire comme ma mère, avec des choses qui ont du son. Du miel de Clairtimbre, du sel de Port-Marée, et une braise de Soufflebraise. Oui, c'est loin. C'est une soupe, pas une collation.
+> quete soupe 1
+si q.soupe=4
+Le miel... le sel... la braise... Chut.
+* Tout Hautécho retient sa respiration. Sur le toit d'en face, un homme lâche sa cuillère.
+* Blop.
+À TABLE !
+* Et l'écho, dans toute la vallée : à table, à table, à table.
+> fin soupe
+> eclats 4000
+> objet grandmiel 12
+> objet grelot4 3
+si q.soupe=99
+Il en reste. Il en reste toujours. C'est le principe de la soupe.
+si
+Le miel, puis le sel, puis la braise. Dans cet ordre. Une soupe a sa fierté.
+
+pnj vesper5b|Vesper|port|70,46|peau=D8A888 chev=C8C4CC coif=long habit=5C7C8C bas=44465A acc=E8E0D0 echarpe grand|fini&q.augustin<3
+si q.augustin=0
+Vous ne me reconnaissez pas sans le gris. Moi non plus, le matin.
+J'ai une voix qui dit que mes chaussettes sont à l'envers. J'ai un prénom, Augustin. J'ai une alliance. Et c'est tout. Je sais qu'il venait d'ici, à cause de l'accent.
+Je n'ose pas demander. J'ai pris tant de choses aux gens de ce port. Vous voulez bien demander à Maïwenn, vous ?
+> quete augustin 1
+si
+Je vous attends. J'ai l'habitude. Enfin, je suppose.
+
+pnj malle|Une malle|port|34,28|objet=coffre|q.augustin=2
+si
+* Une malle de marin. Des pulls. Une pipe. Et, soigneusement pliées, vingt-deux paires de chaussettes tricotées main, toutes montées à l'envers.
+* Un mot est épinglé sur la dernière : « Comme tu les mets toujours à l'envers, je les tricote à l'envers. Comme ça elles seront à l'endroit. Ton Augustin. »
+> objet chaussettes 1
+> quete augustin 3
+
+pnj vesper6|Vesper|jardin|42,68|peau=D8A888 chev=C8C4CC coif=long habit=5C7C8C bas=44465A acc=E8E0D0 echarpe grand|q.augustin>2
+si q.augustin=3
+* Je lui tends les chaussettes. Il lit le mot. Il le relit.
+Vingt-deux paires. Une par hiver.
+* Il s'assoit dans l'herbe, retire ses belles chaussures du Conservatoire, et en enfile une. À l'envers. Donc à l'endroit.
+Il riait en tricotant. Je m'en souviens, maintenant. Il riait déjà en pensant à ma tête.
+Je croyais que se souvenir ferait plus mal qu'oublier. Ça fait plus mal. C'est beaucoup mieux.
+> fin augustin
+> eclats 6300
+> objet diapason 1
+si
+Elles grattent abominablement. Je ne les quitte plus.
+
+# ------------------------------------------------------------------ HABITANTS
+pnj h1|Mariette|bourg|40,26|peau=F0C49C chev=8C4C2C coif=tresse habit=C8785C robe acc=F0E0C0|
+si fini
+Mon portail grince ! Je l'ai ouvert et fermé quarante fois. Mon mari est parti dormir chez sa sœur.
+si voix4
+On entend la pluie sur les tuiles, à nouveau. Un peu. Surtout à gauche.
+si
+Mon portail ne grince plus. Je me suis plainte de ce portail pendant vingt ans. Et ce matin, j'ai pleuré.
+pnj h2|Gustin|bourg|72,52|peau=C89068 chev=A0968C coif=chauve habit=5C7C9C acc=E8D8B0 barbe canne|
+si fini
+Je ronfle, paraît-il. Ma femme m'a réveillé pour me dire qu'elle était contente.
+si
+Le boulanger a perdu son rire. Il fait toujours du bon pain, mais c'est un pain sérieux.
+pnj h3|Clarisse|rose|28,44|peau=8C5C40 chev=2A2028 coif=couettes habit=D8A0B8 robe enfant|
+si voix1
+Mon roseau a fait « fuuu » ! C'est pas encore « fiii », mais on progresse.
+si
+Je souffle, je souffle, et mon roseau fait la tête.
+pnj h4|Maître Paulin|rose|58,26|peau=E0AC84 chev=5C3C2C coif=long habit=6C8C5C acc=D8C080 pointu|
+si voix8
+Huit Voix ! J'avais parié trois, sans vouloir te vexer.
+si
+Pour s'accorder, ne force pas. Cherche d'abord la bonne largeur d'onde, puis la hauteur. Et si elle résiste, change de grelot : l'argent pardonne mieux que le cuivre, l'or mieux que l'argent.
+pnj nanette|Nanette|rose|44,74|peau=C89068 chev=E8E0D8 coif=chignon habit=8CA0C8 robe tablier acc=F0D28A lunettes|
+si !_bru
+Chut ! Ici, on compose. Deux Sonelles qui partagent un type finissent toujours par écrire une berceuse, si on les laisse tranquilles.
+Et une berceuse, ça intéresse parfois quelqu'un. Quelqu'un de tout petit, qui prend une note à l'une et le caractère de l'autre.
+> drapeau _bru
+> choix Je te confie un duo=_bro|Une autre fois=_brn
+?_bro > berceau
+si
+Marche doucement, le berceau est juste derrière.
+> choix Voir le berceau=_bro|Je passais=_brn
+?_bro > berceau
+pnj h5|Ninon|luthe|72,54|peau=F4D4BC chev=C8803C coif=long habit=5C5C8C robe acc=E8C860|
+si
+Trois notes bien placées de suite, et la suivante part en Grand accord. Ma tante a cassé une fenêtre comme ça. Une fenêtre de l'autre côté de la rue.
+pnj h6|Fernand|luthe|40,30|peau=C89068 chev=6C6460 coif=court habit=8C6448 acc=C8B090 tablier|
+si q.main>32
+On dit que le Conservatoire a explosé tout seul. On dit aussi que tu passais par là. Je ne fais aucun lien. Bravo.
+si
+Un monsieur en gris m'a proposé cent éclats pour le bruit de mon rabot. J'ai dit non. Il me tient compagnie, ce rabot.
+pnj h7|Bérénice|marte|44,24|peau=6C4430 chev=2A2028 coif=tresse habit=C89048 bas=4C4450 acc=8C3C34 casque|
+si voix3
+Le contretemps, c'est l'art de frapper là où l'autre a oublié qu'il était. Ferme l'anneau au bon moment et tu encaisses moitié moins.
+si
+Sans le chant, on travaille en se tenant par la manche. C'est moins viril, mais on n'a perdu personne depuis.
+pnj h8|Oscar|marte|54,40|peau=F0C49C chev=E0B050 coif=pics habit=5C6C7C enfant acc=D8A23C|
+si
+Quand je serai grand je serai marteau. Pas forgeron. Marteau.
+pnj h9|Tante Agathe|port|52,24|peau=E0AC84 chev=E0DCD8 coif=boucle habit=3C7CA0 robe acc=F0E8D8 lunettes|
+si voix4
+La mer dit « chhh » et plus « ... ». Ça change la vie. Surtout la sieste.
+si
+Je tricote au rythme des vagues. Regarde cette manche. Elle fait onze mètres.
+pnj h10|Le capitaine Loïc|port|76,34|peau=C89068 chev=5C4C44 coif=court habit=2C3C5C acc=D8C080 barbe chapeau|
+si
+Tu vois les fontaines ? Elles communiquent, par en dessous. Tu mets le pied dans celle d'ici, tu ressors dans une autre ville. Ne me demande pas comment. J'ai perdu une botte.
+pnj h11|Soraya|souffle|44,30|peau=8C5C40 chev=2A2028 coif=long habit=D86C3C robe acc=F0C860|
+si voix5
+Le feu crépite. Tu n'imagines pas comme c'est rassurant, un feu qui râle.
+si
+Un feu muet, c'est traître. J'ai brûlé trois gâteaux et un beau-frère.
+pnj h12|Dédé|souffle|66,46|peau=E0AC84 chev=8C2C3C coif=pics habit=4C3C44 acc=E8A03C|
+si
+Braise craint l'Onde et... attends... non, regarde plutôt les petites flèches vertes. Elles ont toujours raison. Moi, une fois sur deux.
+pnj h13|Aubépine|racine|58,46|peau=C89068 chev=6C9C54 coif=boucle habit=8CA85C robe acc=D88CA0|
+si fini
+La plaine reverdit. On y a planté un verger. On l'a appelé Élise, je ne sais pas qui a eu l'idée en premier.
+si
+De la porte ouest, on voit la plaine. Enfin, on voit qu'on ne voit rien.
+pnj h14|Léon|racine|46,70|peau=F0C49C chev=A0968C coif=chauve habit=7C6C50 acc=C8B080 barbe chapeau|
+si
+Mamé m'a appelé Georges, Lucien et « la dame aux poireaux ». Elle ne s'est trompée sur rien d'autre, remarque.
+pnj h15|Hermine|haute|28,30|peau=F4D4BC chev=E8D8A0 coif=chignon habit=8C94C0 robe acc=F0E8D8|
+si fini
+Mon enfant a ri au milieu du concert. Personne ne s'est retourné. Je crois que nous guérissons.
+si q.main>31
+La verrière est tombée. Toute la nuit, on a entendu des voix finir leurs phrases. J'ai reconnu celle de mon père. Il disait : « ...et n'oublie pas ton parapluie. »
+si
+Ici, tout est conservé. Même les conversations. Bonjour, ici, tout est conservé.
+pnj h16|Colas|echo|40,48|peau=C89068 chev=5C3C2C coif=court habit=B07848 acc=E8E4DC bonnet enfant|
+si fini
+J'ai crié « prout » dans la vallée. Elle a répondu « prout ». C'est la plus belle journée de ma vie.
+si
+J'ai crié mon nom, et l'écho m'a répondu « qui ça ? ». Je lui ai dit. On est en froid.
+# ------------------------------------------------------------------ RÉPLIQUES DES DRESSEURS DE PASSAGE  (prénom|avant|après)
+repliques
+Lucas|Ma Sonelle connaît un seul air, mais elle le connaît fort !|Un seul air, ça ne suffit pas toujours.
+Inès|Je m'entraîne à parler avec les mains. Tu vas voir, elles crient.|Mes mains disent bravo.
+Bastien|J'ai parié que je battrais la prochaine personne en écharpe.|Je devrais arrêter de parier.
+Rose|Tu entends ce petit bruit ? C'est mon impatience.|Tiens, plus rien.
+Achille|Halte ! Péage musical ! Une bataille ou une chanson !|La chanson aurait coûté moins cher.
+Violette|Mon grand-père dit que perdre, c'est une mesure pour rien.|Alors voilà une mesure pour rien.
+Émile|Je suis perdu depuis mardi. Au moins, battons-nous.|Tu ne saurais pas où est le nord ?
+Suzanne|J'ai nommé mes Sonelles comme mes tantes. Elles sont redoutables.|Tante Huguette va bouder.
+Gaspard|Attention, je ferme les yeux pour mieux entendre !|J'aurais dû en garder un ouvert.
+Louise|On m'a volé mon éternuement. Je suis de très mauvaise humeur.|At... at... non. Toujours pas.
+Marius|Je collectionne les bruits de pas. Le tien est pressé.|Un bruit de pas de vainqueur. Je l'ajoute.
+Jade|Si je gagne, tu me dois un secret.|Bon, je te dois un secret. J'ai peur des canards.
+Octave|En place... trois, quatre !|J'ai démarré sur le cinq.
+Colette|Je n'ai pas entendu mon chat ronronner depuis un mois. Je passe mes nerfs.|Merci. Ça m'a fait du bien, bizarrement.
+Balthazar|Je suis le meilleur de ma rue ! C'est une petite rue.|Très petite rue.
+Apolline|Un, deux, trois, soleil ! ...Tu as bougé.|J'ai bougé aussi, remarque.
+Simon|Je m'exerce pour devenir une Voix. Il reste une place ?|Il reste du travail, surtout.
+Lison|Chut, j'écoute mes Sonelles se disputer. Bon, elles sont d'accord : toi.|Elles se redisputent. C'est ma faute, paraît-il.
+Hector|J'ai marché six heures pour trouver quelqu'un. Tu feras l'affaire.|Six heures de retour, maintenant.
+Zélie|On dit que le silence rend sourd. Moi, il me rend bavarde !|...
+Théodore|Mes chaussures couinent en si bémol. C'est ma signature.|Couic. Couic.
+Capucine|Ne marche pas là ! C'est une partition. Enfin, c'étaient des fleurs.|Tu as marché dessus en beauté.
+Armand|J'ai perdu contre un arbre, hier. Je me sens prêt.|L'arbre était plus gentil.
+Ondine|Si tu m'entends fredonner, c'est que j'ai déjà gagné.|Je fredonnais trop tôt.

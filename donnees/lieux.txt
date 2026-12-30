@@ -1,0 +1,24 @@
+# id | nom | biome | largeur,hauteur (cases) | ville/route/donjon | niveaux | position sur la carte | sorties (direction>lieu, avec ?condition~message) | dresseurs | créatures sauvages
+bourg|Clairtimbre|prairie|64,60|ville|2-4|4,6|O>souffles?depart~Odile m'attend près de la fontaine. Je ne peux pas partir comme ça.|0|
+souffles|Prairie des Souffles|prairie|92,66|route|3-6|3,6|E>bourg;O>rose|7|Pépiolle Grignotte Roselin Bourdonnet Nuagin Mirliton Flûtin
+rose|Roseclair|riviere|66,62|ville|6-6|2,6|E>souffles;N>cordes?voix1~Le bois est fermé tant que Basile n'a pas donné sa note.|0|
+cordes|Bois des Cordes|foret|78,92|route|7-11|2,5|S>rose;N>luthe;O>grotte|9|Cordilou Pinceronce Criquart Grignotte Moussicot Bruissille Clochouette Dormouse Aranharpe Violarde
+grotte|Grotte des Échos|grotte|74,64|donjon|9-13|1,5|E>cordes|6|Échotin Pierrésonne Galéchine Lampyrique Sourdinette Grelotin
+luthe|Luthecombe|foret|64,64|ville|11-11|2,4|S>cordes;E>carriere?voix2~Ysaure me doit encore une note.|0|
+carriere|Carrière des Frappes|carriere|92,70|route|12-16|3,4|O>luthe;E>marte|10|Tambouli Têtambour Galéchine Métronard Triangleur Carapaxe Castagnole Capriscorde Tumulte
+marte|Martelame|carriere|66,62|ville|16-16|4,4|O>carriere;E>conques?voix3~Gontran n'a pas encore ouvert la route de la côte.|0|
+conques|Côte des Conques|cote|98,64|route|17-21|5,4|O>marte;E>port|10|Bulbille Ocarouille Crabosso Méduline Perlouvre Harmoniglu Pluvioline Koralto Ronfleuve
+port|Port-Marée|cote|70,64|ville|21-21|6,4|O>conques;E>phare?bac~Le bac pour le phare ne part pas sans l'accord de Maïwenn.;N>landes?voix4~Un éboulement bloque la route des landes. Il faut l'aide de Maïwenn.|0|
+phare|Phare noyé|crypte|70,74|donjon|21-25|7,4|O>port|9|Méduline Bulbille Triangleur Échotin Tournedisc Carpédale Baleinote
+landes|Landes de Braise|volcan|80,92|route|25-30|6,3|S>port;N>souffle|12|Braisille Fumerole Salamandoline Oudrague Tisonnette Serpentin Accordillo Crépitelle Sistrelle
+souffle|Soufflebraise|volcan|64,62|ville|30-30|6,2|S>landes;O>marais?voix5~Cendre garde la passe du marais.|0|
+marais|Marais de Haute-Sève|marais|96,72|route|30-35|5,2|E>souffle;O>racine|12|Gongouille Algorythme Champipeau Marimbambou Pétalette Lierretournelle Kalimbette Balalourse Ocarinoé Chœuralys Guimbardou Joncolin
+racine|Racinelle|marais|66,64|ville|35-35|4,2|E>marais;O>muette?voix6~Mamé Racine dit que la plaine n'est pas prête pour moi. Ou l'inverse.|0|
+muette|Plaine muette|muet|96,72|route|36-40|3,2|E>racine;O>haute|10|Sourdinette Réverbère Lanternoir Papelyre Solfégure Poussonore Vielleroue Thérémince Pianoiraude Murmurant
+haute|Aurelle-la-Haute|cite|76,70|ville|40-40|2,2|E>muette;O>archives?porte_archives~Les gardes du Conservatoire barrent la porte des Archives.;N>givre?voix7~La porte du nord ne s'ouvre qu'à ceux qui portent sept notes.|0|
+archives|Les Archives|crypte|80,84|donjon|41-45|1,2|E>haute|13|Tournedisc Réverbère Boîtamélie Vielleroue Poussonore Tocsilame Gramophage
+givre|Monts de Givre|neige|80,94|route|45-49|2,1|S>haute;E>echo|13|Neigelot Glaçoline Zéphirin Laineux Quartzelin Bugloup Capriscorde Xylophant Cristallune Bandonéor
+echo|Hautécho|neige|66,64|ville|49-49|3,1|O>givre;E>sentier?voix8~Le sentier du Beffroi est sous la neige. Nive saurait l'ouvrir.|0|
+sentier|Sentier du Beffroi|hauteurs|92,72|route|50-54|4,1|O>echo;E>beffroi?cle_beffroi~Je dois d'abord parler à Odile, devant la porte.|13|Orageuse Carillune Tempolynx Alizéphyr Mistralion Tambourinette Fongorgue Volcanthe Mégalitho Aracorde
+beffroi|Le Beffroi|crypte|72,90|donjon|54-58|5,1|O>sentier;E>jardin?fini~La porte de pierre n'a pas de poignée de ce côté.|10|Cathédrombre Stalactone Forgécho Citadelune Tocsilame Médusonate Corvocal
+jardin|Jardin du Silence|jardin|76,66|route|58-62|6,1|O>beffroi|7|Forêveuse Glycinelle Violune Diapasaure Lucioleil Paonphare Loutharpe Balafonce Origamélo Sirénade

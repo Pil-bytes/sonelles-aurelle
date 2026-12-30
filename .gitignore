@@ -1,0 +1,7 @@
+*.exe
+partie.txt*
+web/bin/
+web/obj/
+web/publie/
+*.tmp
+*.zip
