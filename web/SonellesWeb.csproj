@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- Le même jeu que la version Windows, compilé pour le navigateur. Seuls la fenêtre, le dessin 2D, OpenGL et le son changent. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>SonellesWeb</AssemblyName>
+    <RootNamespace />
+    <DefineConstants>$(DefineConstants);WEB</DefineConstants>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS0414;CS8981;CA1416;WASM0001;IL2026</NoWarn>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <InvariantTimezone>true</InvariantTimezone>
+    <WasmBuildNative>true</WasmBuildNative>
+    <WasmEnableWebcil>true</WasmEnableWebcil>
+    <EmccExtraLDFlags>-lGL -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=0</EmccExtraLDFlags>
+    <EmccMaximumHeapSize>2147483648</EmccMaximumHeapSize>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CompressionEnabled>false</CompressionEnabled>
+    <AllowMissingPrunePackageData>true</AllowMissingPrunePackageData>
+    <DebugType>none</DebugType>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <RunAOTCompilation>true</RunAOTCompilation>
+    <PublishTrimmed>true</PublishTrimmed>
+    <WasmStripILAfterAOT>true</WasmStripILAfterAOT>
+    <EmccLinkOptimizationFlag>-O2</EmccLinkOptimizationFlag>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="..\src\*.cs" Exclude="..\src\Programme.cs;..\src\MajWindows.cs;..\src\Robot*.cs" />
+    <EmbeddedResource Include="..\donnees\*.txt" LogicalName="%(Filename)%(Extension)" />
+    <NativeFileReference Include="gl.c" />
+  </ItemGroup>
+</Project>

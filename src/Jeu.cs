@@ -153,10 +153,26 @@ public partial class Jeu {
     // ---- modèles
     readonly Dictionary<int, Mesh> formes = new Dictionary<int, Mesh>(); readonly Dictionary<string, Mesh> gensM = new Dictionary<string, Mesh>(); readonly Dictionary<int, Bitmap> icones = new Dictionary<int, Bitmap>(); public int Image; public Rendu Rd; public Mesh MNote, MBoule, MCible, MCoffre, MAnneau;
     // Les volumes sont calculés d'avance sur d'autres fils ; seul l'envoi à la carte graphique attend.
-    readonly Dictionary<string, System.Threading.Tasks.Task<Mb>> prep = new Dictionary<string, System.Threading.Tasks.Task<Mb>>(); static readonly System.Threading.SemaphoreSlim places = new System.Threading.SemaphoreSlim(Math.Max(1, Environment.ProcessorCount / 3));
-    static Mb Volume(string k) { return k[0] == '#' ? Galerie.Forme(int.Parse(k.Substring(1))) : k.StartsWith("espece=") ? Galerie.Forme(Bestiaire.L[Histoire.Sp(k.Substring(7))]) : k.StartsWith("objet=") ? Choses.Creer(k.Substring(6)) : Sculpteur.Personne(k); }
-    void Prevoir(string k) { if (!Visuel || prep.ContainsKey(k) || (k[0] == '#' ? formes.ContainsKey(int.Parse(k.Substring(1))) : gensM.ContainsKey(k))) return; prep[k] = System.Threading.Tasks.Task.Factory.StartNew(delegate { places.Wait(); try { return Volume(k); } finally { places.Release(); } }); }
-    Mesh Modele(string k) { System.Threading.Tasks.Task<Mb> t; Mb m; if (prep.TryGetValue(k, out t)) { prep.Remove(k); m = t.Result; } else m = Volume(k); return new Mesh(m); }
+    readonly Dictionary<string, System.Threading.Tasks.Task<Mb>> prep = new Dictionary<string, System.Threading.Tasks.Task<Mb>>(); 
+#if WEB
+    static readonly object places = new object();
+#else
+    static readonly System.Threading.SemaphoreSlim places = new System.Threading.SemaphoreSlim(Math.Max(1, Environment.ProcessorCount / 3));
+#endif
+    public static Mb Volume(string k) { return k[0] == '#' ? Galerie.Forme(int.Parse(k.Substring(1))) : k.StartsWith("espece=") ? Galerie.Forme(Bestiaire.L[Histoire.Sp(k.Substring(7))]) : k.StartsWith("objet=") ? Choses.Creer(k.Substring(6)) : Sculpteur.Personne(k); }
+    void Prevoir(string k) { if (!Visuel || prep.ContainsKey(k) || (k[0] == '#' ? formes.ContainsKey(int.Parse(k.Substring(1))) : gensM.ContainsKey(k))) return; 
+#if WEB
+        System.Threading.Tasks.TaskCompletionSource<Mb> q = new System.Threading.Tasks.TaskCompletionSource<Mb>(); prep[k] = q.Task; Ouvriers.Tailler(k, delegate(Mb m) { q.TrySetResult(m); }); }
+#else
+        prep[k] = System.Threading.Tasks.Task.Factory.StartNew(delegate { places.Wait(); try { return Volume(k); } finally { places.Release(); } }); }
+#endif
+    Mesh Modele(string k) { System.Threading.Tasks.Task<Mb> t; Mb m; if (prep.TryGetValue(k, out t)) { prep.Remove(k);
+#if WEB
+        /* attendre bloquerait la page : si l'ouvrier n'a pas fini, le volume est taillé ici */ m = t.IsCompleted ? t.Result : Volume(k); }
+#else
+        m = t.Result; }
+#endif
+        else m = Volume(k); return new Mesh(m); }
     public Mesh Forme(int sp) { Mesh m; if (!formes.TryGetValue(sp, out m)) formes[sp] = m = Modele("#" + sp); return m; } public Mesh Gens3(string look) { Mesh m; if (!gensM.TryGetValue(look, out m)) gensM[look] = m = Modele(look); return m; }
     /// Icône fabriquée à la demande, une seule par image pour rester fluide.
     readonly Dictionary<string, Bitmap> icoObj = new Dictionary<string, Bitmap>(); public Bitmap IconeObjet(string id) { Bitmap b; if (icoObj.TryGetValue(id, out b)) return b; Demander("objet=" + id); return null; }

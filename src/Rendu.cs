@@ -5,6 +5,11 @@ public class Objet { public Mesh M; public V3 P; public float Ry, Ech = 1, March
 public class Ambiance { public Color Haut = Color.FromArgb(92, 160, 214), Bas = Color.FromArgb(238, 232, 206), Soleil = Color.FromArgb(255, 240, 214), Ombre = Color.FromArgb(122, 142, 186), Brume = Color.FromArgb(214, 224, 220); public float Dens = .012f, Gris; public V3 Dir = new V3(-.45f, .8f, .42f); public bool Interieur; }
 
 public class Rendu {
+#if WEB
+    const string ECH = "sampler2D"; int rbP, fboP;
+#else
+    const string ECH = "sampler2DMS";
+#endif
     const string BRUIT = "float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);} float bruit(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);} ";
     const string ANIME = "uniform mat4 uM; uniform mat4 uOs[24]; uniform int uNbOs; uniform float uT; in vec3 aPos,aNor,aAnim; in vec4 aCol,iPos,iVar,aMat,aOs; uniform int uInst; vec3 gn; vec3 monde(){ vec3 p=aPos,n=aNor; if(uInst==1){ float c=cos(iVar.x),s=sin(iVar.x); p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z)*iPos.w; n=vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z); p+=iPos.xyz; float v=iVar.z*max(0.,aPos.y)*iPos.w; p.x+=sin(uT*1.7+p.x*.35+p.z*.2)*v; p.z+=cos(uT*1.3+p.x*.3)*v*.6; gn=n; return p; } if(uInst==2){ gn=n; return p; } p.y+=aAnim.y*sin(uT*5.); p.x+=aAnim.z*sin(uT*2.6+aPos.z*4.+aPos.y*2.); if(uNbOs>0){ float k=aOs.z/255.; mat4 m=uOs[int(aOs.x+.5)]*(1.-k)+uOs[int(aOs.y+.5)]*k; p=(m*vec4(p,1)).xyz; n=mat3(m)*n; } gn=mat3(uM)*n; return (uM*vec4(p,1)).xyz; } ";
     // Éclairage commun au sol et aux modèles.
@@ -23,7 +28,7 @@ public class Rendu {
             BRUIT + "in vec3 q; in vec4 c; out vec4 f; void main(){ float fo=floor(q.z+.001),vo=clamp((q.z-fo)/.9,0.,1.),r=length(q.xy),a=0.,co=0.; if(fo<.5){ a=pow(max(0.,1.-r),2.); co=pow(max(0.,1.-r*2.2),2.); } else if(fo<1.5){ float d=abs(r-.82); a=smoothstep(.17,0.,d)*(r<.82?.55+.45*r:1.); co=smoothstep(.05,0.,d); } else if(fo<2.5){ vec2 s=abs(q.xy); a=max(0.,1.-r)*(.03/(s.x*s.y*6.+.03)); a*=a*1.2; a+=pow(max(0.,1.-r*2.),2.); co=pow(max(0.,1.-r*2.5),2.); } else if(fo<3.5){ float n=bruit(q.xy*2.2+c.rg*9.)*.6+bruit(q.xy*4.9+3.)*.4; a=smoothstep(1.,.25,r+(n-.5)*.75); a*=.55+.6*n; co=a*a*.25; } else if(fo<4.5){ float d=abs(q.y); a=smoothstep(1.,0.,d)*smoothstep(1.,.75,abs(q.x)); a*=a; co=smoothstep(.35,0.,d)*.8; } else { vec2 s=q.xy; s.x*=1.35+.55*s.y; r=length(s); a=smoothstep(.95,.7,r); co=smoothstep(.45,.1,length(q.xy-vec2(-.2,-.25)))*.8+.25*smoothstep(.55,.9,r)*a; } a=clamp(a,0.,1.)*c.a; float co2=clamp(co,0.,1.)*(1.-vo*.6)*.62; vo=max(vo,fo<.5?.42:.72); f=vec4(mix(c.rgb,vec3(1),co2)*a,a*vo); }");
         const string PLEIN0 = "out vec2 u; void main(){ u=vec2(gl_VertexID==1?2:0,gl_VertexID==2?2:0); gl_Position=vec4(u*2.-1.,0,1); }";
         occ = new Prog(PLEIN0, "in vec2 u; out vec4 f; uniform sampler2D uP; uniform vec3 uK; float Z(vec2 q){ return texture(uP,q).r; } vec3 P(vec2 q){ float z=Z(q); return vec3((q*2.-1.)*uK.xy*z,z); } void main(){ vec3 p=P(u); if(p.z>70.){ f=vec4(1); return; } vec2 px=1./vec2(textureSize(uP,0)); vec3 a=P(u+vec2(px.x,0))-p,a2=p-P(u-vec2(px.x,0)),b=P(u+vec2(0,px.y))-p,b2=p-P(u-vec2(0,px.y)); if(abs(a2.z)<abs(a.z)) a=a2; if(abs(b2.z)<abs(b.z)) b=b2; vec3 n=normalize(cross(b,a)); ivec2 c4=ivec2(gl_FragCoord.xy)&3; int pe[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); float g=float(pe[c4.y*4+c4.x])*.3927,o=0.; const float R=.55; for(int i=0;i<7;i++){ float k=(float(i)+.5)/7.,t=g+float(i)*2.4; vec2 d=vec2(cos(t),sin(t))*sqrt(k)*R/(p.z*uK.xy*2.); d=clamp(d,-.12,.12); vec3 v=P(u+d)-p; float l=length(v); o+=max(0.,dot(v,n)/(l+.001)-.16)*smoothstep(R*2.,R*.4,l); } o=1.-clamp(o/7.*1.75,0.,.62); f=vec4(vec3(mix(o,1.,smoothstep(40.,70.,p.z))),1); }");
-        prof = new Prog(PLEIN0, "in vec2 u; out vec4 f; uniform sampler2DMS uP; void main(){ float d=texelFetch(uP,ivec2(gl_FragCoord.xy)*2,0).r*2.-1.; f=vec4(2.*.3*400./(400.3-d*399.7)); }");
+        prof = new Prog(PLEIN0, "in vec2 u; out vec4 f; uniform " + ECH + " uP; void main(){ float d=texelFetch(uP,ivec2(gl_FragCoord.xy)*2,0).r*2.-1.; f=vec4(2.*.3*400./(400.3-d*399.7)); }");
         carre = new Prog(PLEIN0, "in vec2 u; out vec4 f; uniform sampler2D uTex; void main(){ vec2 p=1./vec2(textureSize(uTex,0)); f=vec4(vec3(texture(uTex,u+vec2(-1.5)*p).r+texture(uTex,u+vec2(.5,-1.5)*p).r+texture(uTex,u+vec2(-1.5,.5)*p).r+texture(uTex,u+vec2(.5)*p).r)*.25,1); }");
         clair = new Prog(PLEIN0, "in vec2 u; out vec4 f; uniform sampler2D uTex; void main(){ vec2 p=1./vec2(textureSize(uTex,0)); vec3 c=vec3(0); for(int x=0;x<2;x++) for(int y=0;y<2;y++) c+=texture(uTex,u+(vec2(x,y)*2.-1.)*p).rgb*.25; float l=max(c.r,max(c.g,c.b)); f=vec4(c*smoothstep(.80,1.,l),1); }");
         flou = new Prog(PLEIN0, "in vec2 u; out vec4 f; uniform sampler2D uTex; uniform vec3 uD; void main(){ vec2 p=uD.xy/vec2(textureSize(uTex,0)); vec3 c=texture(uTex,u).rgb*.204; c+=(texture(uTex,u+p*1.41).rgb+texture(uTex,u-p*1.41).rgb)*.304; c+=(texture(uTex,u+p*3.29).rgb+texture(uTex,u-p*3.29).rgb)*.094; f=vec4(c,1); }");
@@ -31,8 +36,14 @@ public class Rendu {
         ciel = new Prog(PLEIN, BRUIT + "in vec2 u; out vec4 f; uniform vec3 uHaut,uBas; uniform float uT,uInt; void main(){ vec3 c=mix(uBas,uHaut,smoothstep(.35,1.05,u.y)); vec2 q=u*vec2(5.,9.)+vec2(uT*.02,0); float n=bruit(q)*.55+bruit(q*2.1)*.3+bruit(q*4.3)*.15; c=mix(c,vec3(1.,.985,.95),smoothstep(.52,.62,n)*.75*smoothstep(.42,.75,u.y)*(1.-uInt)); f=vec4(c,1); }");
         post = new Prog(PLEIN, "in vec2 u; out vec4 f; uniform sampler2D uTex,uHalo,uCreux; uniform float uGris,uFondu,uEnvers; uniform vec3 uFonduC; void main(){ vec3 c=texture(uTex,u).rgb*mix(vec3(.10,.09,.20),vec3(1),texture(uCreux,u+.5/vec2(textureSize(uCreux,0))).r); vec3 b=texture(uHalo,u).rgb; c=1.-(1.-c)*(1.-b*.42); c=mix(c,c*c*(3.-2.*c),.22); float g=dot(c,vec3(.3,.59,.11)); c=mix(vec3(g),c,1.12-uGris); c=mix(c,c.gbr,uEnvers); vec2 d=u-.5; c*=1.-dot(d,d)*(.34+uGris*.5); f=vec4(mix(c,uFonduC,uFondu),1); }");
         ui = new Prog(PLEIN, "in vec2 u; out vec4 f; uniform sampler2D uTex; void main(){ f=texture(uTex,vec2(u.x,1.-u.y)); }");
-        GL.glGenVertexArrays(1, out vaoVide); GL.glGenTextures(1, out texO); GL.glBindTexture(0xDE1, texO); GL.glTexImage2D(0xDE1, 0, 0x81A6, TO, TO, 0, 0x1902, 0x1406, IntPtr.Zero); Filtre(0x2601); GL.glTexParameteri(0xDE1, 0x884C, 0x884E); GL.glTexParameteri(0xDE1, 0x884D, 0x203);
-        GL.glGenFramebuffers(1, out fboO); GL.glBindFramebuffer(0x8D40, fboO); GL.glFramebufferTexture2D(0x8D40, 0x8D00, 0xDE1, texO, 0); GL.glDrawBuffer(0); GL.glReadBuffer(0); GL.glBindFramebuffer(0x8D40, 0); GL.glGenTextures(1, out texUi); texM = Matieres.Creer();
+        GL.glGenVertexArrays(1, out vaoVide); GL.glGenTextures(1, out texO); GL.glBindTexture(0xDE1, texO); GL.glTexImage2D(0xDE1, 0, 0x81A6, TO, TO, 0, 0x1902, 0x1405, IntPtr.Zero); Filtre(0x2601); GL.glTexParameteri(0xDE1, 0x884C, 0x884E); GL.glTexParameteri(0xDE1, 0x884D, 0x203);
+        GL.glGenFramebuffers(1, out fboO); GL.glBindFramebuffer(0x8D40, fboO); GL.glFramebufferTexture2D(0x8D40, 0x8D00, 0xDE1, texO, 0);
+#if WEB
+        GL.SansCouleur();
+#else
+        GL.glDrawBuffer(0); GL.glReadBuffer(0);
+#endif
+        GL.glBindFramebuffer(0x8D40, 0); GL.glGenTextures(1, out texUi); texM = Matieres.Creer();
     }
     static void Filtre(int f) { GL.glTexParameteri(0xDE1, 0x2801, f); GL.glTexParameteri(0xDE1, 0x2800, f); GL.glTexParameteri(0xDE1, 0x2802, 0x812F); GL.glTexParameteri(0xDE1, 0x2803, 0x812F); }
     public void Taille(int w, int h) {
@@ -40,7 +51,14 @@ public class Rendu {
         GL.glGenFramebuffers(1, out fboM); GL.glBindFramebuffer(0x8D40, fboM); GL.glGenRenderbuffers(1, out rbC); GL.glBindRenderbuffer(0x8D41, rbC); GL.glRenderbufferStorageMultisample(0x8D41, 4, 0x8058, w, h); GL.glFramebufferRenderbuffer(0x8D40, 0x8CE0, 0x8D41, rbC);
         GL.glGenFramebuffers(1, out fboR); GL.glBindFramebuffer(0x8D40, fboR); GL.glGenTextures(1, out texR); GL.glBindTexture(0xDE1, texR); GL.glTexImage2D(0xDE1, 0, 0x8058, w, h, 0, 0x1908, 0x1401, IntPtr.Zero); Filtre(0x2601); GL.glFramebufferTexture2D(0x8D40, 0x8CE0, 0xDE1, texR, 0);
         if (texP != 0) { GL.glDeleteTextures(1, ref texP); GL.glDeleteTextures(1, ref texA); GL.glDeleteTextures(1, ref texD); GL.glDeleteTextures(1, ref texZ); GL.glDeleteFramebuffers(1, ref fboZ); GL.glDeleteFramebuffers(1, ref fboD); GL.glDeleteTextures(1, ref texB); GL.glDeleteTextures(1, ref texC); GL.glDeleteFramebuffers(1, ref fboA); GL.glDeleteFramebuffers(1, ref fboB); GL.glDeleteFramebuffers(1, ref fboC); }
-        GL.glBindFramebuffer(0x8D40, fboM); GL.glGenTextures(1, out texP); GL.glBindTexture(0x9100, texP); GL.glTexImage2DMultisample(0x9100, 4, 0x81A6, w, h, true); GL.glFramebufferTexture2D(0x8D40, 0x8D00, 0x9100, texP, 0); if (GL.glCheckFramebufferStatus(0x8D40) != 0x8CD5) throw new Exception("Tampon d'image refusé par la carte graphique."); Petit(out fboA, out texA, w / 2, h / 2); Petit(out fboD, out texD, w / 2, h / 2); Petit(out fboZ, out texZ, w / 2, h / 2); GL.glTexImage2D(0xDE1, 0, 0x822E, Math.Max(1, w / 2), Math.Max(1, h / 2), 0, 0x1903, 0x1406, IntPtr.Zero); Filtre(0x2600); Petit(out fboB, out texB, w / 4, h / 4); Petit(out fboC, out texC, w / 4, h / 4);
+#if WEB
+        /* pas de texture à plusieurs échantillons ici : la profondeur est d'abord résolue dans une texture simple */ if (rbP != 0) { GL.glDeleteRenderbuffers(1, ref rbP); GL.glDeleteFramebuffers(1, ref fboP); }
+        GL.glGenFramebuffers(1, out fboP); GL.glBindFramebuffer(0x8D40, fboP); GL.glGenTextures(1, out texP); GL.glBindTexture(0xDE1, texP); GL.glTexImage2D(0xDE1, 0, 0x81A6, w, h, 0, 0x1902, 0x1405, IntPtr.Zero); Filtre(0x2600); GL.glFramebufferTexture2D(0x8D40, 0x8D00, 0xDE1, texP, 0); GL.SansCouleur();
+        GL.glBindFramebuffer(0x8D40, fboM); GL.glGenRenderbuffers(1, out rbP); GL.glBindRenderbuffer(0x8D41, rbP); GL.glRenderbufferStorageMultisample(0x8D41, 4, 0x81A6, w, h); GL.glFramebufferRenderbuffer(0x8D40, 0x8D00, 0x8D41, rbP);
+#else
+        GL.glBindFramebuffer(0x8D40, fboM); GL.glGenTextures(1, out texP); GL.glBindTexture(0x9100, texP); GL.glTexImage2DMultisample(0x9100, 4, 0x81A6, w, h, true); GL.glFramebufferTexture2D(0x8D40, 0x8D00, 0x9100, texP, 0);
+#endif
+        if (GL.glCheckFramebufferStatus(0x8D40) != 0x8CD5) throw new Exception("Tampon d'image refusé par la carte graphique."); Petit(out fboA, out texA, w / 2, h / 2); Petit(out fboD, out texD, w / 2, h / 2); Petit(out fboZ, out texZ, w / 2, h / 2); GL.glTexImage2D(0xDE1, 0, 0x822E, Math.Max(1, w / 2), Math.Max(1, h / 2), 0, 0x1903, 0x1406, IntPtr.Zero); Filtre(0x2600); Petit(out fboB, out texB, w / 4, h / 4); Petit(out fboC, out texC, w / 4, h / 4);
     }
     static void Petit(out int f, out int t, int w, int h) { GL.glGenFramebuffers(1, out f); GL.glBindFramebuffer(0x8D40, f); GL.glGenTextures(1, out t); GL.glBindTexture(0xDE1, t); GL.glTexImage2D(0xDE1, 0, 0x8058, Math.Max(1, w), Math.Max(1, h), 0, 0x1908, 0x1401, IntPtr.Zero); Filtre(0x2601); GL.glFramebufferTexture2D(0x8D40, 0x8CE0, 0xDE1, t, 0); }
     /// Halo : les zones très claires, réduites au quart puis floutées.
@@ -80,7 +98,13 @@ public class Rendu {
     /// Coins et contacts assombris d'après la profondeur, en demi-taille puis lissés.
     void Occlusion(float fov) {
         GL.glBindFramebuffer(0x8D40, fboD); GL.glViewport(0, 0, W / 2, H / 2); if (Leger) { GL.glClearColor(1, 1, 1, 1); GL.glClear(0x4000); GL.glBindFramebuffer(0x8D40, fboM); GL.glViewport(0, 0, W, H); return; }
-        GL.glDisable(0xB71); GL.glDepthMask(false); GL.glActiveTexture(0x84C0); GL.glBindFramebuffer(0x8D40, fboZ); GL.glBindTexture(0x9100, texP); prof.Util(); prof.I("uP", 0); Plein(); GL.glBindTexture(0x9100, 0); GL.glBindFramebuffer(0x8D40, fboA); GL.glBindTexture(0xDE1, texZ); occ.Util(); occ.I("uP", 0); float th = (float)Math.Tan(fov / 2); occ.V("uK", new V3(th * W / H, th, W / (float)H)); Plein();
+        GL.glDisable(0xB71); GL.glDepthMask(false); GL.glActiveTexture(0x84C0); 
+#if WEB
+        GL.glDepthMask(true); GL.glBindFramebuffer(0x8CA8, fboM); GL.glBindFramebuffer(0x8CA9, fboP); GL.glBlitFramebuffer(0, 0, W, H, 0, 0, W, H, 0x100, 0x2600); GL.glDepthMask(false); GL.glBindFramebuffer(0x8D40, fboZ); GL.glBindTexture(0xDE1, texP); prof.Util(); prof.I("uP", 0); Plein();
+#else
+        GL.glBindFramebuffer(0x8D40, fboZ); GL.glBindTexture(0x9100, texP); prof.Util(); prof.I("uP", 0); Plein(); GL.glBindTexture(0x9100, 0);
+#endif
+        GL.glBindFramebuffer(0x8D40, fboA); GL.glBindTexture(0xDE1, texZ); occ.Util(); occ.I("uP", 0); float th = (float)Math.Tan(fov / 2); occ.V("uK", new V3(th * W / H, th, W / (float)H)); Plein();
         GL.glBindFramebuffer(0x8D40, fboD); GL.glBindTexture(0xDE1, texA); carre.Util(); carre.I("uTex", 0); Plein(); GL.glBindFramebuffer(0x8D40, fboM); GL.glViewport(0, 0, W, H); GL.glEnable(0xB71); GL.glDepthMask(true);
     }
     void Prepare(V3 L) { Commun(scene, L); }
@@ -99,7 +123,9 @@ public class Rendu {
     public void Finir(Bitmap inter, bool maj, float fondu, Color cf, int dest) {
         GL.glBindFramebuffer(0x8CA8, fboM); GL.glBindFramebuffer(0x8CA9, fboR); GL.glBlitFramebuffer(0, 0, W, H, 0, 0, W, H, 0x4000, 0x2600); Halo(); GL.glBindFramebuffer(0x8D40, dest); if (dest == 0 && Lx > 0) { GL.glClearColor(0, 0, 0, 1); GL.glClear(0x4000); GL.glViewport(Ox, Oy, Lx, Ly); } else GL.glViewport(0, 0, W, H); GL.glDisable(0xB71); post.Util(); GL.glActiveTexture(0x84C0); GL.glBindTexture(0xDE1, texR); post.I("uTex", 0); GL.glActiveTexture(0x84C2); GL.glBindTexture(0xDE1, texB); post.I("uHalo", 2); GL.glActiveTexture(0x84C3); GL.glBindTexture(0xDE1, texD); post.I("uCreux", 3); GL.glActiveTexture(0x84C0); post.F("uGris", am.Gris); post.F("uEnvers", Envers); post.F("uFondu", fondu); post.V("uFonduC", Vc(cf)); Plein();
         if (inter == null) return; GL.glBindTexture(0xDE1, texUi);
+#if !WEB
         if (maj) { BitmapData d = inter.LockBits(new Rectangle(0, 0, inter.Width, inter.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppPArgb); if (uiW != inter.Width || uiH != inter.Height) { uiW = inter.Width; uiH = inter.Height; GL.glTexImage2D(0xDE1, 0, 0x8058, uiW, uiH, 0, 0x80E1, 0x1401, d.Scan0); Filtre(0x2601); } else GL.glTexSubImage2D(0xDE1, 0, 0, 0, uiW, uiH, 0x80E1, 0x1401, d.Scan0); inter.UnlockBits(d); }
+#endif
         GL.glEnable(0xBE2); GL.glBlendFunc(1, 0x303); ui.Util(); ui.I("uTex", 0); Plein(); GL.glDisable(0xBE2);
     }
     /// Cassette maudite : les couleurs changent de place.
@@ -109,7 +135,12 @@ public class Rendu {
         if (fboT != 0) { GL.glDeleteFramebuffers(1, ref fboT); GL.glDeleteTextures(1, ref texT); } GL.glGenFramebuffers(1, out fboT); GL.glBindFramebuffer(0x8D40, fboT); GL.glGenTextures(1, out texT); GL.glBindTexture(0xDE1, texT); GL.glTexImage2D(0xDE1, 0, 0x8058, W, H, 0, 0x1908, 0x1401, IntPtr.Zero); Filtre(0x2601); GL.glFramebufferTexture2D(0x8D40, 0x8CE0, 0xDE1, texT, 0);
         Finir(inter, true, fondu, cf, fboT); return Lire(W, H, false);
     }
-    Bitmap Lire(int w, int h, bool alpha) { Bitmap b = new Bitmap(w, h, alpha ? PixelFormat.Format32bppArgb : PixelFormat.Format32bppRgb); BitmapData d = b.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.WriteOnly, b.PixelFormat); GL.glReadPixels(0, 0, w, h, 0x80E1, 0x1401, d.Scan0); b.UnlockBits(d); b.RotateFlip(RotateFlipType.RotateNoneFlipY); return b; }
+    Bitmap Lire(int w, int h, bool alpha) { Bitmap b = new Bitmap(w, h, alpha ? PixelFormat.Format32bppArgb : PixelFormat.Format32bppRgb); BitmapData d = b.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.WriteOnly, b.PixelFormat); 
+#if WEB
+        GL.glReadPixels(0, 0, w, h, 0x1908, 0x1401, d.Scan0); b.Lue(d); return b; }
+#else
+        GL.glReadPixels(0, 0, w, h, 0x80E1, 0x1401, d.Scan0); b.UnlockBits(d); b.RotateFlip(RotateFlipType.RotateNoneFlipY); return b; }
+#endif
     /// Icône à fond transparent d'un modèle.
     public Bitmap Icone(Mesh m, int t) {
         int w0 = W, h0 = H; Taille(t, t); GL.glBindFramebuffer(0x8D40, fboM); GL.glViewport(0, 0, t, t); GL.glDisable(0xC11); GL.glClearColor(0, 0, 0, 0); GL.glClear(0x4100); GL.glEnable(0xB71); GL.glDepthMask(true); GL.glDepthFunc(0x203); GL.glDisable(0xBE2); am = new Ambiance(); am.Dens = 0; V3 c = (m.Min + m.Max) * .5f; float r = (m.Max - m.Min).Lg * .5f; vpO = Mat.Mul(Mat.Ortho(.01f, 1, 2), Mat.Vue(new V3(500, 500, 500), new V3(501, 500, 500)));

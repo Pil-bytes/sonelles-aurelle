@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les Sonelles d'Aurelle</title>
+<meta name="description" content="Un jeu de rôle original où chaque créature porte une note. Jouable en ligne, sans rien installer.">
+<meta name="theme-color" content="#18264c">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Titre; font-weight: 600; src: url(polices/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Courant; font-weight: 500; src: url(polices/barlow-semi-condensed-latin-500-normal.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #0d1428; color: #f5f7f8; font: 500 18px/1.4 Courant, "Arial Narrow", sans-serif; overflow: hidden; overscroll-behavior: none; }
+#scene { position: fixed; left: 0; top: 0; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#attente { position: absolute; inset: 0; background: #18264c; padding: 7% 6%; display: flex; flex-direction: column; justify-content: flex-end; }
+#attente h1 { font: 600 clamp(34px, 8.6vmin, 92px)/.95 Titre, "Arial Narrow", sans-serif; letter-spacing: -.01em; margin-bottom: auto; }
+#corde { height: 2px; background: #3b4a75; margin: 14px 0 12px; } #corde i { display: block; height: 100%; width: 0; background: #ff7a64; transition: width .25s; }
+#dit { min-height: 1.4em; } #attente.ko #corde { visibility: hidden; } #attente.ko #dit { max-width: 46em; user-select: text; -webkit-user-select: text; }
+#plein { position: fixed; right: 12px; bottom: 12px; font: inherit; color: #f5f7f8; background: none; border: 1px solid #5a6a96; padding: 8px 12px; cursor: pointer; } #plein[hidden] { display: none; } #plein:focus-visible { outline: 2px solid #ff7a64; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="scene" tabindex="0" role="application" aria-label="Les Sonelles d'Aurelle, jeu au clavier, à la souris ou au doigt">
+  <canvas id="monde"></canvas><canvas id="interface"></canvas>
+  <div id="attente"><h1>Les Sonelles<br>d'Aurelle</h1><p id="dit" role="status">Téléchargement du jeu</p><div id="corde"><i></i></div></div>
+</div>
+<button id="plein" hidden>Plein écran</button>
+<noscript>Le jeu a besoin de JavaScript.</noscript>
+<script type="module" src="jeu.js"></script>
+</body>
+</html>

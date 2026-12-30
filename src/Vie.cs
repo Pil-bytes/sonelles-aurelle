@@ -74,6 +74,9 @@ public partial class Jeu {
     // ---- chargement sans blocage : le fondu attend que les modèles soient prêts, l'image continue de tourner
     readonly List<string> attendus = new List<string>(); public float AttenteT; /* essais : attendre vraiment */ public bool Bloquant; void Attendre(string k) { if (!Visuel) return; Prevoir(k); if (!attendus.Contains(k)) attendus.Add(k); }
     bool Pret(float dt) {
+#if WEB
+        if (Ter != null && Ter.Manque > 0) { AttenteT += dt; return false; }
+#endif
         while (attendus.Count > 0) { string k = attendus[0]; System.Threading.Tasks.Task<Mb> t; if (prep.TryGetValue(k, out t)) { if (Bloquant) t.Wait(); if (!t.IsCompleted) { AttenteT += dt; return false; } attendus.RemoveAt(0); if (k[0] == '#') Forme(int.Parse(k.Substring(1))); else Gens3(k); return attendus.Count == 0; } attendus.RemoveAt(0); } AttenteT = 0; return true;
     }
     void Precharger(Partie p) { if (p == null || !Visuel) return; P = p; Prevoir(MonLook); foreach (Sonelle s in p.Equipe) Prevoir("#" + s.Forme); P = new Partie(); Lieu l = Atlas.Par(p.Lieu); foreach (int f in l.Faune) Prevoir("#" + f); foreach (DefPnj d in Histoire.Pnjs) if (d.Lieu == l.Id && p.Vrai(d.Cond)) Prevoir(d.Look); }
@@ -92,7 +95,13 @@ public partial class Jeu {
 }
 /// Manette compatible Xbox, sans rien installer ; absente, elle ne coûte rien.
 public class Manette {
-    [StructLayout(LayoutKind.Sequential)] struct Etat { public uint Num; public ushort B; public byte Lt, Rt; public short Lx, Ly, Rx, Ry; } [DllImport("xinput1_4.dll", EntryPoint = "XInputGetState")] static extern int Lire(int i, out Etat e);
+    [StructLayout(LayoutKind.Sequential)] struct Etat { public uint Num; public ushort B; public byte Lt, Rt; public short Lx, Ly, Rx, Ry; } 
+#if WEB
+    /* remplie par la page */ public static int[] Page; static int Lire(int i, out Etat e) { e = new Etat(); if (Page == null) return 1; e.B = (ushort)Page[0]; e.Rt = (byte)Page[1]; e.Lx = (short)Page[2]; e.Ly = (short)Page[3]; return 0; }
+#else
+    [DllImport("xinput1_4.dll", EntryPoint = "XInputGetState")] static extern int Lire(int i, out Etat e);
+#endif
+   
     readonly Dictionary<string, double> tenus = new Dictionary<string, double>(); double prochain; bool la, morte; static readonly string[] noms = { "haut", "bas", "gauche", "droite", "ok", "retour", "menu", "courir", "diapason" };
     public void Maj(Jeu j, double t) {
         if (morte || !la && t < prochain) return; Etat e; try { la = Lire(0, out e) == 0; } catch (Exception) { morte = true; return; } if (!la) { prochain = t + 2; if (tenus.Count > 0) { tenus.Clear(); j.Relacher(); } return; }

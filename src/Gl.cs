@@ -19,6 +19,7 @@ public static class Mat { // matrices colonne, 16 flottants
     public static float[] Modele(V3 p, float ry, V3 e) { float c = (float)Math.Cos(ry), s = (float)Math.Sin(ry); return new float[] { c * e.X, 0, -s * e.X, 0, 0, e.Y, 0, 0, s * e.Z, 0, c * e.Z, 0, p.X, p.Y, p.Z, 1 }; }
 }
 
+#if !WEB
 public static class GL {
     const string O = "opengl32.dll";
     [DllImport(O)] public static extern void glClear(int m); [DllImport(O)] public static extern void glFinish(); [DllImport(O)] public static extern void glClearColor(float r, float g, float b, float a); [DllImport(O)] public static extern void glEnable(int c); [DllImport(O)] public static extern void glDisable(int c);
@@ -48,12 +49,21 @@ public static class GL {
     }
 }
 
+#endif
 public class Prog {
     public int Id; readonly Dictionary<string, int> loc = new Dictionary<string, int>();
     public Prog(string vs, string fs) {
+#if WEB
+        const string TETE = "#version 300 es\nprecision highp float; precision highp int; precision highp sampler2D; precision highp sampler2DArray; precision highp sampler2DShadow;\n"; Id = GL.glCreateProgram(); GL.glAttachShader(Id, GL.Ombrage(0x8B31, TETE + vs)); GL.glAttachShader(Id, GL.Ombrage(0x8B30, TETE + fs));
+#else
         Id = GL.glCreateProgram(); foreach (int t in new int[] { 0x8B31, 0x8B30 }) { int s = GL.glCreateShader(t), ok; string src = "#version 330\n" + (t == 0x8B31 ? vs : fs); GL.glShaderSource(s, 1, new string[] { src }, new int[] { Encoding.ASCII.GetByteCount(src) }); GL.glCompileShader(s); GL.glGetShaderiv(s, 0x8B81, out ok); if (ok == 0) { StringBuilder b = new StringBuilder(4000); int n; GL.glGetShaderInfoLog(s, 4000, out n, b); throw new Exception("Shader : " + b); } GL.glAttachShader(Id, s); }
+#endif
         string[] at = { "aPos", "aNor", "aCol", "aAnim", "iPos", "iVar", "aMat", "aOs" }; for (int i = 0; i < 8; i++) GL.glBindAttribLocation(Id, i, at[i]);
+#if WEB
+        GL.Lier(Id);
+#else
         int l; GL.glLinkProgram(Id); GL.glGetProgramiv(Id, 0x8B82, out l); if (l == 0) { StringBuilder b = new StringBuilder(4000); int n; GL.glGetProgramInfoLog(Id, 4000, out n, b); throw new Exception("Liaison : " + b); }
+#endif
     }
     int L(string n) { int v; if (!loc.TryGetValue(n, out v)) loc[n] = v = GL.glGetUniformLocation(Id, n); return v; }
     public void Util() { GL.glUseProgram(Id); } public void I(string n, int v) { GL.glUniform1i(L(n), v); } public void F(string n, float v) { GL.glUniform1f(L(n), v); } public void V(string n, V3 v) { GL.glUniform3f(L(n), v.X, v.Y, v.Z); } public void V4(string n, float a, float b, float c, float d) { GL.glUniform4f(L(n), a, b, c, d); } public void Ms(string n, float[] m) { GL.glUniformMatrix4fv(L(n), m.Length / 16, false, m); } public void M(string n, float[] m) { GL.glUniformMatrix4fv(L(n), 1, false, m); }

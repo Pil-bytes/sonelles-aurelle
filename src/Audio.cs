@@ -3,7 +3,11 @@ using System; using System.Collections.Generic; using System.Runtime.InteropServ
 public class Audio {
     [StructLayout(LayoutKind.Sequential)] struct Format { public ushort Tag, Canaux; public uint Freq, Octets; public ushort Bloc, Bits, Extra; }
     [StructLayout(LayoutKind.Sequential)] struct Entete { public IntPtr Data; public uint Taille, Lu; public IntPtr User; public uint Etat, Boucles; public IntPtr Suiv, Res; }
+#if !WEB
     [DllImport("winmm.dll")] static extern int waveOutOpen(out IntPtr h, int id, ref Format f, IntPtr cb, IntPtr inst, int flags); [DllImport("winmm.dll")] static extern int waveOutPrepareHeader(IntPtr h, IntPtr hdr, int n); [DllImport("winmm.dll")] static extern int waveOutWrite(IntPtr h, IntPtr hdr, int n);
+#endif
+    /// Navigateur : le jeu décrit ses sons, un ouvrier à part les fabrique sans jamais attendre l'image.
+    public static Action<double[]> Relais;
     class Voix { public double F, Vol, Dec, T, Ph; public int Timbre; public bool Mus; /* gauche -1, droite 1 */ public float Pan; public double Bas; /* son tout prêt, et sans écho */ public float[] Son; public bool Mat; /* enveloppe retournée : le son gonfle puis se coupe */ public bool Inv; }
     /// Un musicien de l'équipe : timbre de son type, motif propre à son espèce, hauteur de sa voix.
     public class Musicien { public int Sp, T, Graine; public double Haut; }
@@ -37,11 +41,13 @@ public class Audio {
         // même force ressentie d'un sol à l'autre, pointes adoucies
         double g0 = .115 / Math.Sqrt(en / (SR * .12) + 1e-9); float[] o = new float[n]; for (int i = 0; i < n; i++) o[i] = (float)(Math.Tanh(s[i] * g0 * 1.6) / 1.6); return o;
     }
-    void Preparer(int c) { if (tapis[c] != null) return; float[][] t = new float[NbPas][]; for (int i = 0; i < NbPas; i++) t[i] = Empreinte(c / 2, c % 2 == 1, i); tapis[c] = t; }
+    public void Preparer(int c) { if (tapis[c] != null) return; float[][] t = new float[NbPas][]; for (int i = 0; i < NbPas; i++) t[i] = Empreinte(c / 2, c % 2 == 1, i); tapis[c] = t; }
     public void Pas(int sol, bool vite, bool resonne) {
-        int c = sol * 2 + (vite ? 1 : 0); Preparer(c); int k = hPas.Next(NbPas); if (k == dernierPas) k = (k + 1) % NbPas; dernierPas = k; pied = 1 - pied;
+        if (Relais != null) { Relais(new double[] { 1, sol, vite ? 1 : 0, resonne ? 1 : 0, VolS }); return; } int c = sol * 2 + (vite ? 1 : 0); Preparer(c); int k = hPas.Next(NbPas); if (k == dernierPas) k = (k + 1) % NbPas; dernierPas = k; pied = 1 - pied;
         Voix v = new Voix(); v.Son = tapis[c][k]; v.F = .93 + .13 * hPas.NextDouble() + pied * .02; v.Vol = (vite ? .32 : .22) * (.82 + .3 * hPas.NextDouble()) * VolS / 8.0; v.Pan = (pied * 2 - 1) * .13f; v.Mat = !resonne; lock (verrou) voix.Add(v);
     }
+    /// Rejoue ce que le jeu a décrit par Relais.
+    public void Entendre(double[] d) { if (d[0] == 0) Aj(d[1], (int)d[2], d[3], d[4], d[5], false, (float)d[6], d[7] == 1); else { VolS = (int)d[4]; Pas((int)d[1], d[2] == 1, d[3] == 1); } }
     void Br(double f, double vol, double duree, double retard) { Aj(f, 6, vol * VolS / 8.0, duree, retard, false); }
     /// Départ d'une note : le souffle du projectile.
     public void Elan(int type, int puiss) { double v = puiss >= 75 ? .10 : .07; Br(type == 1 ? 900 : type == 3 || type == 8 ? 350 : type == 4 ? 6000 : 1500, v, .38, .08); if (type == 7) Br(2600, v, .5, .14); if (type == 6) for (int i = 0; i < 3; i++) Note(440 * (1 + i * .25), 1, .07, .4, .08 + i * .05); if (type == 5) for (int i = 0; i < 3; i++) Note(620 - i * 60, 0, .05, .3, .1 + i * .11); }
@@ -69,10 +75,12 @@ public class Audio {
     // 0 vent (flûte), 1 corde pincée, 2 cloche, 3 nappe, 4 basse, 5 tambour
     static readonly int[] Majeur = { 0, 2, 4, 5, 7, 9, 11 }, Mineur = { 0, 2, 3, 5, 7, 8, 10 }, Dorien = { 0, 2, 3, 5, 7, 9, 10 }, Phryg = { 0, 1, 3, 5, 7, 8, 10 };
     static readonly int[][] Progs = { new int[] { 0, 4, 5, 3 }, new int[] { 0, 5, 3, 4 }, new int[] { 0, 3, 0, 4 }, new int[] { 0, 6, 5, 6 }, new int[] { 0, 2, 3, 4 }, new int[] { 0, 5, 1, 4 } };
+#if !WEB
     public void Demarrer() { Thread t = new Thread(Boucle); t.IsBackground = true; t.Priority = ThreadPriority.AboveNormal; t.Start(); t = new Thread(delegate() { for (int c = 0; c < 16; c++) Preparer(c); }); t.IsBackground = true; t.Priority = ThreadPriority.BelowNormal; t.Start(); }
+#endif
     public void Note(double f, int timbre, double vol, double duree, double retard) { Aj(f, timbre, vol * VolS / 8.0, duree, retard, false); } public void Note(double f, int timbre, double vol, double duree, double retard, float pan, bool inv) { Aj(f, timbre, vol * VolS / 8.0, duree, retard, false, pan, inv); }
     void Aj(double f, int timbre, double vol, double duree, double retard, bool mus) { Aj(f, timbre, vol, duree, retard, mus, 0, mus && Envers); }
-    void Aj(double f, int timbre, double vol, double duree, double retard, bool mus, float pan, bool inv) { lock (verrou) { if (voix.Count > 64) return; Voix v = new Voix(); v.F = f; v.Timbre = timbre; v.Vol = vol; v.Dec = 5 / duree; v.T = -retard; v.Mus = mus; v.Inv = inv; v.Pan = !mus ? pan : timbre == 4 || timbre == 5 ? 0 : timbre == 3 ? (voix.Count % 2 == 0 ? -.5f : .5f) : timbre == timM ? .15f : -.35f; voix.Add(v); } }
+    void Aj(double f, int timbre, double vol, double duree, double retard, bool mus, float pan, bool inv) { if (Relais != null) { Relais(new double[] { 0, f, timbre, vol, duree, retard, pan, inv ? 1 : 0 }); return; } lock (verrou) { if (voix.Count > 64) return; Voix v = new Voix(); v.F = f; v.Timbre = timbre; v.Vol = vol; v.Dec = 5 / duree; v.T = -retard; v.Mus = mus; v.Inv = inv; v.Pan = !mus ? pan : timbre == 4 || timbre == 5 ? 0 : timbre == 3 ? (voix.Count % 2 == 0 ? -.5f : .5f) : timbre == timM ? .15f : -.35f; voix.Add(v); } }
     static readonly int[] TimT = { 0, 1, 0, 5, 2, 3, 1, 0, 3 };
     public void Cri(Espece e) { Cri(e, 50, false, 1, 0); } public void Cri(Sonelle s) { Cri(s.E, s.Voix, s.Rare, 1, 0); }
     /// Cri d'une Sonelle : l'espèce donne l'air, la voix donne la hauteur. Un timbre rare sonne faux, une voix à l'envers dit tout dans l'autre sens.
@@ -114,12 +122,14 @@ public class Audio {
         if (i % 8 == 0) { Aj(Hz(ac) / 2, 4, .10 * v, combat ? .8 : 1.9, 0, true); if (!combat) for (int k = 0; k < 3; k++) Aj(Hz(ac + k * 2), 3, .018 * v, 2.6, 0, true); } if (combat && i % 4 == 2) Aj(Hz(ac) / 2, 4, .08 * v, .4, 0, true);
         if (a != 7 && (i % 2 == 0 || combat)) Aj(Hz(ac + new int[] { 0, 4, 2, 4, 7, 4, 2, 4 }[i % 8]), timA, .022 * v, .7, 0, true); if (combat || a == 3 || a == 5 || a == 8) { if (i % 8 == 0 || combat && i % 8 == 5) Aj(70, 5, .16 * v, .25, 0, true); if (i % 8 == 4) { Aj(190, 5, .07 * v, .16, 0, true); Aj(1900, 6, .035 * v, .12, 0, true); } if (i % 2 == 0) Aj(6500, 6, .012 * v, .05, 0, true); } pas++;
     }
+#if !WEB
     void Boucle() {
         IntPtr h; Format f = new Format(); f.Tag = 1; f.Canaux = 2; f.Freq = SR; f.Bits = 16; f.Bloc = 4; f.Octets = SR * 4; if (waveOutOpen(out h, -1, ref f, IntPtr.Zero, IntPtr.Zero, 0) != 0) return;
         int th = Marshal.SizeOf(typeof(Entete)), off = (int)Marshal.OffsetOf(typeof(Entete), "Etat"); IntPtr[] hd = new IntPtr[4], da = new IntPtr[4]; bool[] neuf = { true, true, true, true }; short[] b = new short[N * 2];
         for (int i = 0; i < 4; i++) { da[i] = Marshal.AllocHGlobal(N * 4); hd[i] = Marshal.AllocHGlobal(th); Entete e = new Entete(); e.Data = da[i]; e.Taille = N * 4; Marshal.StructureToPtr(e, hd[i], false); waveOutPrepareHeader(h, hd[i], th); }
         while (true) { for (int i = 0; i < 4; i++) if (neuf[i] || (Marshal.ReadInt32(hd[i], off) & 1) != 0) { neuf[i] = false; Remplir(b); Marshal.Copy(b, 0, da[i], N * 2); waveOutWrite(h, hd[i], th); } Thread.Sleep(4); }
     }
+#endif
     public void Remplir(short[] b) {
         lock (verrou) for (int i = 0; i + 1 < b.Length; i += 2) {
             if (--reste <= 0) { Mesure(); reste = (int)(SR * (Air >= 0 ? tempo : .1)); } double s = 0, m = 0, cs = 0, cm = 0, sp = 0, cp = 0;

@@ -1,5 +1,5 @@
 // Matières peintes par le code (sol, bois, pelage...) : couleur relative dans RVB, hauteur dans A, raccord parfait aux bords.
-using System; using System.Drawing; using System.Runtime.InteropServices; using System.Threading.Tasks;
+using System; using System.Drawing; using System.Runtime.InteropServices;
 public static class Matieres {
     public const int Herbe = 0, Terre = 1, Roche = 2, Sable = 3, Pave = 4, Neige = 5, Feuilles = 6, Cendre = 7, Dalles = 8, Gravier = 9, Bois = 10, Mousse = 11, Enduit = 12, Tissu = 13, Pelage = 14, Feuillage = 15, Ecailles = 16, N = 17; const int T = 512;
     /// Répétitions par mètre.
@@ -43,8 +43,20 @@ public static class Matieres {
     }
     /// Crée la pile de textures (moyennes ramenées à la couleur du modèle).
     public static int Creer() {
-        byte[] d = new byte[N * T * T * 4]; Parallel.For(0, N, delegate(int k) { Toile t = Peindre(k); double mr = 0, mg = 0, mb = 0; for (int i = 0; i < T * T; i++) { mr += t.R[i]; mg += t.G[i]; mb += t.B[i]; } double e = .5 * T * T; float a = (float)(e / mr), b = (float)(e / mg), c = (float)(e / mb); for (int i = 0; i < T * T; i++) { int o = (k * T * T + i) * 4; d[o] = Oc(t.R[i] * a); d[o + 1] = Oc(t.G[i] * b); d[o + 2] = Oc(t.B[i] * c); d[o + 3] = Oc(t.H[i]); } });
-        int id; GL.glGenTextures(1, out id); GL.glActiveTexture(0x84C1); GL.glBindTexture(0x8C1A, id); GCHandle h = GCHandle.Alloc(d, GCHandleType.Pinned); GL.glTexImage3D(0x8C1A, 0, 0x8058, T, T, N, 0, 0x1908, 0x1401, h.AddrOfPinnedObject()); h.Free(); GL.glGenerateMipmap(0x8C1A); GL.glTexParameteri(0x8C1A, 0x2801, 0x2703); GL.glTexParameteri(0x8C1A, 0x2800, 0x2601); GL.glTexParameteri(0x8C1A, 0x2802, 0x2901); GL.glTexParameteri(0x8C1A, 0x2803, 0x2901); GL.glTexParameteri(0x8C1A, 0x84FE, 8); GL.glActiveTexture(0x84C0); return id;
+        byte[] d = new byte[N * T * T * 4];
+#if WEB
+        /* teinte moyenne en attendant que les ouvriers aient peint les matières */ for (int i = 0; i < d.Length; i++) d[i] = 127;
+#else
+        Fils.Pour(0, N, delegate(int k) { Couche(k, d, k); });
+#endif
+        int id; GL.glGenTextures(1, out id); GL.glActiveTexture(0x84C1); GL.glBindTexture(0x8C1A, id); GCHandle h = GCHandle.Alloc(d, GCHandleType.Pinned); GL.glTexImage3D(0x8C1A, 0, 0x8058, T, T, N, 0, 0x1908, 0x1401, h.AddrOfPinnedObject()); h.Free(); GL.glGenerateMipmap(0x8C1A); GL.glTexParameteri(0x8C1A, 0x2801, 0x2703); GL.glTexParameteri(0x8C1A, 0x2800, 0x2601); GL.glTexParameteri(0x8C1A, 0x2802, 0x2901); GL.glTexParameteri(0x8C1A, 0x2803, 0x2901); GL.glTexParameteri(0x8C1A, 0x84FE, 8); GL.glActiveTexture(0x84C0);
+#if WEB
+        int recues = 0; for (int k = 0; k < N; k++) { int c = k; Ouvriers.Octets("matiere=" + k, delegate(byte[] o) { GL.glActiveTexture(0x84C1); GL.glBindTexture(0x8C1A, id); GCHandle p = GCHandle.Alloc(o, GCHandleType.Pinned); GL.glTexSubImage3D(0x8C1A, 0, 0, 0, c, T, T, 1, 0x1908, 0x1401, p.AddrOfPinnedObject()); p.Free(); recues++; if (recues == N || recues % 4 == 0) GL.glGenerateMipmap(0x8C1A); GL.glActiveTexture(0x84C0); }); }
+#endif
+        return id;
     }
+    /// Peint la matière k à la place o de la pile, moyenne ramenée au gris.
+    public static void Couche(int k, byte[] d, int place) { Toile t = Peindre(k); double mr = 0, mg = 0, mb = 0; for (int i = 0; i < T * T; i++) { mr += t.R[i]; mg += t.G[i]; mb += t.B[i]; } double e = .5 * T * T; float a = (float)(e / mr), b = (float)(e / mg), c = (float)(e / mb); for (int i = 0; i < T * T; i++) { int o = (place * T * T + i) * 4; d[o] = Oc(t.R[i] * a); d[o + 1] = Oc(t.G[i] * b); d[o + 2] = Oc(t.B[i] * c); d[o + 3] = Oc(t.H[i]); } }
+    public static byte[] Une(int k) { byte[] d = new byte[T * T * 4]; Couche(k, d, 0); return d; }
     static byte Oc(float v) { return (byte)Math.Max(0, Math.Min(255, v * 255)); }
 }
