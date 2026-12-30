@@ -3,6 +3,9 @@ using System; using System.Collections.Generic; using System.Runtime.InteropServ
 public static partial class Ouvriers {
     static readonly Dictionary<string, List<Action<byte[]>>> attendus = new Dictionary<string, List<Action<byte[]>>>(); static readonly Dictionary<string, Mb> gardes = new Dictionary<string, Mb>();
     [JSImport("demander", "atelier")] internal static partial bool Demander(string k);
+    [JSImport("presser", "atelier")] static partial void Avancer(string k); static readonly HashSet<string> presses = new HashSet<string>();
+    /// Ce qui est attendu à l'écran passe devant ce qui est préparé d'avance.
+    public static void Presser(string k) { if (attendus.ContainsKey(k) && presses.Add(k)) Avancer(k); }
     public static int EnCours { get { return attendus.Count; } }
     public static void Octets(string k, Action<byte[]> fini) { List<Action<byte[]>> l; if (attendus.TryGetValue(k, out l)) { l.Add(fini); return; } attendus[k] = new List<Action<byte[]>> { fini }; if (!Demander(k)) Recevoir(k, Faire(k)); }
     /// Le décor revient d'un lieu à l'autre : ses volumes sont gardés, les autres vont droit à la carte graphique.
@@ -10,15 +13,16 @@ public static partial class Ouvriers {
     [JSExport] internal static void Recevoir(string k, byte[] o) { List<Action<byte[]>> l; if (!attendus.TryGetValue(k, out l)) return; attendus.Remove(k); if (o == null || o.Length == 0) o = Faire(k); foreach (Action<byte[]> a in l) a(o); }
     /// Le travail lui-même, fait chez l'ouvrier (ou ici s'il n'y en a pas).
     [JSExport] internal static byte[] Faire(string k) {
-        if (k.StartsWith("matiere=")) return Matieres.Une(int.Parse(k.Substring(8))); if (!k.StartsWith("decor=")) return Ecrire(Jeu.Volume(k));
+        if (k.StartsWith("matiere=")) return Matieres.Une(int.Parse(k.Substring(8))); if (k.StartsWith("carte=")) return Carte(k.Substring(6).Split(',')); if (k.StartsWith("terrain=")) return Terrain.Paysage(k); if (!k.StartsWith("decor=")) return Ecrire(Jeu.Volume(k));
         string[] c = k.Substring(6).Split('|'); Props.Leger = c[0] != "0"; Props.Infime = c[0] == "2"; try { return Ecrire(Props.Creer(c[2], Atlas.Bio(c[1]))); } finally { Props.Leger = Props.Infime = false; }
     }
-    static byte[] Ecrire(Mb m) {
+    static byte[] Carte(string[] c) { List<Lieu> l = new List<Lieu>(); for (int i = 4; i < c.Length; i++) l.Add(Atlas.Par(c[i])); int[] px; float[] ter, br; U.Champs(l, int.Parse(c[0]), int.Parse(c[1]), int.Parse(c[2]), int.Parse(c[3]), out px, out ter, out br); int m = px.Length * 4; byte[] o = new byte[m * 3]; Buffer.BlockCopy(px, 0, o, 0, m); Buffer.BlockCopy(ter, 0, o, m, m); Buffer.BlockCopy(br, 0, o, 2 * m, m); return o; }
+    internal static byte[] Ecrire(Mb m) {
         System.IO.MemoryStream f = new System.IO.MemoryStream(m.S.Count * 48 + m.I.Count * 4 + 1024); System.IO.BinaryWriter w = new System.IO.BinaryWriter(f); w.Write(m.S.Count); w.Write(m.I.Count); w.Write(m.Sq == null ? -1 : m.Sq.Os.Count);
         if (m.Sq != null) { w.Write(m.Sq.Genre); w.Write(m.Sq.Haut); foreach (Os o in m.Sq.Os) { w.Write(o.R); w.Write(o.Pere); w.Write(o.Pivot.X); w.Write(o.Pivot.Y); w.Write(o.Pivot.Z); w.Write(o.K); w.Write(o.Ph); } }
         w.Write(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(m.S))); w.Write(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(m.I))); w.Flush(); return f.ToArray();
     }
-    static Mb Lire(byte[] d) {
+    internal static Mb Lire(byte[] d) {
         System.IO.MemoryStream f = new System.IO.MemoryStream(d); System.IO.BinaryReader r = new System.IO.BinaryReader(f); Mb m = new Mb(); int s = r.ReadInt32(), i = r.ReadInt32(), o = r.ReadInt32();
         if (o >= 0) { m.Sq = new Squelette(); m.Sq.Genre = r.ReadString(); m.Sq.Haut = r.ReadSingle(); for (int k = 0; k < o; k++) { Os q = new Os(); q.R = r.ReadString(); q.Pere = r.ReadInt32(); q.Pivot = new V3(r.ReadSingle(), r.ReadSingle(), r.ReadSingle()); q.K = r.ReadSingle(); q.Ph = r.ReadSingle(); m.Sq.Os.Add(q); } }
         int p = (int)f.Position; m.S.AddRange(MemoryMarshal.Cast<byte, Som>(new ReadOnlySpan<byte>(d, p, s * 48)).ToArray()); m.I.AddRange(MemoryMarshal.Cast<byte, int>(new ReadOnlySpan<byte>(d, p + s * 48, i * 4)).ToArray()); return m;

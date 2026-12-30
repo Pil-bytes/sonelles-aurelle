@@ -2,7 +2,7 @@
 const T = [], libres = [], teintes = new Map();
 const css = c => { let s = teintes.get(c); if (!s) { if (teintes.size > 4000) teintes.clear(); s = `rgba(${c >> 16 & 255},${c >> 8 & 255},${c & 255},${(c >>> 24) / 255})`; teintes.set(c, s); } return s; };
 // Largeurs accordées à celles de la police de la version Windows.
-export const POLICES = [{ nom: '500 100px Courant', k: 1 }, { nom: '600 100px Titre', k: 1 }];
+export const POLICES = [{ nom: '500 100px Courant', k: 1 }, { nom: '600 100px Titre', k: .95 }];
 const police = (x, no, t) => { const c = no * 1000 + t; if (x.pol !== c) { x.pol = c; x.c.font = POLICES[no].nom.replace('100px', t * POLICES[no].k + 'px'); } };
 let mesure;
 function contexte(toile, e) { const c = toile.getContext('2d'); return { t: toile, c, e, pile: 0, pol: -1 }; }

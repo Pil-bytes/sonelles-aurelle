@@ -75,7 +75,7 @@ public partial class Jeu {
     readonly List<string> attendus = new List<string>(); public float AttenteT; /* essais : attendre vraiment */ public bool Bloquant; void Attendre(string k) { if (!Visuel) return; Prevoir(k); if (!attendus.Contains(k)) attendus.Add(k); }
     bool Pret(float dt) {
 #if WEB
-        if (Ter != null && Ter.Manque > 0) { AttenteT += dt; return false; }
+        if (Ter != null && Ter.Manque > 0 || Arene != null && Arene.Manque > 0) { AttenteT += dt; return false; }
 #endif
         while (attendus.Count > 0) { string k = attendus[0]; System.Threading.Tasks.Task<Mb> t; if (prep.TryGetValue(k, out t)) { if (Bloquant) t.Wait(); if (!t.IsCompleted) { AttenteT += dt; return false; } attendus.RemoveAt(0); if (k[0] == '#') Forme(int.Parse(k.Substring(1))); else Gens3(k); return attendus.Count == 0; } attendus.RemoveAt(0); } AttenteT = 0; return true;
     }

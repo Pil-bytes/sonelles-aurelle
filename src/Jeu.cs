@@ -168,17 +168,28 @@ public partial class Jeu {
 #endif
     Mesh Modele(string k) { System.Threading.Tasks.Task<Mb> t; Mb m; if (prep.TryGetValue(k, out t)) { prep.Remove(k);
 #if WEB
-        /* attendre bloquerait la page : si l'ouvrier n'a pas fini, le volume est taillé ici */ m = t.IsCompleted ? t.Result : Volume(k); }
+        m = t.Result; }
 #else
         m = t.Result; }
 #endif
         else m = Volume(k); return new Mesh(m); }
+#if WEB
+    /// Tailler ici bloquerait la page : tant que l'ouvrier n'a pas rendu le volume, rien n'est montré à sa place.
+    Mesh rien; bool Dispo(string k) { Prevoir(k); System.Threading.Tasks.Task<Mb> t; if (!prep.TryGetValue(k, out t) || t.IsCompleted) return true; Ouvriers.Presser(k); return false; }
+    Mesh Rien { get { if (rien == null) { Mb m = new Mb(); m.Tri(m.Som(new V3(), new V3(0, 1, 0), 0), m.Som(new V3(0, 1, 0), new V3(0, 1, 0), 0), m.Som(new V3(0, 1, 0), new V3(0, 1, 0), 0)); rien = new Mesh(m); } return rien; } }
+    public Mesh Forme(int sp) { Mesh m; if (formes.TryGetValue(sp, out m)) return m; if (!Dispo("#" + sp)) return Rien; return formes[sp] = Modele("#" + sp); } public Mesh Gens3(string look) { Mesh m; if (gensM.TryGetValue(look, out m)) return m; if (!Dispo(look)) return Rien; return gensM[look] = Modele(look); }
+#else
     public Mesh Forme(int sp) { Mesh m; if (!formes.TryGetValue(sp, out m)) formes[sp] = m = Modele("#" + sp); return m; } public Mesh Gens3(string look) { Mesh m; if (!gensM.TryGetValue(look, out m)) gensM[look] = m = Modele(look); return m; }
+#endif
     /// Icône fabriquée à la demande, une seule par image pour rester fluide.
     readonly Dictionary<string, Bitmap> icoObj = new Dictionary<string, Bitmap>(); public Bitmap IconeObjet(string id) { Bitmap b; if (icoObj.TryGetValue(id, out b)) return b; Demander("objet=" + id); return null; }
     /// Vignettes demandées par l'interface, prises avant la scène suivante : les prendre pendant l'interface effaçait le décor.
     readonly List<string> demandes = new List<string>(); void Demander(string k) { if (!demandes.Contains(k)) demandes.Add(k); }
-    void Photos() { for (int i = 0; i < 2 && demandes.Count > 0; i++) { string k = demandes[0]; demandes.RemoveAt(0); if (k[0] == '#') { int sp = int.Parse(k.Substring(1)); icones[sp] = Rd.Icone(Forme(sp), 128); } else icoObj[k.Substring(6)] = Rd.Icone(Gens3(k), 128); } }
+    void Photos() { for (int i = 0; i < 2 && demandes.Count > 0; i++) { string k = demandes[0]; demandes.RemoveAt(0);
+#if WEB
+        if (!Dispo(k)) continue; // redemandée à l'image suivante
+#endif
+        if (k[0] == '#') { int sp = int.Parse(k.Substring(1)); icones[sp] = Rd.Icone(Forme(sp), 128); } else icoObj[k.Substring(6)] = Rd.Icone(Gens3(k), 128); } }
     public Bitmap Icone(int sp) { Bitmap b; if (icones.TryGetValue(sp, out b)) return b; Demander("#" + sp); return null; }
     public PointF EcranDe(V3 p) { if (Rd == null || Rd.VP == null) return new PointF(640, 360); PointF q = Rd.Ecran(p); return new PointF(q.X * 1280, q.Y * 720); }
 }

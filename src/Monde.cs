@@ -49,7 +49,7 @@ public partial class Terrain {
     public const float T = 1.5f; public readonly Lieu L; public readonly Biome B; public int W, H; public bool[,] Bloc; public float[,] Ch; float[,] ht; float[,] eau; public float MerY = -.55f;
     public List<Mesh> Decor = new List<Mesh>(), Herbe = new List<Mesh>(), /* versions allégées pour le lointain et les ombres */ DecorB = new List<Mesh>(), DecorC = new List<Mesh>(), HerbeB = new List<Mesh>(); public Mesh Sol, Mer; public V3 Centre; public V3 Marchand, Boutique, Fontaine, Salle; public readonly List<V3> Lampes = new List<V3>(); public List<Coffre> Coffres = new List<Coffre>(); public List<V3> Places = new List<V3>(); readonly Random r; int graine; public bool[,] Joignable;
     float Al(int x, int y) { unchecked { int n = x * 374761393 + y * 668265263 + graine * 1274126177; n = (n ^ (n >> 13)) * 1274126177; return ((n ^ (n >> 16)) & 0x7fffffff) / 2147483647f; } }
-    float Bruit(float x, float y) { int a = (int)Math.Floor(x), b = (int)Math.Floor(y); float u = x - a, v = y - b; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); float p = Al(a, b) + (Al(a + 1, b) - Al(a, b)) * u, q = Al(a, b + 1) + (Al(a + 1, b + 1) - Al(a, b + 1)) * u; return p + (q - p) * v; }
+    float Bruit(float x, float y) { int a = (int)x, b = (int)y; if (x < a) a--; if (y < b) b--; float u = x - a, v = y - b; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); float p = Al(a, b) + (Al(a + 1, b) - Al(a, b)) * u, q = Al(a, b + 1) + (Al(a + 1, b + 1) - Al(a, b + 1)) * u; return p + (q - p) * v; }
     public static int Hash(string s) { int h = 17; foreach (char c in s) h = unchecked(h * 31 + c); return h & 0xfffffff; }
 
     public Terrain(Lieu l, bool visuel) {
@@ -70,11 +70,15 @@ public partial class Terrain {
             ht[x, y] = h;
         }
         for (int x = 0; x < W; x++) for (int y = 0; y < H; y++) { float d = Dc(x, y), h = Haut((x + .5f) * T, (y + .5f) * T); float pente = Math.Max(Math.Abs(ht[x + 1, y] - ht[x, y]), Math.Abs(ht[x, y + 1] - ht[x, y])); bool b = Math.Min(Math.Min(x, W - 1 - x), Math.Min(y, H - 1 - y)) < 2; if (l.Donjon) Bloc[x, y] = d > .75f; else Bloc[x, y] = d > 1.3f && (h < MerY + .12f || b || pente > 1.5f); if (!Sorti(x, y) && (x == 0 || y == 0 || x == W - 1 || y == H - 1)) Bloc[x, y] = true; }
-        index = new List<Obstacle>[W, H]; Fontaine = Centre; Dictionary<string, List<float>> inst = new Dictionary<string, List<float>>(); if (l.Ville) Ville(inst); Bati(inst); if (l.Ville) for (int i = 0; i < 900; i++) { float x = (float)r.NextDouble() * W * T, z = (float)r.NextDouble() * H * T; int a = (int)(x / T), b = (int)(z / T); if (Dc(a, b) < .1f && !Bloc[a, b]) { r.NextDouble(); r.NextDouble(); r.NextDouble(); } } Peupler(inst); Contours(); Accessible(); for (int i = 0; i < Places.Count; i++) { V3 p = Libre(Places[i].X, Places[i].Z); Places[i] = p; Coffre c = new Coffre(); c.Cle = "c." + l.Id + i; c.X = p.X; c.Z = p.Z; string[] ob = { "grelot", "eclat", "grandmiel", "grelot2", "partition", "voile", "baume", "miel" }; c.Objet = ob[(i * 3 + graine) % 8]; if (c.Objet == "grelot2" && l.Nmin > 34) c.Objet = "grelot3"; c.N = c.Objet == "eclat" ? 90 + l.Nmin * 26 : c.Objet == "grelot" ? 5 : c.Objet == "grelot2" ? 3 : 2; Coffres.Add(c); PoserCoffre(c); }
-        if (!visuel) return; Lointain(inst); Maillage();
+        index = new List<Obstacle>[W, H]; Fontaine = Centre; Dictionary<string, List<float>> inst = new Dictionary<string, List<float>>(); if (l.Ville) Ville(inst); Bati(inst); if (l.Ville) for (int i = 0; i < 900; i++) { float x = (float)r.NextDouble() * W * T, z = (float)r.NextDouble() * H * T; int a = (int)(x / T), b = (int)(z / T); if (Dc(a, b) < .1f && !Bloc[a, b]) { r.NextDouble(); r.NextDouble(); r.NextDouble(); } } Peupler(inst); pose = inst; Contours(); Accessible(); for (int i = 0; i < Places.Count; i++) { V3 p = Libre(Places[i].X, Places[i].Z); Places[i] = p; Coffre c = new Coffre(); c.Cle = "c." + l.Id + i; c.X = p.X; c.Z = p.Z; string[] ob = { "grelot", "eclat", "grandmiel", "grelot2", "partition", "voile", "baume", "miel" }; c.Objet = ob[(i * 3 + graine) % 8]; if (c.Objet == "grelot2" && l.Nmin > 34) c.Objet = "grelot3"; c.N = c.Objet == "eclat" ? 90 + l.Nmin * 26 : c.Objet == "grelot" ? 5 : c.Objet == "grelot2" ? 3 : 2; Coffres.Add(c); PoserCoffre(c); }
+        if (!visuel) return;
 #if WEB
-        foreach (KeyValuePair<string, List<float>> k in inst) { List<float> li = k.Value; for (int t = 0; t < 3; t++) { List<Mesh> ou = t == 0 ? Decor : t == 1 ? DecorB : DecorC; Manque++; Ouvriers.Tailler("decor=" + t + "|" + l.Biome + "|" + k.Key, delegate(Mb b) { Manque--; if (Fini) return; Mesh m = new Mesh(b); m.Instances(li); ou.Add(m); }); } } Gazon();
+        Manque++; Ouvriers.Octets(Fiche(), delegate(byte[] o) { Manque--; if (!Fini) Poser(o); }); }
+    /// Le décor posé par l'ouvrier arrive : chaque volume est demandé à son tour.
+    void Garnir(Dictionary<string, List<float>> inst) { Lieu l = L;
+        foreach (KeyValuePair<string, List<float>> k in inst) { List<float> li = k.Value; for (int t = 0; t < 3; t++) { List<Mesh> ou = t == 0 ? Decor : t == 1 ? DecorB : DecorC; Manque++; Ouvriers.Tailler("decor=" + t + "|" + l.Biome + "|" + k.Key, delegate(Mb b) { Manque--; if (Fini) return; Mesh m = new Mesh(b); m.Instances(li); ou.Add(m); }); } }
 #else
+        Lointain(inst); Maillage();
         foreach (KeyValuePair<string, List<float>> k in inst) { Mesh m = new Mesh(Props.Creer(k.Key, B)); m.Instances(k.Value); Decor.Add(m); Props.Leger = true; m = new Mesh(Props.Creer(k.Key, B)); m.Instances(k.Value); DecorB.Add(m); Props.Infime = true; m = new Mesh(Props.Creer(k.Key, B)); m.Instances(k.Value); DecorC.Add(m); Props.Infime = Props.Leger = false; } Gazon();
 #endif
     }
@@ -119,7 +123,7 @@ public partial class Terrain {
     public V3 Libre(float px, float pz) { int cx = (int)(px / T), cy = (int)(pz / T); float m = 9e9f; int bx = cx, by = cy; for (int x = 0; x < W; x++) for (int y = 0; y < H; y++) if (Joignable[x, y]) { float d = (x - cx) * (x - cx) + (y - cy) * (y - cy); if (d < m) { m = d; bx = x; by = y; } } return new V3((bx + .5f) * T, 0, (by + .5f) * T); }
     public V3 Entree(string depuis) { foreach (Sortie s in L.Sorties) if (s.Vers == depuis) return new V3(s.X + (s.Dir == 'O' ? 3.6f : s.Dir == 'E' ? -3.6f : 0), 0, s.Z + (s.Dir == 'N' ? 3.6f : s.Dir == 'S' ? -3.6f : 0)); return Libre(Centre.X, Centre.Z + 4); }
     // ---- le pays au-delà des limites (à regarder seulement) : collines, falaises, chemins qui s'éloignent, montagnes
-    readonly List<V3> hameau = new List<V3>();
+    readonly List<V3> hameau = new List<V3>(); Dictionary<string, List<float>> pose;
     float Hors(float x, float z) { float dx = Math.Max(0, Math.Max(-x, x - W * T)), dz = Math.Max(0, Math.Max(-z, z - H * T)); return (float)Math.Sqrt(dx * dx + dz * dz); }
     /// Distance (en cases) au chemin, qui se poursuit au-delà des sorties.
     float Chemin(float x, float z) {
@@ -169,12 +173,28 @@ public partial class Terrain {
             };
             for (int x = 0; x < ax.Count - 1; x++) for (int z = 0; z < az.Count - 1; z++) { if (x >= ne && x < ne + nx && z >= ne && z < ne + nz) continue; int i0 = som(x, z), i1 = som(x + 1, z), i2 = som(x, z + 1), i3 = som(x + 1, z + 1); m.Tri(i0, i2, i1); m.Tri(i1, i2, i3); }
         }
-        m.Anim = new V3(); Sol = new Mesh(m); if (L.Donjon) return; m = new Mb(); bool cote = L.Biome == "cote"; List<float> ex2 = new List<float>(), ez2 = new List<float>(); if (cote) foreach (float e in new float[] { 170, 120, 85, 60, 48 }) { ex2.Add(-e); ez2.Add(-e); } for (float q = cote ? -39 : 0; q <= W * T + (cote ? 39 : 0) + .01f; q += T / 2) ex2.Add(q); for (float q = 0; q <= H * T + (cote ? 30 : 0) + .01f; q += T / 2) ez2.Add(q); if (cote) { ez2.RemoveAll(delegate(float q) { return q < 0; }); foreach (float e in new float[] { 48, 60, 85, 120, 170 }) { ex2.Add(W * T + e); ez2.Add(H * T + e); } }
+        m.Anim = new V3();
+#if WEB
+        volSol = m;
+#else
+        Sol = new Mesh(m);
+#endif
+        if (L.Donjon) return; m = new Mb(); bool cote = L.Biome == "cote"; List<float> ex2 = new List<float>(), ez2 = new List<float>(); if (cote) foreach (float e in new float[] { 170, 120, 85, 60, 48 }) { ex2.Add(-e); ez2.Add(-e); } for (float q = cote ? -39 : 0; q <= W * T + (cote ? 39 : 0) + .01f; q += T / 2) ex2.Add(q); for (float q = 0; q <= H * T + (cote ? 30 : 0) + .01f; q += T / 2) ez2.Add(q); if (cote) { ez2.RemoveAll(delegate(float q) { return q < 0; }); foreach (float e in new float[] { 48, 60, 85, 120, 170 }) { ex2.Add(W * T + e); ez2.Add(H * T + e); } }
         int w2 = ex2.Count - 1, h2 = ez2.Count - 1; for (int z = 0; z <= h2; z++) for (int x = 0; x <= w2; x++) { float p = Math.Max(0, Math.Min(1, (MerY - Dehors(ex2[x], ez2[z])) / 1.4f)); m.Som(new V3(ex2[x], MerY, ez2[z]), new V3(0, 1, 0), Mb.Col(Color.FromArgb((int)(p * 255), 0, 0))); }
-        for (int z = 0; z < h2; z++) for (int x = 0; x < w2; x++) { int i = z * (w2 + 1) + x; if ((m.S[i].C & 255) + (m.S[i + 1].C & 255) + (m.S[i + w2 + 1].C & 255) + (m.S[i + w2 + 2].C & 255) == 0) continue; m.Tri(i, i + w2 + 1, i + 1); m.Tri(i + 1, i + w2 + 1, i + w2 + 2); } if (m.I.Count > 0) Mer = new Mesh(m);
+        for (int z = 0; z < h2; z++) for (int x = 0; x < w2; x++) { int i = z * (w2 + 1) + x; if ((m.S[i].C & 255) + (m.S[i + 1].C & 255) + (m.S[i + w2 + 1].C & 255) + (m.S[i + w2 + 2].C & 255) == 0) continue; m.Tri(i, i + w2 + 1, i + 1); m.Tri(i + 1, i + w2 + 1, i + w2 + 2); } 
+#if WEB
+        if (m.I.Count > 0) volMer = m;
+#else
+        if (m.I.Count > 0) Mer = new Mesh(m);
+#endif
     }
     void Gazon() { if (B.DensHerbe <= 0 || L.Donjon && B.DensHerbe < .1f) return; List<float> d = new List<float>(); int n = (int)(W * H * 9f * B.DensHerbe); Random q = new Random(graine + 5); for (int i = 0; i < n; i++) { float x = (float)q.NextDouble() * W, y = (float)q.NextDouble() * H; int a = (int)x, b = (int)y; if (Dc(a, b) < .95f || Bruit(x * .2f + 7, y * .2f) < .38f) continue; float px = x * T, pz = y * T, h = Haut(px, pz); if (h < MerY + .35f || L.Donjon && h > .5f) continue; d.AddRange(new float[] { px, h - .03f, pz, .7f + .8f * (float)q.NextDouble(), (float)q.NextDouble() * 6.28f, .85f + .3f * (float)q.NextDouble(), .16f, 0 }); }
-        if (!L.Donjon) for (int i = 0; i < n * 3; i++) { float px = -26 + (float)q.NextDouble() * (W * T + 52), pz = -30 + (float)q.NextDouble() * (H * T + 38); if (Hors(px, pz) <= 0 || Chemin(px, pz) < .6f || Bruit(px / T * .2f + 7, pz / T * .2f) < .36f) continue; float h = Dehors(px, pz); if (h < MerY + .35f || Math.Abs(Dehors(px + .5f, pz) - h) > .5f) continue; d.AddRange(new float[] { px, h - .03f, pz, .8f + .9f * (float)q.NextDouble(), (float)q.NextDouble() * 6.28f, .85f + .3f * (float)q.NextDouble(), .16f, 0 }); } if (d.Count == 0) return; Mesh m = new Mesh(Props.Creer("herbe", B)); m.Instances(d); Herbe.Add(m); Props.Leger = true; m = new Mesh(Props.Creer("herbe", B)); m.Instances(d); HerbeB.Add(m); Props.Leger = false; }
+        if (!L.Donjon) for (int i = 0; i < n * 3; i++) { float px = -26 + (float)q.NextDouble() * (W * T + 52), pz = -30 + (float)q.NextDouble() * (H * T + 38); if (Hors(px, pz) <= 0 || Chemin(px, pz) < .6f || Bruit(px / T * .2f + 7, pz / T * .2f) < .36f) continue; float h = Dehors(px, pz); if (h < MerY + .35f || Math.Abs(Dehors(px + .5f, pz) - h) > .5f) continue; d.AddRange(new float[] { px, h - .03f, pz, .8f + .9f * (float)q.NextDouble(), (float)q.NextDouble() * 6.28f, .85f + .3f * (float)q.NextDouble(), .16f, 0 }); } if (d.Count == 0) return;
+#if WEB
+        brins = d; }
+    void Semer(List<float> d) {
+#endif
+        Mesh m = new Mesh(Props.Creer("herbe", B)); m.Instances(d); Herbe.Add(m); Props.Leger = true; m = new Mesh(Props.Creer("herbe", B)); m.Instances(d); HerbeB.Add(m); Props.Leger = false; }
     static Color Me(Color a, Color b, float t) { return Color.FromArgb((int)(a.R + (b.R - a.R) * t), (int)(a.G + (b.G - a.G) * t), (int)(a.B + (b.B - a.B) * t)); }
     /// Volumes encore attendus des ouvriers (navigateur).
     public int Manque; bool Fini; public void Liberer() { Fini = true; if (Sol != null) Sol.Liberer(); if (Mer != null) Mer.Liberer(); foreach (Mesh m in Decor) m.Liberer(); foreach (Mesh m in Herbe) m.Liberer(); foreach (Mesh m in DecorB) m.Liberer(); foreach (Mesh m in DecorC) m.Liberer(); foreach (Mesh m in HerbeB) m.Liberer(); }

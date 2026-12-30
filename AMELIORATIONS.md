@@ -57,5 +57,12 @@
 - Une Sonelle fantôme, des secrets, une cassette, une tour sans fin (dix règles), un mode Requiem.
 - Essais : `--test idees 1` à `idees 6`.
 
+## Version 1.1
+- **Souris et doigt** partout : marcher, parler, combattre, menus.
+- **Trois parties**, retour à l'écran titre sans fermer le jeu.
+- **Mises à jour** cherchées et installées depuis l'écran titre, ancienne version gardée.
+- **Premier plan** : un arbre ou un buisson collé à la caméra devient transparent.
+- **Dans le navigateur** : le même jeu, le même code (dossier `web/`).
+
 ## Pas vérifié
 - Le son à l'oreille, et une vraie manette.

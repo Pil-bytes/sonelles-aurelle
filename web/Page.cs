@@ -2,7 +2,7 @@
 using System; using System.Collections.Generic; using System.Drawing; using System.IO; using System.Runtime.InteropServices.JavaScript;
 public static partial class Page {
     const string D = "/jeu/"; static Jeu j; static Rendu r; static Bitmap ecran; static Graphics g; static readonly List<Vig> vigs = new List<Vig>(); static readonly Manette manette = new Manette();
-    static double avant = -1, acc, moy = .016, juge = 8, uiT = -1; static int essais, uiP; static Et uiE; static float finesse = 1; static bool petit;
+    static double avant = -1, acc, moy = .016, juge = 8, uiT = -1; static int essais, uiP; static Et uiE; static float finesse = 1; static double baisse = 9; static bool petit;
     [JSImport("ranger", "atelier")] internal static partial void Ranger(string nom, string texte); [JSImport("chercher", "atelier")] internal static partial void Chercher(); [JSImport("recharger", "atelier")] internal static partial void Recharger(); [JSImport("ouvrir", "atelier")] internal static partial void Ouvrir(string u); [JSImport("nommer", "atelier")] internal static partial string Nommer(string s); [JSImport("main", "atelier")] internal static partial void Doigt(bool b);
     public static void Main() { }
     /// Déballe les données ; commun à la page et aux ouvriers.
@@ -21,7 +21,7 @@ public static partial class Page {
     /// Une image. l, h : taille en points réels de la toile du monde.
     [JSExport] internal static void Trame(double t, int l, int h) {
         if (avant < 0) avant = t; double d = Math.Min(.1, t - avant); avant = t; acc += d; int n = 0; manette.Maj(j, t); while (acc >= 1 / 60.0 - .0005 && n < 6) { j.Maj(1 / 60f); acc = Math.Max(0, acc - 1 / 60.0); n++; } if (n == 6) acc = 0; j.Alpha = (float)Math.Min(1, acc * 60);
-        r.Ox = r.Oy = 0; r.Lx = l; r.Ly = h; float k = l / 1280f; int ql = j.Qualite; if (ql > 0) { r.Leger = ql == 1; finesse = 1; } else { moy += (d - moy) * .02; if (t > juge) { if (moy > .024) { if (!r.Leger) { r.Leger = true; juge = t + 6; essais++; } else if (finesse > .5f) { finesse -= .17f; juge = t + 6; } } else if (moy < .0175 && r.Leger && finesse == 1 && essais < 2 && !petit) { r.Leger = false; juge = t + 8; } } }
+        r.Ox = r.Oy = 0; r.Lx = l; r.Ly = h; float k = l / 1280f; int ql = j.Qualite; if (ql > 0) { r.Leger = ql == 1; finesse = 1; } else if (d < .099) { /* un onglet en veille ne dit rien de la vitesse */ moy += (d - moy) * .02; if (t > juge) { if (moy > .024) { if (!r.Leger) { r.Leger = true; juge = t + 6; essais++; } else if (essais > 9) { } else if (moy > baisse * .93) { /* moins fin sans aller plus vite : la carte graphique n'y est pour rien, on revient */ if (finesse < 1) finesse += .17f; essais = 10; } else if (finesse > .7f) { baisse = moy; finesse -= .17f; juge = t + 6; } } else if (moy < .0175 && r.Leger && finesse == 1 && essais < 2 && !petit) { r.Leger = false; juge = t + 8; } } }
         float q = Math.Min(k, 1.5f) * (r.Leger ? .8f : 1) * finesse; r.Taille((int)(1280 * q), (int)(720 * q)); bool neuf = t - uiT > .0155 || j.E != uiE || j.Mp != uiP; j.Scene3D(r, (float)d);
         if (neuf) { uiT = t; uiE = j.E; uiP = j.Mp; vigs.Clear(); g.ResetTransform(); g.Clear(Color.Transparent); j.Interface(g, vigs); } foreach (Vig v in vigs) r.Vignette(v.O, v.R, v.Oeil, v.Cible, v.Fov, v.Fond); r.Finir(null, false, Math.Min(1, Math.Max(j.Fondu, j.Ombrage)), Color.FromArgb(24, 22, 38), 0); Musique.Suivre(j.Au); Bitmap.Balayer();
     }

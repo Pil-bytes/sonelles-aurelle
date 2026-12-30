@@ -1,12 +1,15 @@
 LES SONELLES D'AURELLE : Ce qui reste d'une voix
-Jeu original en 3D pour Windows. Double-clique sur SonellesAurelle.exe (garde le dossier "donnees" à côté).
+Jeu original en 3D. Double-clique sur SonellesAurelle.exe (garde le dossier "donnees" à côté).
+Sans rien installer, dans un navigateur : https://pil-bytes.github.io/sonelles-aurelle/
 
 COMMANDES
   Flèches ou ZQSD : marcher          Maj : courir
   Entrée ou Espace : parler, valider Échap : menu, retour
   R : sortir le diapason             F11 : plein écran
+  Souris : garde le clic enfoncé pour marcher vers le pointeur (plus loin : courir), clique pour parler et choisir,
+    clic droit pour revenir ou ouvrir le menu, molette pour faire défiler. Tout le jeu se fait à la souris.
   Manette de type Xbox : stick ou croix, A valider, B retour, X ou gâchette droite courir, Y diapason, Menu
-  La flèche et le losange dorés mènent à la quête suivie. Un « ! » doré signale une quête à prendre.
+  La flèche et le losange corail mènent à la quête suivie. Un « ! » signale une quête à prendre.
 
 À SAVOIR
   - Combat : Entrée quand l'aiguille est au centre ; Entrée quand l'anneau se referme sur ta Sonelle.
@@ -24,7 +27,12 @@ COMMANDES
   - Une étoile signale un timbre rare. Les notes dorées qui flottent dans la nature se ramassent.
   - Un duelliste battu accepte une revanche. À Aurelle-la-Haute, Blanche tient la scène ouverte (séries de duels).
   - Les fontaines soignent, sauvegardent et relient les villes déjà visitées.
-  - Sauvegarde automatique à chaque changement de lieu, dans partie.txt (copie précédente : partie.txt.avant).
+  - Trois parties : partie.txt, partie2.txt, partie3.txt. Sauvegarde automatique à chaque changement de lieu (copie précédente : .avant).
+
+MISES À JOUR
+  Écran titre > Mises à jour. Rien n'est cherché ni installé sans que tu le demandes. Le jeu vérifie le fichier reçu,
+  garde l'ancienne version et une copie de tes parties dans version-precedente, puis se relance.
+  Tes parties ne sont jamais modifiées. Si tu as changé des textes de donnees/, ils t'attendent dans version-precedente/donnees.
 
 CE QUI SE CACHE DANS LE MONDE
   - Diapason : cinq mélodies de cinq flèches, gravées sur des pierres chantantes. Elles ouvrent, réveillent, appellent.
@@ -50,3 +58,4 @@ ESSAIS AUTOMATIQUES (dans un terminal)
   SonellesAurelle.exe --test donnees   |  --test annexes  |  --test sauvegarde  |  --test histoire 1
   SonellesAurelle.exe --test capture  |  --test precision  |  --test nouveautes  |  --test natures
   SonellesAurelle.exe --test collisions  |  --test idees 1 (jusqu'à 6)
+  SonellesAurelle.exe --test souris  |  --test parties  |  --test maj  |  --test singe 1

@@ -8,12 +8,12 @@ const doigt = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-point
 let x, visible = true;
 
 // ---- ouvriers : ceux qui taillent, et celui du son
-const file = [], tailleurs = []; let total = 0, faits = 0, musicien;
+const file = [], tailleurs = [], temps = []; let total = 0, faits = 0, musicien;
 function donner() { for (const o of tailleurs) if (o.libre && file.length) { o.libre = false; o.tache = file.shift(); o.postMessage({ k: o.tache }); } }
 function embaucher(reponse) { const o = new Worker(new URL('ouvrier.js', import.meta.url), { type: 'module' }); o.onmessage = e => { if (e.data.pret) { o.libre = true; o.pret = true; } reponse?.(o, e.data); donner(); }; o.onerror = e => { console.error('ouvrier', e.message); o.mort = true; if (o.tache !== undefined) { x.Ouvriers.Recevoir(o.tache, null); o.tache = undefined; } if (tailleurs.every(t => t.mort)) while (file.length) { x.Ouvriers.Recevoir(file.shift(), null); faits++; } }; return o; }
 function atelier() {
   const coeurs = navigator.hardwareConcurrency || 4, memoire = navigator.deviceMemory || 4, n = doigt || memoire < 4 ? 2 : Math.max(2, Math.min(5, coeurs - 2));
-  for (let i = 0; i < n; i++) tailleurs.push(embaucher((o, m) => { if (m.k === undefined) return; o.libre = true; o.tache = undefined; faits++; x.Ouvriers.Recevoir(m.k, m.o); })); musicien = embaucher(); musicien.libre = false;
+  for (let i = 0; i < n; i++) tailleurs.push(embaucher((o, m) => { if (m.k === undefined) return; o.libre = true; o.tache = undefined; faits++; temps.push([m.k, Math.round(m.ms), m.o?.length]); x.Ouvriers.Recevoir(m.k, m.o); })); musicien = embaucher(); musicien.libre = false;
 }
 
 // ---- son : il ne peut commencer qu'après un premier geste
@@ -24,6 +24,7 @@ let audio; async function sonner() {
 
 const imports = {
   demander(k) { if (tailleurs.length && tailleurs.every(t => t.mort)) return false; total++; file.push(k); donner(); return true; },
+  presser(k) { const i = file.indexOf(k); if (i > 0) file.unshift(...file.splice(i, 1)); },
   son(d) { musicien?.postMessage({ son: d }); }, etat(s) { musicien?.postMessage({ etat: s }); },
   ranger(nom, t) { try { if (t === null) localStorage.removeItem(CLE + nom); else localStorage.setItem(CLE + nom, t); } catch (e) { console.error('sauvegarde', e); } },
   chercher() { fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => x.Page.Fiche(t), () => x.Page.Fiche(null)); },
@@ -59,7 +60,7 @@ try {
   const { getAssemblyExports, getConfig, setModuleImports } = await dotnet.withModuleConfig({ onDownloadResourceProgress: (a, b) => dire('Téléchargement du jeu', b ? a / b * .6 : 0) }).create();
   setModuleImports('toile', toile); setModuleImports('atelier', imports); x = await getAssemblyExports(getConfig().mainAssemblyName); await polices; dire('Accord des instruments', .62); x.Page.Installer(); atelier();
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(CLE + 'partie')) x.Page.Remettre(k.slice(CLE.length), localStorage.getItem(k)); }
-  taille(); const e = x.Page.Lancer(l / 1280, doigt); if (e) throw new Error(e); window.sonelles = { infos: () => x.Page.Infos(), etat: () => ({ total, faits, ouvriers: tailleurs.map(o => o.mort ? 'mort' : o.pret ? 'prêt' : 'arrive') }) };
+  taille(); const e = x.Page.Lancer(l / 1280, doigt); if (e) throw new Error(e); let ici = 0; window.sonelles = { infos: () => x.Page.Infos(), /* essais : avance de n images sans attendre l'écran, rend la durée moyenne d'une image */ avancer(n) { ici = Math.max(ici, performance.now() / 1000); const d = performance.now(); for (let i = 0; i < n; i++) x.Page.Trame(ici += 1 / 60, l, h); const g = monde.getContext('webgl2'), p = new Uint8Array(4); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p); return (performance.now() - d) / n; }, etat: () => ({ total, faits, temps, ouvriers: tailleurs.map(o => o.mort ? 'mort' : o.pret ? 'prêt' : 'arrive') }) };
   const debut = performance.now(); await new Promise(ok => { const suivre = () => { dire('Sculpture du décor', .62 + .38 * (total ? faits / total : 0)); if (faits >= total || performance.now() - debut > 45000) ok(); else setTimeout(suivre, 80); }; suivre(); });
   commandes(); boucle(); $('attente').style.display = 'none'; scene.focus({ preventScroll: true });
 } catch (e) { console.error(e); echec(e.message || String(e)); }
