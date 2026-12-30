@@ -12,7 +12,7 @@ const file = [], tailleurs = [], temps = []; let total = 0, faits = 0, musicien;
 function donner() { for (const o of tailleurs) if (o.libre && file.length) { o.libre = false; o.tache = file.shift(); o.postMessage({ k: o.tache }); } }
 function embaucher(reponse) { const o = new Worker(new URL('ouvrier.js', import.meta.url), { type: 'module' }); o.onmessage = e => { if (e.data.pret) { o.libre = true; o.pret = true; } reponse?.(o, e.data); donner(); }; o.onerror = e => { console.error('ouvrier', e.message); o.mort = true; if (o.tache !== undefined) { x.Ouvriers.Recevoir(o.tache, null); o.tache = undefined; } if (tailleurs.every(t => t.mort)) while (file.length) { x.Ouvriers.Recevoir(file.shift(), null); faits++; } }; return o; }
 function atelier() {
-  const coeurs = navigator.hardwareConcurrency || 4, memoire = navigator.deviceMemory || 4, n = doigt || memoire < 4 ? 2 : Math.max(2, Math.min(5, coeurs - 2));
+  const coeurs = navigator.hardwareConcurrency || 4, memoire = navigator.deviceMemory || 4, n = memoire < 4 ? 2 : Math.max(2, Math.min(doigt ? 4 : 5, doigt ? coeurs >> 1 : coeurs - 2));
   for (let i = 0; i < n; i++) tailleurs.push(embaucher((o, m) => { if (m.k === undefined) return; o.libre = true; o.tache = undefined; faits++; temps.push([m.k, Math.round(m.ms), m.o?.length]); x.Ouvriers.Recevoir(m.k, m.o); })); musicien = embaucher(); musicien.libre = false;
 }
 
