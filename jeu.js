@@ -1,6 +1,6 @@
 // Démarrage, taille de l'écran, commandes, sauvegardes, ouvriers.
 import { dotnet } from './_framework/dotnet.4sfkueyx4u.js';
-import { toile, ecran } from './toile.js?v=39b8a24196';
+import { toile, ecran } from './toile.js?v=8041a5e7fa';
 const $ = i => document.getElementById(i), scene = $('scene'), monde = $('monde'), ui = $('interface'), barre = document.querySelector('#corde i');
 const dire = (s, p) => { $('dit').textContent = s; if (p !== undefined) barre.style.width = Math.round(p * 100) + '%'; };
 const echec = s => { $('attente').hidden = false; $('attente').className = 'ko'; $('attente').style.display = ''; dire(s); };
@@ -10,16 +10,16 @@ let x, visible = true;
 // ---- ouvriers : ceux qui taillent, et celui du son
 const file = [], tailleurs = [], temps = []; let total = 0, faits = 0, musicien;
 function donner() { for (const o of tailleurs) if (o.libre && file.length) { o.libre = false; o.tache = file.shift(); o.postMessage({ k: o.tache }); } }
-function embaucher(reponse) { const o = new Worker(new URL('ouvrier.js?v=39b8a24196', import.meta.url), { type: 'module' }); o.onmessage = e => { if (e.data.pret) { o.libre = true; o.pret = true; } reponse?.(o, e.data); donner(); }; o.onerror = e => { console.error('ouvrier', e.message); o.mort = true; if (o.tache !== undefined) { x.Ouvriers.Recevoir(o.tache, null); o.tache = undefined; } if (tailleurs.every(t => t.mort)) while (file.length) { x.Ouvriers.Recevoir(file.shift(), null); faits++; } }; return o; }
+function embaucher(reponse) { const o = new Worker(new URL('ouvrier.js?v=8041a5e7fa', import.meta.url), { type: 'module' }); o.onmessage = e => { if (e.data.pret) { o.libre = true; o.pret = true; } reponse?.(o, e.data); donner(); }; o.onerror = e => { console.error('ouvrier', e.message); o.mort = true; if (o.tache !== undefined) { x.Ouvriers.Recevoir(o.tache, null); o.tache = undefined; } if (tailleurs.every(t => t.mort)) while (file.length) { x.Ouvriers.Recevoir(file.shift(), null); faits++; } }; return o; }
 function atelier() {
-  const coeurs = navigator.hardwareConcurrency || 4, memoire = navigator.deviceMemory || 4, n = doigt || memoire < 4 ? 2 : Math.max(2, Math.min(5, coeurs - 2));
+  const coeurs = navigator.hardwareConcurrency || 4, memoire = navigator.deviceMemory || 4, n = memoire < 4 ? 2 : Math.max(2, Math.min(doigt ? 4 : 5, doigt ? coeurs >> 1 : coeurs - 2));
   for (let i = 0; i < n; i++) tailleurs.push(embaucher((o, m) => { if (m.k === undefined) return; o.libre = true; o.tache = undefined; faits++; temps.push([m.k, Math.round(m.ms), m.o?.length]); x.Ouvriers.Recevoir(m.k, m.o); })); musicien = embaucher(); musicien.libre = false;
 }
 
 // ---- son : il ne peut commencer qu'après un premier geste
 let audio; async function sonner() {
   if (audio) { if (audio.state === 'suspended' && visible) audio.resume(); return; }
-  try { audio = new AudioContext({ sampleRate: 44100, latencyHint: 'interactive' }); await audio.audioWorklet.addModule(new URL('son.js?v=39b8a24196', import.meta.url)); const n = new AudioWorkletNode(audio, 'sonelles', { numberOfInputs: 0, outputChannelCount: [2] }), c = new MessageChannel(); n.port.postMessage(c.port1, [c.port1]); musicien.postMessage({ port: c.port2 }, [c.port2]); n.connect(audio.destination); audio.resume(); } catch (e) { console.error('son', e); }
+  try { audio = new AudioContext({ sampleRate: 44100, latencyHint: 'interactive' }); await audio.audioWorklet.addModule(new URL('son.js?v=8041a5e7fa', import.meta.url)); const n = new AudioWorkletNode(audio, 'sonelles', { numberOfInputs: 0, outputChannelCount: [2] }), c = new MessageChannel(); n.port.postMessage(c.port1, [c.port1]); musicien.postMessage({ port: c.port2 }, [c.port2]); n.connect(audio.destination); audio.resume(); } catch (e) { console.error('son', e); }
 }
 
 const imports = {
