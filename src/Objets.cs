@@ -10,10 +10,10 @@ public static class Objets {
         A("grelot3", "Grelot d'or", 0, 380, 3, false, "Une Sonelle têtue finit par l'écouter. L'accord est bien plus simple.");
         A("grelot4", "Grelot de cristal", 0, 1100, 5, false, "L'onde se pose presque toute seule, même sur les plus rares.");
         A("grelot5", "Grelot du premier chant", 0, 0, 99, false, "Aucune Sonelle sauvage ne lui résiste. Il ne se vend pas.");
-        A("miel", "Miel sonore", 1, 40, 0, false, "Rend 60 points de vie.");
-        A("grandmiel", "Grand miel", 1, 140, 0, false, "Rend 200 points de vie.");
-        A("nectar", "Nectar de ruche", 1, 420, 4, false, "Rend tous ses points de vie à une Sonelle.");
-        A("tisane", "Tisane de la troupe", 1, 300, 2, false, "Rend 120 points de vie à toute l'équipe.");
+        A("miel", "Miel sonore", 1, 40, 0, false, "Rend 60 de souffle.");
+        A("grandmiel", "Grand miel", 1, 140, 0, false, "Rend 200 de souffle.");
+        A("nectar", "Nectar de ruche", 1, 420, 4, false, "Rend tout son souffle à une Sonelle.");
+        A("tisane", "Tisane de la troupe", 1, 300, 2, false, "Rend 120 de souffle à toute l'équipe.");
         A("baume", "Baume des chœurs", 1, 160, 0, false, "Ranime une Sonelle à bout de souffle.");
         A("partition", "Partition neuve", 1, 60, 0, false, "Rend tous les PP d'une Sonelle.");
         A("partition2", "Partition d'orchestre", 1, 320, 3, false, "Rend tous les PP de l'équipe.");

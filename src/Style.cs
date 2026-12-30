@@ -19,7 +19,7 @@ public static partial class U {
         PointF[] f = new PointF[41]; for (int i = 0; i <= 40; i++) { double u = i / 40.0; f[i] = new PointF(x1 + (x2 - x1) * (float)u, y + (float)(a * (Math.Sin(u * Math.PI) * Math.Cos(t * 58) + .45 * Math.Sin(u * 3 * Math.PI) * Math.Cos(t * 121)))); } using (Pen q = new Pen(c, ep)) g.DrawLines(q, f);
     }
     /// Une ligne de liste : filet fin, ou aplat corail et corde pincée si elle est choisie.
-    public static void Rang(Graphics g, string liste, int no, bool choisi, float x, float y, float w, float h) { if (choisi) { Aplat(g, Corail, x, y, w, h); Corde(g, liste, no, x, x + w, y + h, Encre, 2); } else Aplat(g, Filet, x, y + h - 1, w, 1); }
+    public static void Rang(Graphics g, string liste, int no, bool choisi, float x, float y, float w, float h) { Zo(no, x, y, w, h); if (choisi) { Aplat(g, Corail, x, y, w, h); Corde(g, liste, no, x, x + w, y + h, Encre, 2); } else Aplat(g, Filet, x, y + h - 1, w, 1); }
     public static Color Second(bool choisi) { return choisi ? Encre : Gris; }
     /// Barre plate ; c'est la longueur qui parle, la couleur ne change que lorsqu'il faut s'inquiéter.
     public static void Jauge(Graphics g, float x, float y, float w, float h, float v, Color c) { v = Math.Max(0, Math.Min(1, v)); Aplat(g, Filet, x, y, w, h); if (v > 0) Aplat(g, c, x, y, Math.Max(2, (float)Math.Round(w * v)), h); }
@@ -56,7 +56,7 @@ public static partial class U {
     public static float Touche(Graphics g, string s, float x, float y, Color c) { float w = (float)Math.Ceiling(Lg(g, s, F(15))) + 14; x = (float)Math.Round(x); y = (float)Math.Round(y); using (Pen q = new Pen(c, 1)) { SmoothingMode m = g.SmoothingMode; g.SmoothingMode = SmoothingMode.None; g.DrawRectangle(q, x, y, w, 22); g.SmoothingMode = m; } Ce(g, s, F(15), c, x + w / 2, y + 2); return w; }
     /// Ligne d'aide écrite « touche : effet », séparée par des blancs, montrée avec des touches.
     public static void Aide(Graphics g, string s, float x, float y) { Aide(g, s, x, y, Gris); }
-    public static void Aide(Graphics g, string s, float x, float y, Color c) { foreach (string m0 in s.Split(new string[] { "     " }, StringSplitOptions.RemoveEmptyEntries)) { string m = m0.Trim(); int i = m.IndexOf(" : "); if (i > 0 && Array.IndexOf(Touches, m.Substring(0, i)) >= 0) { x += Touche(g, m.Substring(0, i), x, y, c) + 8; m = m.Substring(i + 3); } Tx(g, m, F(17), c, x, y + 1); x += Lg(g, m, F(17)) + 28; } }
+    public static void Aide(Graphics g, string s, float x, float y, Color c) { foreach (string m0 in s.Split(new string[] { "     " }, StringSplitOptions.RemoveEmptyEntries)) { string m = m0.Trim(); int i = m.IndexOf(" : "); if (i > 0 && Array.IndexOf(Touches, m.Substring(0, i)) >= 0) { string t = m.Substring(0, i); float lt = Touche(g, t, x, y, c); m = m.Substring(i + 3); ZoneTouche(t, x, y, lt, x + lt + 8 + Lg(g, m, F(17))); x += lt + 8; } Tx(g, m, F(17), c, x, y + 1); x += Lg(g, m, F(17)) + 28; } }
     static float Hz(int x, int y) { unchecked { int n = x * 374761393 + y * 668265263; n = (n ^ (n >> 13)) * 1274126177; return ((n ^ (n >> 16)) & 0xffff) / 65535f; } }
     static float Br(float x, float y) { int i = (int)Math.Floor(x), j = (int)Math.Floor(y); float u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (Hz(i, j) * (1 - u) + Hz(i + 1, j) * u) * (1 - v) + (Hz(i, j + 1) * (1 - u) + Hz(i + 1, j + 1) * u) * v; }
     static float Fb(float x, float y) { return Br(x, y) * .55f + Br(x * 2.1f + 7, y * 2.1f) * .28f + Br(x * 4.3f, y * 4.3f + 3) * .17f; }

@@ -11,7 +11,7 @@ public partial class Jeu {
         if (cnFuite > 0) { cnFuite -= dt; foreach (Sauvage s in Cn) { float x = s.P.X + s.Vx * 7 * dt, z = s.P.Z + s.Vz * 7 * dt; if (Ter.Passe(x, z)) { s.P.X = x; s.P.Z = z; } s.M = 1.3f; s.Cyc += dt * 5; s.Ry = (float)Math.Atan2(s.Vx, s.Vz); } if (cnFuite <= 0) Cn.Clear(); return; }
         if (d < 40) { if (Au.Air != Audio.Concert) { cnAir = Au.Air; Au.Air = Audio.Concert; List<Audio.Musicien> l = new List<Audio.Musicien>(); foreach (Sauvage s in Cn) { Sonelle q = new Sonelle(); q.Sp = s.Sp; q.Voix = s.Voix; l.Add(Audio.Jouant(q)); } Au.Orchestre = l.ToArray(); } Au.VolConcert = Math.Max(.08f, Math.Min(1.3f, 1.35f - d / 32)); } else FinConcert();
         if (d < 24 && !cnHint) { cnHint = true; Toast("Des Sonelles jouent. Approche sans courir."); }
-        if (d < 15 && Tenu("courir") && Marche > 1.1f) { cnFuite = 1.8f; P.Obj["_cn_" + L.Id] = n; FinConcert(); foreach (Sauvage s in Cn) { s.Vx = s.P.X - CnP.X; s.Vz = s.P.Z - CnP.Z; float g = Math.Max(.1f, (float)Math.Sqrt(s.Vx * s.Vx + s.Vz * s.Vz)); s.Vx /= g; s.Vz /= g; } Au.Note(330, 0, .15, .3, 0); Au.Note(247, 0, .15, .4, .1); Toast("Tes pas ont tout couvert. Elles se sont sauvées."); }
+        if (d < 15 && Court && Marche > 1.1f) { cnFuite = 1.8f; P.Obj["_cn_" + L.Id] = n; FinConcert(); foreach (Sauvage s in Cn) { s.Vx = s.P.X - CnP.X; s.Vz = s.P.Z - CnP.Z; float g = Math.Max(.1f, (float)Math.Sqrt(s.Vx * s.Vx + s.Vz * s.Vz)); s.Vx /= g; s.Vz /= g; } Au.Note(330, 0, .15, .3, 0); Au.Note(247, 0, .15, .4, .1); Toast("Tes pas ont tout couvert. Elles se sont sauvées."); }
     }
     void FinConcert() { if (Au.Air == Audio.Concert) Au.Air = cnAir; Au.VolConcert = 1; orT = 0; }
     void Installer(int n) {
