@@ -1,7 +1,7 @@
 // Mise à jour : ce que l'écran en montre. La recherche ne part que si le joueur la demande, et rien ne s'installe sans son accord.
 using System; using System.Collections.Generic;
 public static class MiseAJour {
-    public const string Version = "1.1.0"; public const string Depot = "https://github.com/Pil-bytes/sonelles-aurelle";
+    public const string Version = "1.2.0"; public const string Depot = "https://github.com/Pil-bytes/sonelles-aurelle";
     public enum Etat { Rien, Cherche, Ajour, Dispo, Installe, Echec }
     public static volatile Etat E = Etat.Rien; public static volatile string Neuve = "", Notes = "", Message = "", Empreinte = ""; public static long Taille; public static volatile float Part;
     /// Branchés par la fenêtre (ou par la page web).
