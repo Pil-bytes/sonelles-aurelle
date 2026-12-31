@@ -1,5 +1,5 @@
 // Un ouvrier : le même jeu sans image. Il taille des volumes, ou fabrique le son.
-import { dotnet } from './_framework/dotnet.4sfkueyx4u.js';
+import { dotnet } from './_framework/dotnet.fghk704e21.js';
 const { getAssemblyExports, getConfig, setModuleImports } = await dotnet.create();
 const rien = () => {}; const vide = new Proxy({}, { get: (_, n) => n === 'then' ? undefined : rien, has: () => true });
 setModuleImports('toile', Object.fromEntries('creer effacer pixels vider rect trace degrade image texte largeur sauver rendre decouper bouger tourner grossir remettre'.split(' ').map(n => [n, rien])));

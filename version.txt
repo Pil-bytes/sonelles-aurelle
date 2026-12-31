@@ -1,7 +1,7 @@
-version=1.1.0
-taille=347435
-sha256=b13a306f9a8334a29344f3c4766ac6e6565a65877f5dcabaa23f9b1a8442eae9
-nouveau=Le jeu se joue aussi dans un navigateur.
-nouveau=Tout se fait à la souris ou au doigt.
-nouveau=Trois parties, et retour à l'écran titre.
-nouveau=Ce bouton de mise à jour.
+version=1.2.0
+taille=348962
+sha256=46622900da50e63483fc42ecf8707bce9d117c88ddbdb1219383fc8ac8fd68f7
+nouveau=Arbres et buissons refaits, avec de vraies feuilles.
+nouveau=Sapins refaits, enneigés en montagne.
+nouveau=Rochers taillés, avec de la mousse.
+nouveau=Ombres plus froides, brume plus légère.
